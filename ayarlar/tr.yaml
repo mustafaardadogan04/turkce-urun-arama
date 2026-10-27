@@ -1,0 +1,65 @@
+dil: tr
+veri:
+  urunler: Veri/Islenmis/urunler.parquet   # temizlenmiş ürün tablosu
+  dizin_klasoru: Veri/Dizinler             # hazırlanan dizinlerin yazılacağı klasör
+metin:
+  rakam_harf_ayir: true          # "750ml" -> "750 ml"
+  gereksiz_kelimeleri_at: true   # "ve", "ile" gibi kelimeleri at
+  kok_bulma: zeyrek              # yok | snowball | zeyrek (ana hatta kullanılacak seçenek)
+kok_karsilastirma: [yok, snowball, zeyrek]   # hazirlik.py her biri için ayrı BM25 dizini kurar
+yazim:
+  acik: true                     # sorgu yazım düzeltme açık mı
+  guvenli_siklik: 10             # sözlükte en az bu kadar geçen kelimeye dokunulmaz
+  oneri_orani: 20                # nadir kelimeden en az bu kat sık yakın kelime varsa öneri yapılır
+  en_az_uzunluk: 3               # bundan kısa kelimeler düzeltilmez
+bm25:
+  k1: 1.5                        # kelime sıklığı doygunluğu
+  b: 0.75                        # belge uzunluğu normalizasyonu
+  alan_agirliklari:              # alan metni bu kadar kez tekrarlanır
+    baslik: 2
+    kategori_yolu: 1
+    marka: 1
+  aday_sayisi: 50                # arama başına döndürülecek aday sayısı
+vektor:
+  urun_alanlari: [baslik_temiz, kategori_yolu, marka]   # " | " ile birleştirilir
+  aday_sayisi: 50                # arama başına döndürülecek aday sayısı
+  toplu_boyut: 32                # kodlama grup boyutu
+  en_uzun: 128                   # token; ürün metinleri kısa
+  yarim_hassasiyet: true         # GPU varsa fp16
+  modeller:
+    e5:
+      ad: intfloat/multilingual-e5-base
+      surum: d128750597153bb5987e10b1c3493a34e5a4502a
+      sorgu_oneki: "query: "
+      belge_oneki: "passage: "
+    trendyol:
+      ad: Trendyol/TY-ecomm-embed-multilingual-base-v1.2.0
+      surum: 00c030c9a56bff9403f95c1b45f4b82e669e243c
+      uzak_kod: true             # model özel kod gerektirir; yalnızca sabitlenmiş sürüm + özet doğrulanırsa yüklenir
+      uzak_kod_kaynagi: Alibaba-NLP/new-impl
+      uzak_kod_surumu: 40ced75c3017eb27626c9d4ea981bde21a2662f4
+      uzak_kod_ozetleri:         # SHA256
+        configuration.py: 3411088045ffb8a9a0aa9936eae275896b39983a2ee5b08f091b44e6289e4fe4
+        modeling.py: 374670b416fcc82f081c9cd28b5fd61c2bd91bbe18eb4798fcc48a81f9c250a0
+    ytu:
+      ad: ytu-ce-cosmos/modernbert-tr-embed
+      surum: 855820e0079102805908d60d32cd9fd59c970b80
+      sorgu_prompt_adi: query
+hibrit:
+  rrf_k: 60                      # küçük k: üst sıralar daha baskın; büyük k: iki listede bulunmak daha önemli
+  vektor_modeli: ytu             # test seti sonucuna göre değişecek (e5 | trendyol | ytu)
+  sonuc_sayisi: 50               # birleşik listeden kaç ürün döner
+yeniden_siralama:
+  acik: true
+  model: ytu                # bge | ytu (ölçüme göre seçilecek)
+  aday_sayisi: 30           # RRF listesinin ilk kaç ürünü yeniden sıralanır
+  toplu_boyut: 16
+  en_uzun: 256              # token (sorgu + ürün metni)
+  yarim_hassasiyet: true
+  modeller:
+    bge:
+      ad: BAAI/bge-reranker-v2-m3
+      surum: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+    ytu:
+      ad: ytu-ce-cosmos/modernbert-tr-reranker
+      surum: d6aabbe061f1bf6cb796e317ecb6d9b8f7b96c54

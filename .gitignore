@@ -1,0 +1,29 @@
+# Ortam
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+
+# Claude çalışma dosyaları ve iç notlar (özet README'de)
+CLAUDE.md
+docs/
+
+# Veri ve dizinler (Kaggle lisansı, büyük dosyalar)
+Veri/
+
+# Ölçüm ara ve geçici dosyaları
+olcum/etiketler_yedek_oncesi.csv
+olcum/yeni_etiketsiz.csv
+olcum/yeni_etiketler.csv
+olcum/sonuc_trendyol.txt
+olcum/aday_havuzu.csv
+
+# Ürün başlığı içeren etiketler ve örnekler (Kaggle lisansı netleşince karar verilecek)
+olcum/etiketler*.csv
+olcum/kontrol_ornegi.json
+olcum/kor_test_ornegi.json
+
+# Öğrenme defterleri
+deneme_*.ipynb
+olcum/*_deneme.*

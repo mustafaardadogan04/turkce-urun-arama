@@ -1,0 +1,741 @@
+﻿sorgu_id,zorluk,sorgu,sistem,ndcg10,recall10,tam10,mrr10,p1
+K01,kolay,erkek eşofman altı,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K01,kolay,erkek eşofman altı,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K01,kolay,erkek eşofman altı,vektor_e5,0.9266,1.0,0.9,1.0,1.0
+K01,kolay,erkek eşofman altı,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K01,kolay,erkek eşofman altı,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K01,kolay,erkek eşofman altı,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K01,kolay,erkek eşofman altı,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K01,kolay,erkek eşofman altı,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K01,kolay,erkek eşofman altı,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K01,kolay,erkek eşofman altı,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K02,kolay,kadın sneaker,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K02,kolay,kadın sneaker,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K02,kolay,kadın sneaker,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K02,kolay,kadın sneaker,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K02,kolay,kadın sneaker,vektor_trendyol,0.9074,1.0,0.9,1.0,1.0
+K02,kolay,kadın sneaker,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K02,kolay,kadın sneaker,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K02,kolay,kadın sneaker,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K02,kolay,kadın sneaker,rrf_trendyol,0.9432,1.0,0.9,1.0,1.0
+K02,kolay,kadın sneaker,rerank_ytu_trendyol,0.9558,1.0,0.9,1.0,1.0
+K03,kolay,omuz çantası,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K03,kolay,omuz çantası,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K03,kolay,omuz çantası,vektor_e5,0.8533,1.0,0.9,0.5,1.0
+K03,kolay,omuz çantası,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K03,kolay,omuz çantası,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K03,kolay,omuz çantası,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K03,kolay,omuz çantası,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K03,kolay,omuz çantası,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K03,kolay,omuz çantası,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K03,kolay,omuz çantası,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K04,kolay,samsung televizyon,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K04,kolay,samsung televizyon,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K04,kolay,samsung televizyon,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K04,kolay,samsung televizyon,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K04,kolay,samsung televizyon,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K04,kolay,samsung televizyon,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K04,kolay,samsung televizyon,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K04,kolay,samsung televizyon,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K04,kolay,samsung televizyon,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K04,kolay,samsung televizyon,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K05,kolay,laptop,bm25_yok,0.2251,0.5,0.2,0.1667,0.0
+K05,kolay,laptop,bm25_zeyrek,0.2251,0.5,0.2,0.1667,0.0
+K05,kolay,laptop,vektor_e5,0.8126,0.9,0.8,1.0,1.0
+K05,kolay,laptop,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K05,kolay,laptop,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K05,kolay,laptop,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K05,kolay,laptop,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K05,kolay,laptop,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K05,kolay,laptop,rrf_trendyol,0.6254,0.7,0.5,1.0,1.0
+K05,kolay,laptop,rerank_ytu_trendyol,0.5725,0.7,0.4,1.0,1.0
+K06,kolay,akıllı saat,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K06,kolay,akıllı saat,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K06,kolay,akıllı saat,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K06,kolay,akıllı saat,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K06,kolay,akıllı saat,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K06,kolay,akıllı saat,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K06,kolay,akıllı saat,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K06,kolay,akıllı saat,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K06,kolay,akıllı saat,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K06,kolay,akıllı saat,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K07,kolay,telefon kılıfı,bm25_yok,0.5638,0.4,0.4,1.0,1.0
+K07,kolay,telefon kılıfı,bm25_zeyrek,0.9306,0.9,0.9,1.0,1.0
+K07,kolay,telefon kılıfı,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K07,kolay,telefon kılıfı,vektor_ytu,0.89,0.9,0.9,1.0,1.0
+K07,kolay,telefon kılıfı,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K07,kolay,telefon kılıfı,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K07,kolay,telefon kılıfı,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K07,kolay,telefon kılıfı,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K07,kolay,telefon kılıfı,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K07,kolay,telefon kılıfı,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K08,kolay,erkek boxer,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K08,kolay,erkek boxer,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K08,kolay,erkek boxer,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K08,kolay,erkek boxer,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K08,kolay,erkek boxer,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K08,kolay,erkek boxer,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K08,kolay,erkek boxer,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K08,kolay,erkek boxer,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K08,kolay,erkek boxer,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K08,kolay,erkek boxer,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K09,kolay,avize,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K09,kolay,avize,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K09,kolay,avize,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K09,kolay,avize,vektor_ytu,0.9074,1.0,0.9,1.0,1.0
+K09,kolay,avize,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K09,kolay,avize,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K09,kolay,avize,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K09,kolay,avize,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K09,kolay,avize,rrf_trendyol,0.9537,1.0,0.9,1.0,1.0
+K09,kolay,avize,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K10,kolay,buzdolabı,bm25_yok,0.9432,1.0,0.9,1.0,1.0
+K10,kolay,buzdolabı,bm25_zeyrek,0.9432,1.0,0.9,1.0,1.0
+K10,kolay,buzdolabı,vektor_e5,0.7276,1.0,0.7,0.5,1.0
+K10,kolay,buzdolabı,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K10,kolay,buzdolabı,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K10,kolay,buzdolabı,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K10,kolay,buzdolabı,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K10,kolay,buzdolabı,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K10,kolay,buzdolabı,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K10,kolay,buzdolabı,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K11,kolay,fritöz,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K11,kolay,fritöz,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K11,kolay,fritöz,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K11,kolay,fritöz,vektor_ytu,0.9368,1.0,0.9,1.0,1.0
+K11,kolay,fritöz,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K11,kolay,fritöz,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K11,kolay,fritöz,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K11,kolay,fritöz,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K11,kolay,fritöz,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K11,kolay,fritöz,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K12,kolay,protein tozu,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K12,kolay,protein tozu,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K12,kolay,protein tozu,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K12,kolay,protein tozu,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K12,kolay,protein tozu,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K12,kolay,protein tozu,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K12,kolay,protein tozu,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K12,kolay,protein tozu,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K12,kolay,protein tozu,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K12,kolay,protein tozu,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K13,kolay,kedi maması,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K13,kolay,kedi maması,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K13,kolay,kedi maması,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K13,kolay,kedi maması,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K13,kolay,kedi maması,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K13,kolay,kedi maması,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K13,kolay,kedi maması,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K13,kolay,kedi maması,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K13,kolay,kedi maması,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K13,kolay,kedi maması,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K14,kolay,okul çantası,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K14,kolay,okul çantası,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K14,kolay,okul çantası,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K14,kolay,okul çantası,vektor_ytu,0.8643,0.8,0.8,1.0,1.0
+K14,kolay,okul çantası,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K14,kolay,okul çantası,rrf_ytu,0.9306,0.9,0.9,1.0,1.0
+K14,kolay,okul çantası,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K14,kolay,okul çantası,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K14,kolay,okul çantası,rrf_trendyol,0.9537,1.0,0.9,1.0,1.0
+K14,kolay,okul çantası,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K15,kolay,tıraş makinesi,bm25_yok,0.9266,1.0,0.9,1.0,1.0
+K15,kolay,tıraş makinesi,bm25_zeyrek,0.9266,1.0,0.9,1.0,1.0
+K15,kolay,tıraş makinesi,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K15,kolay,tıraş makinesi,vektor_ytu,0.9537,1.0,0.9,1.0,1.0
+K15,kolay,tıraş makinesi,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K15,kolay,tıraş makinesi,rrf_ytu,0.8611,1.0,0.8,1.0,1.0
+K15,kolay,tıraş makinesi,rerank_ytu,0.9537,1.0,0.9,1.0,1.0
+K15,kolay,tıraş makinesi,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K15,kolay,tıraş makinesi,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K15,kolay,tıraş makinesi,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K16,kolay,saç kurutma makinesi,bm25_yok,0.9052,0.9,0.9,1.0,1.0
+K16,kolay,saç kurutma makinesi,bm25_zeyrek,0.9052,0.9,0.9,1.0,1.0
+K16,kolay,saç kurutma makinesi,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K16,kolay,saç kurutma makinesi,vektor_ytu,0.9558,1.0,0.9,1.0,1.0
+K16,kolay,saç kurutma makinesi,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K16,kolay,saç kurutma makinesi,rrf_ytu,0.9306,0.9,0.9,1.0,1.0
+K16,kolay,saç kurutma makinesi,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K16,kolay,saç kurutma makinesi,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K16,kolay,saç kurutma makinesi,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K16,kolay,saç kurutma makinesi,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K17,kolay,türk kahve makinesi,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K17,kolay,türk kahve makinesi,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K17,kolay,türk kahve makinesi,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K17,kolay,türk kahve makinesi,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K17,kolay,türk kahve makinesi,vektor_trendyol,0.8341,0.9,0.7,1.0,1.0
+K17,kolay,türk kahve makinesi,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K17,kolay,türk kahve makinesi,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K17,kolay,türk kahve makinesi,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K17,kolay,türk kahve makinesi,rrf_trendyol,0.9306,0.9,0.9,1.0,1.0
+K17,kolay,türk kahve makinesi,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K18,kolay,erkek gömlek,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K18,kolay,erkek gömlek,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K18,kolay,erkek gömlek,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K18,kolay,erkek gömlek,vektor_ytu,0.7913,1.0,0.6,1.0,1.0
+K18,kolay,erkek gömlek,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K18,kolay,erkek gömlek,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K18,kolay,erkek gömlek,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K18,kolay,erkek gömlek,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K18,kolay,erkek gömlek,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K18,kolay,erkek gömlek,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K19,kolay,kadın tayt,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K19,kolay,kadın tayt,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K19,kolay,kadın tayt,vektor_e5,0.8879,1.0,0.8,1.0,1.0
+K19,kolay,kadın tayt,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K19,kolay,kadın tayt,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K19,kolay,kadın tayt,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K19,kolay,kadın tayt,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K19,kolay,kadın tayt,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K19,kolay,kadın tayt,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K19,kolay,kadın tayt,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K20,kolay,havlu seti,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K20,kolay,havlu seti,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K20,kolay,havlu seti,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K20,kolay,havlu seti,vektor_ytu,0.9266,1.0,0.9,1.0,1.0
+K20,kolay,havlu seti,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K20,kolay,havlu seti,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K20,kolay,havlu seti,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K20,kolay,havlu seti,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K20,kolay,havlu seti,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K20,kolay,havlu seti,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K21,kolay,dik süpürge,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K21,kolay,dik süpürge,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K21,kolay,dik süpürge,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K21,kolay,dik süpürge,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K21,kolay,dik süpürge,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K21,kolay,dik süpürge,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K21,kolay,dik süpürge,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K21,kolay,dik süpürge,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K21,kolay,dik süpürge,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K21,kolay,dik süpürge,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K22,kolay,bulaşık makinesi,bm25_yok,0.891,1.0,0.8,1.0,1.0
+K22,kolay,bulaşık makinesi,bm25_zeyrek,0.891,1.0,0.8,1.0,1.0
+K22,kolay,bulaşık makinesi,vektor_e5,0.8507,1.0,0.8,1.0,1.0
+K22,kolay,bulaşık makinesi,vektor_ytu,0.801,1.0,0.8,0.5,1.0
+K22,kolay,bulaşık makinesi,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K22,kolay,bulaşık makinesi,rrf_ytu,0.7984,1.0,0.7,1.0,1.0
+K22,kolay,bulaşık makinesi,rerank_ytu,0.9095,1.0,0.8,1.0,1.0
+K22,kolay,bulaşık makinesi,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K22,kolay,bulaşık makinesi,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K22,kolay,bulaşık makinesi,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K23,kolay,erkek parfüm,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K23,kolay,erkek parfüm,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K23,kolay,erkek parfüm,vektor_e5,0.9576,1.0,0.9,1.0,1.0
+K23,kolay,erkek parfüm,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K23,kolay,erkek parfüm,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K23,kolay,erkek parfüm,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K23,kolay,erkek parfüm,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K23,kolay,erkek parfüm,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K23,kolay,erkek parfüm,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K23,kolay,erkek parfüm,rerank_ytu_trendyol,0.9432,1.0,0.9,1.0,1.0
+K24,kolay,çift kişilik nevresim takımı,bm25_yok,1.0,1.0,1.0,1.0,1.0
+K24,kolay,çift kişilik nevresim takımı,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+K24,kolay,çift kişilik nevresim takımı,vektor_e5,1.0,1.0,1.0,1.0,1.0
+K24,kolay,çift kişilik nevresim takımı,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+K24,kolay,çift kişilik nevresim takımı,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K24,kolay,çift kişilik nevresim takımı,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+K24,kolay,çift kişilik nevresim takımı,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+K24,kolay,çift kişilik nevresim takımı,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K24,kolay,çift kişilik nevresim takımı,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K24,kolay,çift kişilik nevresim takımı,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+K25,kolay,bisiklet,bm25_yok,0.7167,1.0,0.7,0.5,1.0
+K25,kolay,bisiklet,bm25_zeyrek,0.7442,1.0,0.7,0.5,1.0
+K25,kolay,bisiklet,vektor_e5,0.6873,0.9,0.7,0.3333,1.0
+K25,kolay,bisiklet,vektor_ytu,0.5077,0.8,0.4,0.3333,1.0
+K25,kolay,bisiklet,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+K25,kolay,bisiklet,rrf_ytu,0.9134,1.0,0.8,1.0,1.0
+K25,kolay,bisiklet,rerank_ytu,0.9477,1.0,0.9,1.0,1.0
+K25,kolay,bisiklet,rerank_bge,1.0,1.0,1.0,1.0,1.0
+K25,kolay,bisiklet,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+K25,kolay,bisiklet,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O01,orta,siyah deri erkek kemer,bm25_yok,0.9576,1.0,0.9,1.0,1.0
+O01,orta,siyah deri erkek kemer,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+O01,orta,siyah deri erkek kemer,vektor_e5,0.31,0.4,0.3,0.5,0.0
+O01,orta,siyah deri erkek kemer,vektor_ytu,0.5711,1.0,0.4,0.3333,1.0
+O01,orta,siyah deri erkek kemer,vektor_trendyol,0.3775,1.0,0.1,0.1111,1.0
+O01,orta,siyah deri erkek kemer,rrf_ytu,0.9113,1.0,0.8,1.0,1.0
+O01,orta,siyah deri erkek kemer,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O01,orta,siyah deri erkek kemer,rerank_bge,0.821,1.0,0.7,1.0,1.0
+O01,orta,siyah deri erkek kemer,rrf_trendyol,0.8359,1.0,0.7,1.0,1.0
+O01,orta,siyah deri erkek kemer,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O02,orta,apple iphone kılıfı,bm25_yok,0.2048,0.2,0.2,0.3333,0.0
+O02,orta,apple iphone kılıfı,bm25_zeyrek,0.359,0.2,0.2,1.0,1.0
+O02,orta,apple iphone kılıfı,vektor_e5,1.0,1.0,1.0,1.0,1.0
+O02,orta,apple iphone kılıfı,vektor_ytu,0.89,0.9,0.9,1.0,1.0
+O02,orta,apple iphone kılıfı,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O02,orta,apple iphone kılıfı,rrf_ytu,0.8611,0.9,0.9,1.0,1.0
+O02,orta,apple iphone kılıfı,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O02,orta,apple iphone kılıfı,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O02,orta,apple iphone kılıfı,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O02,orta,apple iphone kılıfı,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O03,orta,xiaomi akıllı saat kordonu,bm25_yok,0.7092,1.0,0.4,1.0,1.0
+O03,orta,xiaomi akıllı saat kordonu,bm25_zeyrek,0.8375,0.9,0.7,1.0,1.0
+O03,orta,xiaomi akıllı saat kordonu,vektor_e5,1.0,1.0,1.0,1.0,1.0
+O03,orta,xiaomi akıllı saat kordonu,vektor_ytu,0.5662,0.9,0.3,1.0,1.0
+O03,orta,xiaomi akıllı saat kordonu,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O03,orta,xiaomi akıllı saat kordonu,rrf_ytu,0.7839,0.9,0.6,1.0,1.0
+O03,orta,xiaomi akıllı saat kordonu,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O03,orta,xiaomi akıllı saat kordonu,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O03,orta,xiaomi akıllı saat kordonu,rrf_trendyol,0.9576,1.0,0.9,1.0,1.0
+O03,orta,xiaomi akıllı saat kordonu,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O04,orta,philips saç düzleştirici,bm25_yok,0.9773,1.0,0.8,1.0,1.0
+O04,orta,philips saç düzleştirici,bm25_zeyrek,0.9862,1.0,0.8,1.0,1.0
+O04,orta,philips saç düzleştirici,vektor_e5,0.9948,1.0,0.8,1.0,1.0
+O04,orta,philips saç düzleştirici,vektor_ytu,0.9977,1.0,0.8,1.0,1.0
+O04,orta,philips saç düzleştirici,vektor_trendyol,0.968,1.0,0.8,1.0,1.0
+O04,orta,philips saç düzleştirici,rrf_ytu,0.9745,0.9,0.8,1.0,1.0
+O04,orta,philips saç düzleştirici,rerank_ytu,0.9958,1.0,0.8,1.0,1.0
+O04,orta,philips saç düzleştirici,rerank_bge,0.9977,1.0,0.8,1.0,1.0
+O04,orta,philips saç düzleştirici,rrf_trendyol,0.947,1.0,0.8,1.0,1.0
+O04,orta,philips saç düzleştirici,rerank_ytu_trendyol,0.9958,1.0,0.8,1.0,1.0
+O05,orta,arçelik çamaşır makinesi,bm25_yok,0.8633,0.9,0.6,1.0,1.0
+O05,orta,arçelik çamaşır makinesi,bm25_zeyrek,0.8633,0.9,0.6,1.0,1.0
+O05,orta,arçelik çamaşır makinesi,vektor_e5,0.9879,1.0,0.7,1.0,1.0
+O05,orta,arçelik çamaşır makinesi,vektor_ytu,0.6583,0.6,0.6,0.5,0.0
+O05,orta,arçelik çamaşır makinesi,vektor_trendyol,1.0,1.0,0.7,1.0,1.0
+O05,orta,arçelik çamaşır makinesi,rrf_ytu,0.9585,0.9,0.7,1.0,1.0
+O05,orta,arçelik çamaşır makinesi,rerank_ytu,0.9733,0.9,0.7,1.0,1.0
+O05,orta,arçelik çamaşır makinesi,rerank_bge,0.9907,1.0,0.7,1.0,1.0
+O05,orta,arçelik çamaşır makinesi,rrf_trendyol,0.997,1.0,0.7,1.0,1.0
+O05,orta,arçelik çamaşır makinesi,rerank_ytu_trendyol,0.9733,0.9,0.7,1.0,1.0
+O07,orta,bebek hastane çıkışı seti,bm25_yok,0.9134,1.0,0.8,1.0,1.0
+O07,orta,bebek hastane çıkışı seti,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+O07,orta,bebek hastane çıkışı seti,vektor_e5,1.0,1.0,1.0,1.0,1.0
+O07,orta,bebek hastane çıkışı seti,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+O07,orta,bebek hastane çıkışı seti,vektor_trendyol,0.891,1.0,0.8,1.0,1.0
+O07,orta,bebek hastane çıkışı seti,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+O07,orta,bebek hastane çıkışı seti,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O07,orta,bebek hastane çıkışı seti,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O07,orta,bebek hastane çıkışı seti,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O07,orta,bebek hastane çıkışı seti,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O08,orta,pembe kız çocuk babet,bm25_yok,0.7162,1.0,0.4,1.0,1.0
+O08,orta,pembe kız çocuk babet,bm25_zeyrek,0.7123,1.0,0.4,1.0,1.0
+O08,orta,pembe kız çocuk babet,vektor_e5,0.6265,1.0,0.2,1.0,1.0
+O08,orta,pembe kız çocuk babet,vektor_ytu,0.5033,1.0,0.2,0.2,1.0
+O08,orta,pembe kız çocuk babet,vektor_trendyol,0.9196,1.0,0.6,1.0,1.0
+O08,orta,pembe kız çocuk babet,rrf_ytu,0.547,1.0,0.3,0.1667,1.0
+O08,orta,pembe kız çocuk babet,rerank_ytu,0.615,1.0,0.3,0.5,1.0
+O08,orta,pembe kız çocuk babet,rerank_bge,0.7113,1.0,0.3,1.0,1.0
+O08,orta,pembe kız çocuk babet,rrf_trendyol,0.8184,1.0,0.6,0.5,1.0
+O08,orta,pembe kız çocuk babet,rerank_ytu_trendyol,0.6174,1.0,0.3,0.5,1.0
+O09,orta,55 inç 4k televizyon,bm25_yok,1.0,1.0,1.0,1.0,1.0
+O09,orta,55 inç 4k televizyon,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+O09,orta,55 inç 4k televizyon,vektor_e5,1.0,1.0,1.0,1.0,1.0
+O09,orta,55 inç 4k televizyon,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+O09,orta,55 inç 4k televizyon,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O09,orta,55 inç 4k televizyon,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+O09,orta,55 inç 4k televizyon,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O09,orta,55 inç 4k televizyon,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O09,orta,55 inç 4k televizyon,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O09,orta,55 inç 4k televizyon,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O11,orta,gaming laptop,bm25_yok,0.5294,0.5,0.5,1.0,1.0
+O11,orta,gaming laptop,bm25_zeyrek,0.5294,0.5,0.5,1.0,1.0
+O11,orta,gaming laptop,vektor_e5,0.9576,1.0,0.9,1.0,1.0
+O11,orta,gaming laptop,vektor_ytu,0.4477,0.8,0.3,0.5,0.0
+O11,orta,gaming laptop,vektor_trendyol,0.8803,1.0,0.8,1.0,1.0
+O11,orta,gaming laptop,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+O11,orta,gaming laptop,rerank_ytu,0.9537,1.0,0.9,1.0,1.0
+O11,orta,gaming laptop,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O11,orta,gaming laptop,rrf_trendyol,0.9368,1.0,0.9,1.0,1.0
+O11,orta,gaming laptop,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O12,orta,kulaklik,bm25_yok,0.9074,1.0,0.9,1.0,1.0
+O12,orta,kulaklik,bm25_zeyrek,0.9074,1.0,0.9,1.0,1.0
+O12,orta,kulaklik,vektor_e5,0.7376,0.7,0.6,1.0,1.0
+O12,orta,kulaklik,vektor_ytu,0.7799,0.9,0.9,0.5,0.0
+O12,orta,kulaklik,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O12,orta,kulaklik,rrf_ytu,0.9432,1.0,0.9,1.0,1.0
+O12,orta,kulaklik,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O12,orta,kulaklik,rerank_bge,0.8341,1.0,0.8,1.0,1.0
+O12,orta,kulaklik,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O12,orta,kulaklik,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O13,orta,ayakabı,bm25_yok,1.0,1.0,1.0,1.0,1.0
+O13,orta,ayakabı,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+O13,orta,ayakabı,vektor_e5,1.0,1.0,1.0,1.0,1.0
+O13,orta,ayakabı,vektor_ytu,0.9432,1.0,0.9,1.0,1.0
+O13,orta,ayakabı,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O13,orta,ayakabı,rrf_ytu,0.9576,1.0,0.9,1.0,1.0
+O13,orta,ayakabı,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O13,orta,ayakabı,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O13,orta,ayakabı,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O13,orta,ayakabı,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O14,orta,erkek tişört,bm25_yok,0.9558,1.0,0.9,1.0,1.0
+O14,orta,erkek tişört,bm25_zeyrek,0.9537,1.0,0.9,1.0,1.0
+O14,orta,erkek tişört,vektor_e5,1.0,1.0,1.0,1.0,1.0
+O14,orta,erkek tişört,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+O14,orta,erkek tişört,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O14,orta,erkek tişört,rrf_ytu,0.9558,1.0,0.9,1.0,1.0
+O14,orta,erkek tişört,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O14,orta,erkek tişört,rerank_bge,0.9576,1.0,0.9,1.0,1.0
+O14,orta,erkek tişört,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O14,orta,erkek tişört,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O15,orta,dambıl seti,bm25_yok,1.0,1.0,1.0,1.0,1.0
+O15,orta,dambıl seti,bm25_zeyrek,0.9337,0.9,0.9,1.0,1.0
+O15,orta,dambıl seti,vektor_e5,0.9052,0.9,0.9,1.0,1.0
+O15,orta,dambıl seti,vektor_ytu,0.9337,0.9,0.9,1.0,1.0
+O15,orta,dambıl seti,vektor_trendyol,0.8533,1.0,0.9,0.5,1.0
+O15,orta,dambıl seti,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+O15,orta,dambıl seti,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O15,orta,dambıl seti,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O15,orta,dambıl seti,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O15,orta,dambıl seti,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O16,orta,yoga matı,bm25_yok,0.8611,0.9,0.9,1.0,1.0
+O16,orta,yoga matı,bm25_zeyrek,0.7799,0.9,0.9,0.5,0.0
+O16,orta,yoga matı,vektor_e5,0.7952,0.8,0.8,1.0,1.0
+O16,orta,yoga matı,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+O16,orta,yoga matı,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O16,orta,yoga matı,rrf_ytu,0.9052,0.9,0.9,1.0,1.0
+O16,orta,yoga matı,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O16,orta,yoga matı,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O16,orta,yoga matı,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O16,orta,yoga matı,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O17,orta,su matarası,bm25_yok,1.0,1.0,1.0,1.0,1.0
+O17,orta,su matarası,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+O17,orta,su matarası,vektor_e5,1.0,1.0,1.0,1.0,1.0
+O17,orta,su matarası,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+O17,orta,su matarası,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O17,orta,su matarası,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+O17,orta,su matarası,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O17,orta,su matarası,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O17,orta,su matarası,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O17,orta,su matarası,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O18,orta,espresso makinesi,bm25_yok,1.0,1.0,1.0,1.0,1.0
+O18,orta,espresso makinesi,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+O18,orta,espresso makinesi,vektor_e5,1.0,1.0,1.0,1.0,1.0
+O18,orta,espresso makinesi,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+O18,orta,espresso makinesi,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O18,orta,espresso makinesi,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+O18,orta,espresso makinesi,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O18,orta,espresso makinesi,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O18,orta,espresso makinesi,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O18,orta,espresso makinesi,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O19,orta,kadın sırt çantası,bm25_yok,0.824,1.0,0.2,1.0,1.0
+O19,orta,kadın sırt çantası,bm25_zeyrek,0.8567,1.0,0.2,1.0,1.0
+O19,orta,kadın sırt çantası,vektor_e5,0.8148,1.0,0.2,1.0,1.0
+O19,orta,kadın sırt çantası,vektor_ytu,0.516,1.0,0.0,0.0,1.0
+O19,orta,kadın sırt çantası,vektor_trendyol,0.9743,1.0,0.3,1.0,1.0
+O19,orta,kadın sırt çantası,rrf_ytu,0.831,1.0,0.2,1.0,1.0
+O19,orta,kadın sırt çantası,rerank_ytu,0.8567,1.0,0.2,1.0,1.0
+O19,orta,kadın sırt çantası,rerank_bge,0.8567,1.0,0.2,1.0,1.0
+O19,orta,kadın sırt çantası,rrf_trendyol,0.8864,1.0,0.2,1.0,1.0
+O19,orta,kadın sırt çantası,rerank_ytu_trendyol,0.8997,1.0,0.3,1.0,1.0
+O20,orta,bebek biberonu,bm25_yok,0.3956,0.3,0.2,1.0,1.0
+O20,orta,bebek biberonu,bm25_zeyrek,0.5123,1.0,0.3,0.3333,1.0
+O20,orta,bebek biberonu,vektor_e5,0.5026,0.6,0.4,0.5,1.0
+O20,orta,bebek biberonu,vektor_ytu,0.8126,0.9,0.8,1.0,1.0
+O20,orta,bebek biberonu,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O20,orta,bebek biberonu,rrf_ytu,0.9053,1.0,0.8,1.0,1.0
+O20,orta,bebek biberonu,rerank_ytu,0.9537,1.0,0.9,1.0,1.0
+O20,orta,bebek biberonu,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O20,orta,bebek biberonu,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O20,orta,bebek biberonu,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O21,orta,lavanta oda kokusu,bm25_yok,1.0,1.0,0.7,1.0,1.0
+O21,orta,lavanta oda kokusu,bm25_zeyrek,0.9733,0.9,0.7,1.0,1.0
+O21,orta,lavanta oda kokusu,vektor_e5,0.9018,0.7,0.7,1.0,1.0
+O21,orta,lavanta oda kokusu,vektor_ytu,0.859,1.0,0.5,1.0,1.0
+O21,orta,lavanta oda kokusu,vektor_trendyol,0.859,1.0,0.5,1.0,1.0
+O21,orta,lavanta oda kokusu,rrf_ytu,0.9925,1.0,0.7,1.0,1.0
+O21,orta,lavanta oda kokusu,rerank_ytu,1.0,1.0,0.7,1.0,1.0
+O21,orta,lavanta oda kokusu,rerank_bge,0.9733,0.9,0.7,1.0,1.0
+O21,orta,lavanta oda kokusu,rrf_trendyol,0.9096,0.9,0.6,1.0,1.0
+O21,orta,lavanta oda kokusu,rerank_ytu_trendyol,1.0,1.0,0.7,1.0,1.0
+O22,orta,çocuk futbol forması,bm25_yok,1.0,1.0,1.0,1.0,1.0
+O22,orta,çocuk futbol forması,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+O22,orta,çocuk futbol forması,vektor_e5,1.0,1.0,1.0,1.0,1.0
+O22,orta,çocuk futbol forması,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+O22,orta,çocuk futbol forması,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O22,orta,çocuk futbol forması,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+O22,orta,çocuk futbol forması,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O22,orta,çocuk futbol forması,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O22,orta,çocuk futbol forması,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O22,orta,çocuk futbol forması,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O23,orta,kadın pijama takımı,bm25_yok,0.8278,1.0,0.7,1.0,1.0
+O23,orta,kadın pijama takımı,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+O23,orta,kadın pijama takımı,vektor_e5,0.897,1.0,0.8,1.0,1.0
+O23,orta,kadın pijama takımı,vektor_ytu,0.8926,1.0,0.8,1.0,1.0
+O23,orta,kadın pijama takımı,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O23,orta,kadın pijama takımı,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+O23,orta,kadın pijama takımı,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O23,orta,kadın pijama takımı,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O23,orta,kadın pijama takımı,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O23,orta,kadın pijama takımı,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O24,orta,lenovo tablet,bm25_yok,0.9537,1.0,0.9,1.0,1.0
+O24,orta,lenovo tablet,bm25_zeyrek,0.9537,1.0,0.9,1.0,1.0
+O24,orta,lenovo tablet,vektor_e5,0.8049,0.8,0.7,1.0,1.0
+O24,orta,lenovo tablet,vektor_ytu,0.9477,1.0,0.9,1.0,1.0
+O24,orta,lenovo tablet,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O24,orta,lenovo tablet,rrf_ytu,0.9477,1.0,0.9,1.0,1.0
+O24,orta,lenovo tablet,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+O24,orta,lenovo tablet,rerank_bge,1.0,1.0,1.0,1.0,1.0
+O24,orta,lenovo tablet,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O24,orta,lenovo tablet,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+O25,orta,televizyonlar,bm25_yok,0.0,0.0,0.0,0.0,0.0
+O25,orta,televizyonlar,bm25_zeyrek,0.8944,1.0,0.8,1.0,1.0
+O25,orta,televizyonlar,vektor_e5,0.3333,1.0,0.0,0.0,1.0
+O25,orta,televizyonlar,vektor_ytu,0.6582,0.8,0.6,0.5,1.0
+O25,orta,televizyonlar,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+O25,orta,televizyonlar,rrf_ytu,0.9537,1.0,0.9,1.0,1.0
+O25,orta,televizyonlar,rerank_ytu,0.8176,1.0,0.7,1.0,1.0
+O25,orta,televizyonlar,rerank_bge,0.9368,1.0,0.9,1.0,1.0
+O25,orta,televizyonlar,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+O25,orta,televizyonlar,rerank_ytu_trendyol,0.8067,1.0,0.7,1.0,1.0
+Z01,zor,koşarken giyilecek ayakkabı,bm25_yok,0.0,0.0,0.0,0.0,0.0
+Z01,zor,koşarken giyilecek ayakkabı,bm25_zeyrek,0.0,0.0,0.0,0.0,0.0
+Z01,zor,koşarken giyilecek ayakkabı,vektor_e5,0.76,1.0,0.6,1.0,1.0
+Z01,zor,koşarken giyilecek ayakkabı,vektor_ytu,0.8671,1.0,0.7,1.0,1.0
+Z01,zor,koşarken giyilecek ayakkabı,vektor_trendyol,0.4199,1.0,0.2,0.1111,1.0
+Z01,zor,koşarken giyilecek ayakkabı,rrf_ytu,0.5396,0.5,0.5,1.0,1.0
+Z01,zor,koşarken giyilecek ayakkabı,rerank_ytu,0.8671,1.0,0.7,1.0,1.0
+Z01,zor,koşarken giyilecek ayakkabı,rerank_bge,0.8671,1.0,0.7,1.0,1.0
+Z01,zor,koşarken giyilecek ayakkabı,rrf_trendyol,0.1799,0.5,0.0,0.0,1.0
+Z01,zor,koşarken giyilecek ayakkabı,rerank_ytu_trendyol,0.4977,1.0,0.3,0.25,1.0
+Z02,zor,yağmurda giyilecek bir şey,bm25_yok,0.0,0.0,0.0,0.0,0.0
+Z02,zor,yağmurda giyilecek bir şey,bm25_zeyrek,0.1242,0.5,0.0,0.0,0.0
+Z02,zor,yağmurda giyilecek bir şey,vektor_e5,0.832,0.9,0.7,1.0,1.0
+Z02,zor,yağmurda giyilecek bir şey,vektor_ytu,0.7105,1.0,0.6,0.5,1.0
+Z02,zor,yağmurda giyilecek bir şey,vektor_trendyol,0.7878,0.9,0.8,1.0,1.0
+Z02,zor,yağmurda giyilecek bir şey,rrf_ytu,0.3318,0.8,0.1,0.1111,1.0
+Z02,zor,yağmurda giyilecek bir şey,rerank_ytu,0.5882,0.9,0.3,1.0,1.0
+Z02,zor,yağmurda giyilecek bir şey,rerank_bge,0.8864,0.9,0.8,1.0,1.0
+Z02,zor,yağmurda giyilecek bir şey,rrf_trendyol,0.2842,0.7,0.1,0.1,1.0
+Z02,zor,yağmurda giyilecek bir şey,rerank_ytu_trendyol,0.659,1.0,0.4,1.0,1.0
+Z03,zor,kampa götürülecekler,bm25_yok,0.0,0.0,0.0,0.0,0.0
+Z03,zor,kampa götürülecekler,bm25_zeyrek,0.7155,0.7778,0.4,0.5,1.0
+Z03,zor,kampa götürülecekler,vektor_e5,0.0,0.0,0.0,0.0,0.0
+Z03,zor,kampa götürülecekler,vektor_ytu,0.0,0.0,0.0,0.0,0.0
+Z03,zor,kampa götürülecekler,vektor_trendyol,0.0,0.0,0.0,0.0,0.0
+Z03,zor,kampa götürülecekler,rrf_ytu,0.2383,0.4444,0.2,0.1111,0.0
+Z03,zor,kampa götürülecekler,rerank_ytu,0.8466,0.7778,0.4,1.0,1.0
+Z03,zor,kampa götürülecekler,rerank_bge,0.4427,0.5556,0.2,0.3333,1.0
+Z03,zor,kampa götürülecekler,rrf_trendyol,0.6054,0.5556,0.3,1.0,1.0
+Z03,zor,kampa götürülecekler,rerank_ytu_trendyol,0.939,0.8889,0.5,1.0,1.0
+Z04,zor,kışın sıcak tutan bir şey,bm25_yok,0.4587,0.6,0.2,1.0,1.0
+Z04,zor,kışın sıcak tutan bir şey,bm25_zeyrek,0.4587,0.6,0.2,1.0,1.0
+Z04,zor,kışın sıcak tutan bir şey,vektor_e5,0.2129,0.3,0.2,0.3333,0.0
+Z04,zor,kışın sıcak tutan bir şey,vektor_ytu,0.3938,0.4,0.3,1.0,1.0
+Z04,zor,kışın sıcak tutan bir şey,vektor_trendyol,0.7151,0.9,0.5,1.0,1.0
+Z04,zor,kışın sıcak tutan bir şey,rrf_ytu,0.4356,0.5,0.2,1.0,1.0
+Z04,zor,kışın sıcak tutan bir şey,rerank_ytu,0.3546,0.4,0.2,1.0,1.0
+Z04,zor,kışın sıcak tutan bir şey,rerank_bge,0.563,0.7,0.3,1.0,1.0
+Z04,zor,kışın sıcak tutan bir şey,rrf_trendyol,0.4573,0.8,0.4,0.1667,1.0
+Z04,zor,kışın sıcak tutan bir şey,rerank_ytu_trendyol,0.5484,0.6,0.5,1.0,1.0
+Z05,zor,müzik dinlemek için,bm25_yok,0.4768,0.6,0.6,0.3333,0.0
+Z05,zor,müzik dinlemek için,bm25_zeyrek,0.3133,0.4,0.4,0.3333,0.0
+Z05,zor,müzik dinlemek için,vektor_e5,0.89,0.9,0.9,1.0,1.0
+Z05,zor,müzik dinlemek için,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+Z05,zor,müzik dinlemek için,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+Z05,zor,müzik dinlemek için,rrf_ytu,0.9558,1.0,0.9,1.0,1.0
+Z05,zor,müzik dinlemek için,rerank_ytu,0.8533,1.0,0.9,0.5,1.0
+Z05,zor,müzik dinlemek için,rerank_bge,0.9266,1.0,0.9,1.0,1.0
+Z05,zor,müzik dinlemek için,rrf_trendyol,0.9432,1.0,0.9,1.0,1.0
+Z05,zor,müzik dinlemek için,rerank_ytu_trendyol,0.8533,1.0,0.9,0.5,1.0
+Z06,zor,yeni doğan bebeğe hediye,bm25_yok,0.4264,1.0,0.2,0.1429,1.0
+Z06,zor,yeni doğan bebeğe hediye,bm25_zeyrek,0.5954,0.8,0.3,1.0,1.0
+Z06,zor,yeni doğan bebeğe hediye,vektor_e5,0.844,0.9,0.7,1.0,1.0
+Z06,zor,yeni doğan bebeğe hediye,vektor_ytu,0.7156,0.6,0.6,1.0,1.0
+Z06,zor,yeni doğan bebeğe hediye,vektor_trendyol,0.5735,0.6,0.6,0.5,0.0
+Z06,zor,yeni doğan bebeğe hediye,rrf_ytu,0.638,0.6,0.5,1.0,1.0
+Z06,zor,yeni doğan bebeğe hediye,rerank_ytu,0.5355,0.6,0.5,1.0,1.0
+Z06,zor,yeni doğan bebeğe hediye,rerank_bge,0.5334,0.6,0.6,0.5,0.0
+Z06,zor,yeni doğan bebeğe hediye,rrf_trendyol,0.6265,0.6,0.5,1.0,1.0
+Z06,zor,yeni doğan bebeğe hediye,rerank_ytu_trendyol,0.5779,0.6,0.6,1.0,1.0
+Z07,zor,sevgiliye hediye,bm25_yok,0.7938,1.0,0.6,1.0,1.0
+Z07,zor,sevgiliye hediye,bm25_zeyrek,0.9477,1.0,0.9,1.0,1.0
+Z07,zor,sevgiliye hediye,vektor_e5,0.8362,0.9,0.7,1.0,1.0
+Z07,zor,sevgiliye hediye,vektor_ytu,0.5721,0.8,0.4,1.0,1.0
+Z07,zor,sevgiliye hediye,vektor_trendyol,0.754,0.8,0.6,1.0,1.0
+Z07,zor,sevgiliye hediye,rrf_ytu,0.9074,1.0,0.9,1.0,1.0
+Z07,zor,sevgiliye hediye,rerank_ytu,0.9368,1.0,0.9,1.0,1.0
+Z07,zor,sevgiliye hediye,rerank_bge,0.9368,1.0,0.9,1.0,1.0
+Z07,zor,sevgiliye hediye,rrf_trendyol,0.8701,0.8,0.8,1.0,1.0
+Z07,zor,sevgiliye hediye,rerank_ytu_trendyol,0.8926,1.0,0.8,1.0,1.0
+Z08,zor,spor salonu için gerekenler,bm25_yok,1.0,1.0,1.0,1.0,1.0
+Z08,zor,spor salonu için gerekenler,bm25_zeyrek,0.7144,0.9,0.8,0.3333,1.0
+Z08,zor,spor salonu için gerekenler,vektor_e5,0.7709,0.9,0.7,1.0,1.0
+Z08,zor,spor salonu için gerekenler,vektor_ytu,0.5784,0.9,0.3,1.0,1.0
+Z08,zor,spor salonu için gerekenler,vektor_trendyol,0.3333,1.0,0.0,0.0,1.0
+Z08,zor,spor salonu için gerekenler,rrf_ytu,0.5717,0.8,0.5,0.5,1.0
+Z08,zor,spor salonu için gerekenler,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+Z08,zor,spor salonu için gerekenler,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z08,zor,spor salonu için gerekenler,rrf_trendyol,0.4376,0.9,0.3,0.1667,1.0
+Z08,zor,spor salonu için gerekenler,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+Z09,zor,kas yapmak için takviye,bm25_yok,0.0261,0.1,0.0,0.0,0.0
+Z09,zor,kas yapmak için takviye,bm25_zeyrek,0.0,0.0,0.0,0.0,0.0
+Z09,zor,kas yapmak için takviye,vektor_e5,0.0734,0.1,0.1,0.1429,0.0
+Z09,zor,kas yapmak için takviye,vektor_ytu,0.9432,1.0,0.9,1.0,1.0
+Z09,zor,kas yapmak için takviye,vektor_trendyol,0.5184,0.8,0.5,0.5,0.0
+Z09,zor,kas yapmak için takviye,rrf_ytu,0.5766,0.6,0.5,1.0,1.0
+Z09,zor,kas yapmak için takviye,rerank_ytu,0.9558,1.0,0.9,1.0,1.0
+Z09,zor,kas yapmak için takviye,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z09,zor,kas yapmak için takviye,rrf_trendyol,0.4151,0.4,0.3,1.0,1.0
+Z09,zor,kas yapmak için takviye,rerank_ytu_trendyol,0.8117,0.8,0.7,1.0,1.0
+Z10,zor,sabah kahvesi için makine,bm25_yok,0.2144,0.6,0.0,0.0,1.0
+Z10,zor,sabah kahvesi için makine,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+Z10,zor,sabah kahvesi için makine,vektor_e5,1.0,1.0,1.0,1.0,1.0
+Z10,zor,sabah kahvesi için makine,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+Z10,zor,sabah kahvesi için makine,vektor_trendyol,0.9216,0.9,0.9,1.0,1.0
+Z10,zor,sabah kahvesi için makine,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+Z10,zor,sabah kahvesi için makine,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+Z10,zor,sabah kahvesi için makine,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z10,zor,sabah kahvesi için makine,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+Z10,zor,sabah kahvesi için makine,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+Z11,zor,evde spor yapmak için alet,bm25_yok,0.7184,0.6,0.6,1.0,1.0
+Z11,zor,evde spor yapmak için alet,bm25_zeyrek,0.0,0.0,0.0,0.0,0.0
+Z11,zor,evde spor yapmak için alet,vektor_e5,0.7917,0.9,0.6,1.0,1.0
+Z11,zor,evde spor yapmak için alet,vektor_ytu,0.9537,1.0,0.9,1.0,1.0
+Z11,zor,evde spor yapmak için alet,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+Z11,zor,evde spor yapmak için alet,rrf_ytu,0.7611,0.8,0.6,1.0,1.0
+Z11,zor,evde spor yapmak için alet,rerank_ytu,0.8864,0.9,0.8,1.0,1.0
+Z11,zor,evde spor yapmak için alet,rerank_bge,0.8176,0.9,0.7,1.0,1.0
+Z11,zor,evde spor yapmak için alet,rrf_trendyol,0.8825,0.9,0.8,1.0,1.0
+Z11,zor,evde spor yapmak için alet,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+Z12,zor,saçlarımı düzleştirmek istiyorum,bm25_yok,0.0,0.0,0.0,0.0,0.0
+Z12,zor,saçlarımı düzleştirmek istiyorum,bm25_zeyrek,0.3333,1.0,0.0,0.0,1.0
+Z12,zor,saçlarımı düzleştirmek istiyorum,vektor_e5,0.7697,0.9,0.6,1.0,1.0
+Z12,zor,saçlarımı düzleştirmek istiyorum,vektor_ytu,0.9511,1.0,0.9,1.0,1.0
+Z12,zor,saçlarımı düzleştirmek istiyorum,vektor_trendyol,0.8633,1.0,0.8,1.0,1.0
+Z12,zor,saçlarımı düzleştirmek istiyorum,rrf_ytu,0.6886,1.0,0.5,1.0,1.0
+Z12,zor,saçlarımı düzleştirmek istiyorum,rerank_ytu,0.9368,1.0,0.9,1.0,1.0
+Z12,zor,saçlarımı düzleştirmek istiyorum,rerank_bge,0.9069,1.0,0.8,1.0,1.0
+Z12,zor,saçlarımı düzleştirmek istiyorum,rrf_trendyol,0.5695,1.0,0.4,0.5,1.0
+Z12,zor,saçlarımı düzleştirmek istiyorum,rerank_ytu_trendyol,0.7442,1.0,0.7,0.5,1.0
+Z13,zor,kedim için sağlıklı mama,bm25_yok,0.0,0.0,0.0,0.0,0.0
+Z13,zor,kedim için sağlıklı mama,bm25_zeyrek,0.7799,0.9,0.9,0.5,0.0
+Z13,zor,kedim için sağlıklı mama,vektor_e5,1.0,1.0,1.0,1.0,1.0
+Z13,zor,kedim için sağlıklı mama,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+Z13,zor,kedim için sağlıklı mama,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+Z13,zor,kedim için sağlıklı mama,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+Z13,zor,kedim için sağlıklı mama,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+Z13,zor,kedim için sağlıklı mama,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z13,zor,kedim için sağlıklı mama,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+Z13,zor,kedim için sağlıklı mama,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+Z14,zor,banyoyu düzenlemek için,bm25_yok,0.0,0.0,0.0,0.0,0.0
+Z14,zor,banyoyu düzenlemek için,bm25_zeyrek,0.8529,0.9,0.8,1.0,1.0
+Z14,zor,banyoyu düzenlemek için,vektor_e5,0.4124,0.5,0.4,0.5,0.0
+Z14,zor,banyoyu düzenlemek için,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+Z14,zor,banyoyu düzenlemek için,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+Z14,zor,banyoyu düzenlemek için,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+Z14,zor,banyoyu düzenlemek için,rerank_ytu,0.9558,1.0,0.9,1.0,1.0
+Z14,zor,banyoyu düzenlemek için,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z14,zor,banyoyu düzenlemek için,rrf_trendyol,0.8438,0.9,0.8,1.0,1.0
+Z14,zor,banyoyu düzenlemek için,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+Z15,zor,okula başlayan çocuk için,bm25_yok,0.21,0.5,0.0,0.0,1.0
+Z15,zor,okula başlayan çocuk için,bm25_zeyrek,0.7799,0.9,0.9,0.5,0.0
+Z15,zor,okula başlayan çocuk için,vektor_e5,0.9432,1.0,0.9,1.0,1.0
+Z15,zor,okula başlayan çocuk için,vektor_ytu,0.3272,0.5,0.3,0.3333,0.0
+Z15,zor,okula başlayan çocuk için,vektor_trendyol,0.3796,1.0,0.1,0.125,1.0
+Z15,zor,okula başlayan çocuk için,rrf_ytu,0.7383,0.7,0.6,1.0,1.0
+Z15,zor,okula başlayan çocuk için,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+Z15,zor,okula başlayan çocuk için,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z15,zor,okula başlayan çocuk için,rrf_trendyol,0.7089,0.9,0.5,1.0,1.0
+Z15,zor,okula başlayan çocuk için,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+Z16,zor,uzun yolda telefonu şarj etmek için,bm25_yok,0.1723,0.2,0.1,0.5,0.0
+Z16,zor,uzun yolda telefonu şarj etmek için,bm25_zeyrek,0.1288,0.5,0.0,0.0,0.0
+Z16,zor,uzun yolda telefonu şarj etmek için,vektor_e5,0.234,0.6,0.0,0.0,1.0
+Z16,zor,uzun yolda telefonu şarj etmek için,vektor_ytu,0.3964,1.0,0.1,0.125,1.0
+Z16,zor,uzun yolda telefonu şarj etmek için,vektor_trendyol,0.8406,0.8,0.7,1.0,1.0
+Z16,zor,uzun yolda telefonu şarj etmek için,rrf_ytu,0.3626,0.8,0.1,0.25,1.0
+Z16,zor,uzun yolda telefonu şarj etmek için,rerank_ytu,0.4074,1.0,0.1,0.2,1.0
+Z16,zor,uzun yolda telefonu şarj etmek için,rerank_bge,0.4448,1.0,0.1,0.5,1.0
+Z16,zor,uzun yolda telefonu şarj etmek için,rrf_trendyol,0.6381,0.6,0.5,1.0,1.0
+Z16,zor,uzun yolda telefonu şarj etmek için,rerank_ytu_trendyol,0.638,1.0,0.5,0.3333,1.0
+Z17,zor,salonu aydınlatmak için,bm25_yok,0.0,0.0,0.0,0.0,0.0
+Z17,zor,salonu aydınlatmak için,bm25_zeyrek,1.0,1.0,1.0,1.0,1.0
+Z17,zor,salonu aydınlatmak için,vektor_e5,0.9576,1.0,0.9,1.0,1.0
+Z17,zor,salonu aydınlatmak için,vektor_ytu,0.6362,0.8,0.5,1.0,1.0
+Z17,zor,salonu aydınlatmak için,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+Z17,zor,salonu aydınlatmak için,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+Z17,zor,salonu aydınlatmak için,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+Z17,zor,salonu aydınlatmak için,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z17,zor,salonu aydınlatmak için,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+Z17,zor,salonu aydınlatmak için,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+Z18,zor,hamilelikte rahat giyim,bm25_yok,0.0,0.0,0.0,0.0,0.0
+Z18,zor,hamilelikte rahat giyim,bm25_zeyrek,0.0,0.0,0.0,0.0,0.0
+Z18,zor,hamilelikte rahat giyim,vektor_e5,0.6372,0.5,0.5,1.0,1.0
+Z18,zor,hamilelikte rahat giyim,vektor_ytu,0.4396,0.4,0.3,1.0,1.0
+Z18,zor,hamilelikte rahat giyim,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+Z18,zor,hamilelikte rahat giyim,rrf_ytu,0.2489,0.3,0.2,0.5,0.0
+Z18,zor,hamilelikte rahat giyim,rerank_ytu,0.5006,0.4,0.3,1.0,1.0
+Z18,zor,hamilelikte rahat giyim,rerank_bge,0.4974,0.4,0.3,1.0,1.0
+Z18,zor,hamilelikte rahat giyim,rrf_trendyol,0.4163,0.5,0.5,0.3333,0.0
+Z18,zor,hamilelikte rahat giyim,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+Z19,zor,oyun oynamak için bilgisayar,bm25_yok,0.7231,1.0,0.7,0.5,1.0
+Z19,zor,oyun oynamak için bilgisayar,bm25_zeyrek,0.7365,0.8,0.6,1.0,1.0
+Z19,zor,oyun oynamak için bilgisayar,vektor_e5,1.0,1.0,1.0,1.0,1.0
+Z19,zor,oyun oynamak için bilgisayar,vektor_ytu,0.6699,1.0,0.5,1.0,1.0
+Z19,zor,oyun oynamak için bilgisayar,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+Z19,zor,oyun oynamak için bilgisayar,rrf_ytu,0.891,1.0,0.8,1.0,1.0
+Z19,zor,oyun oynamak için bilgisayar,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+Z19,zor,oyun oynamak için bilgisayar,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z19,zor,oyun oynamak için bilgisayar,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+Z19,zor,oyun oynamak için bilgisayar,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+Z20,zor,çamaşırları kurutmak için,bm25_yok,0.0,0.0,0.0,0.0,0.0
+Z20,zor,çamaşırları kurutmak için,bm25_zeyrek,0.0505,0.2,0.0,0.0,0.0
+Z20,zor,çamaşırları kurutmak için,vektor_e5,1.0,1.0,1.0,1.0,1.0
+Z20,zor,çamaşırları kurutmak için,vektor_ytu,0.8533,1.0,0.9,0.5,1.0
+Z20,zor,çamaşırları kurutmak için,vektor_trendyol,0.7607,1.0,0.8,0.3333,1.0
+Z20,zor,çamaşırları kurutmak için,rrf_ytu,0.3994,0.5,0.4,0.5,0.0
+Z20,zor,çamaşırları kurutmak için,rerank_ytu,0.9368,1.0,0.9,1.0,1.0
+Z20,zor,çamaşırları kurutmak için,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z20,zor,çamaşırları kurutmak için,rrf_trendyol,0.7717,0.8,0.6,1.0,1.0
+Z20,zor,çamaşırları kurutmak için,rerank_ytu_trendyol,0.9576,1.0,0.9,1.0,1.0
+Z21,zor,duvarı süslemek için,bm25_yok,0.0,0.0,0.0,0.0,0.0
+Z21,zor,duvarı süslemek için,bm25_zeyrek,0.0,0.0,0.0,0.0,0.0
+Z21,zor,duvarı süslemek için,vektor_e5,0.9477,1.0,0.9,1.0,1.0
+Z21,zor,duvarı süslemek için,vektor_ytu,0.9576,1.0,0.9,1.0,1.0
+Z21,zor,duvarı süslemek için,vektor_trendyol,0.5399,1.0,0.4,0.25,1.0
+Z21,zor,duvarı süslemek için,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+Z21,zor,duvarı süslemek için,rerank_ytu,0.9364,0.9,0.9,1.0,1.0
+Z21,zor,duvarı süslemek için,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z21,zor,duvarı süslemek için,rrf_trendyol,0.5439,0.6,0.3,1.0,1.0
+Z21,zor,duvarı süslemek için,rerank_ytu_trendyol,0.8585,1.0,0.8,1.0,1.0
+Z22,zor,bilgisayarımı virüslerden korumak,bm25_yok,0.0,0.0,0.0,0.0,0.0
+Z22,zor,bilgisayarımı virüslerden korumak,bm25_zeyrek,0.469,0.3,0.3,1.0,1.0
+Z22,zor,bilgisayarımı virüslerden korumak,vektor_e5,1.0,1.0,1.0,1.0,1.0
+Z22,zor,bilgisayarımı virüslerden korumak,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+Z22,zor,bilgisayarımı virüslerden korumak,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+Z22,zor,bilgisayarımı virüslerden korumak,rrf_ytu,0.8604,0.8,0.8,1.0,1.0
+Z22,zor,bilgisayarımı virüslerden korumak,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+Z22,zor,bilgisayarımı virüslerden korumak,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z22,zor,bilgisayarımı virüslerden korumak,rrf_trendyol,0.8669,0.8,0.8,1.0,1.0
+Z22,zor,bilgisayarımı virüslerden korumak,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+Z23,zor,makyaj malzemelerimi düzenlemek için,bm25_yok,0.2297,0.3,0.2,0.3333,0.0
+Z23,zor,makyaj malzemelerimi düzenlemek için,bm25_zeyrek,0.9216,0.9,0.9,1.0,1.0
+Z23,zor,makyaj malzemelerimi düzenlemek için,vektor_e5,1.0,1.0,1.0,1.0,1.0
+Z23,zor,makyaj malzemelerimi düzenlemek için,vektor_ytu,1.0,1.0,1.0,1.0,1.0
+Z23,zor,makyaj malzemelerimi düzenlemek için,vektor_trendyol,0.7607,1.0,0.8,0.3333,1.0
+Z23,zor,makyaj malzemelerimi düzenlemek için,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+Z23,zor,makyaj malzemelerimi düzenlemek için,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+Z23,zor,makyaj malzemelerimi düzenlemek için,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z23,zor,makyaj malzemelerimi düzenlemek için,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+Z23,zor,makyaj malzemelerimi düzenlemek için,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+Z24,zor,yürüyüşe çıkarken giyilecek rahat ayakkabı,bm25_yok,0.287,0.8,0.1,0.3333,0.0
+Z24,zor,yürüyüşe çıkarken giyilecek rahat ayakkabı,bm25_zeyrek,0.7581,1.0,0.7,0.5,1.0
+Z24,zor,yürüyüşe çıkarken giyilecek rahat ayakkabı,vektor_e5,0.7938,1.0,0.6,1.0,1.0
+Z24,zor,yürüyüşe çıkarken giyilecek rahat ayakkabı,vektor_ytu,0.9306,0.9,0.9,1.0,1.0
+Z24,zor,yürüyüşe çıkarken giyilecek rahat ayakkabı,vektor_trendyol,0.9134,1.0,0.8,1.0,1.0
+Z24,zor,yürüyüşe çıkarken giyilecek rahat ayakkabı,rrf_ytu,1.0,1.0,1.0,1.0,1.0
+Z24,zor,yürüyüşe çıkarken giyilecek rahat ayakkabı,rerank_ytu,0.9558,1.0,0.9,1.0,1.0
+Z24,zor,yürüyüşe çıkarken giyilecek rahat ayakkabı,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z24,zor,yürüyüşe çıkarken giyilecek rahat ayakkabı,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+Z24,zor,yürüyüşe çıkarken giyilecek rahat ayakkabı,rerank_ytu_trendyol,0.8091,1.0,0.8,0.5,1.0
+Z25,zor,fotoğraf çekmeyi seven birine hediye,bm25_yok,0.7799,0.9,0.9,0.5,0.0
+Z25,zor,fotoğraf çekmeyi seven birine hediye,bm25_zeyrek,0.7799,0.9,0.9,0.5,0.0
+Z25,zor,fotoğraf çekmeyi seven birine hediye,vektor_e5,0.9095,1.0,0.8,1.0,1.0
+Z25,zor,fotoğraf çekmeyi seven birine hediye,vektor_ytu,0.6346,1.0,0.5,0.5,1.0
+Z25,zor,fotoğraf çekmeyi seven birine hediye,vektor_trendyol,0.555,0.8,0.4,1.0,1.0
+Z25,zor,fotoğraf çekmeyi seven birine hediye,rrf_ytu,0.9511,1.0,0.9,1.0,1.0
+Z25,zor,fotoğraf çekmeyi seven birine hediye,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+Z25,zor,fotoğraf çekmeyi seven birine hediye,rerank_bge,0.9537,1.0,0.9,1.0,1.0
+Z25,zor,fotoğraf çekmeyi seven birine hediye,rrf_trendyol,0.8817,0.9,0.8,1.0,1.0
+Z25,zor,fotoğraf çekmeyi seven birine hediye,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0
+Z26,zor,kablosuz şarj cihazı,bm25_yok,0.8744,0.9,0.8,1.0,1.0
+Z26,zor,kablosuz şarj cihazı,bm25_zeyrek,0.863,0.8,0.8,1.0,1.0
+Z26,zor,kablosuz şarj cihazı,vektor_e5,0.5514,0.9,0.2,1.0,1.0
+Z26,zor,kablosuz şarj cihazı,vektor_ytu,0.8815,0.9,0.8,1.0,1.0
+Z26,zor,kablosuz şarj cihazı,vektor_trendyol,1.0,1.0,1.0,1.0,1.0
+Z26,zor,kablosuz şarj cihazı,rrf_ytu,0.9558,1.0,0.9,1.0,1.0
+Z26,zor,kablosuz şarj cihazı,rerank_ytu,1.0,1.0,1.0,1.0,1.0
+Z26,zor,kablosuz şarj cihazı,rerank_bge,1.0,1.0,1.0,1.0,1.0
+Z26,zor,kablosuz şarj cihazı,rrf_trendyol,1.0,1.0,1.0,1.0,1.0
+Z26,zor,kablosuz şarj cihazı,rerank_ytu_trendyol,1.0,1.0,1.0,1.0,1.0

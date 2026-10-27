@@ -1,0 +1,75 @@
+sorgu_id,zorluk,tur,sorgu,beklenen
+K01,kolay,kategori,erkek eşofman altı,2: erkek eşofman altı | 1: unisex eşofman altı veya erkek eşofman takımı
+K02,kolay,kategori,kadın sneaker,2: kadın sneaker | 1: unisex sneaker veya kadın spor ayakkabı
+K03,kolay,kategori,omuz çantası,2: omuz çantası | 1: çapraz çanta veya el çantası
+K04,kolay,marka+kategori,samsung televizyon,2: Samsung televizyon | 1: başka marka televizyon
+K05,kolay,kategori,laptop,2: laptop (dizüstü bilgisayar) | 1: laptop çantası | 0: laptop standı ve diğer aksesuarlar
+K06,kolay,kategori,akıllı saat,2: akıllı saat | 1: akıllı bileklik | 0: saat kordonu ve diğer aksesuarlar
+K07,kolay,kategori,telefon kılıfı,2: telefon kılıfı | 1: tablet kılıfı veya ekran koruyucu
+K08,kolay,kategori,erkek boxer,2: erkek boxer | 1: erkek iç çamaşırı (atlet vb.)
+K09,kolay,kategori,avize,2: avize | 1: aplik veya lambader
+K10,kolay,kategori,buzdolabı,2: buzdolabı | 1: buzdolabı yedek parçası veya düzenleyicisi
+K11,kolay,kategori,fritöz,2: fritöz (airfryer dahil) | 1: fritöz aksesuarı veya yağlı fritöz kağıdı
+K12,kolay,kategori,protein tozu,2: protein tozu | 1: mass gainer veya amino asit
+K13,kolay,kategori,kedi maması,2: kedi maması | 1: kedi ödül maması veya kedi vitamini
+K14,kolay,kategori,okul çantası,2: okul çantası | 1: çocuk sırt çantası veya beslenme çantası
+K15,kolay,kategori,tıraş makinesi,2: tıraş makinesi | 1: tıraş makinesi yedek başlığı veya epilatör
+K16,kolay,kategori,saç kurutma makinesi,2: saç kurutma makinesi | 1: saç şekillendirici veya fön fırçası
+K17,kolay,kategori,türk kahve makinesi,2: Türk kahvesi makinesi | 1: başka kahve makinesi veya Türk kahvesi
+K18,kolay,kategori,erkek gömlek,2: erkek gömlek | 1: unisex gömlek veya erkek tişört
+K19,kolay,kategori,kadın tayt,2: kadın tayt | 1: kadın eşofman altı veya hamile taytı
+K20,kolay,kategori,havlu seti,2: havlu seti | 1: tek havlu veya bornoz
+K21,kolay,kategori,dik süpürge,2: dikey süpürge | 1: başka elektrikli süpürge
+K22,kolay,kategori,bulaşık makinesi,2: bulaşık makinesi | 1: bulaşık makinesi deterjanı veya yedek parçası
+K23,kolay,kategori,erkek parfüm,2: erkek parfüm | 1: unisex parfüm veya erkek deodorant
+K24,kolay,kategori,çift kişilik nevresim takımı,2: çift kişilik nevresim takımı | 1: tek kişilik nevresim veya çarşaf takımı
+K25,kolay,kategori,bisiklet,2: bisiklet | 1: bisiklet aksesuarı veya kask
+O01,orta,özellik,siyah deri erkek kemer,2: siyah deri erkek kemer | 1: başka renk deri erkek kemer veya siyah suni deri kemer
+O02,orta,marka+kategori,apple iphone kılıfı,2: iPhone kılıfı | 1: başka telefon kılıfı veya iPhone ekran koruyucu
+O03,orta,marka+ekli,xiaomi akıllı saat kordonu,2: Xiaomi uyumlu saat kordonu | 1: başka saat kordonu veya Xiaomi akıllı saat
+O04,orta,marka+kategori,philips saç düzleştirici,2: Philips saç düzleştirici | 1: başka marka saç düzleştirici veya Philips saç şekillendirici
+O05,orta,marka+kategori,arçelik çamaşır makinesi,2: Arçelik çamaşır makinesi | 1: başka marka çamaşır makinesi veya Arçelik kurutma makinesi
+O07,orta,özellik,bebek hastane çıkışı seti,2: hastane çıkışı seti | 1: yenidoğan bebek takımı
+O08,orta,özellik,pembe kız çocuk babet,2: pembe kız çocuk babeti | 1: başka renk kız çocuk babeti veya pembe çocuk ayakkabısı
+O09,orta,sayı,55 inç 4k televizyon,2: 55 inç 4K televizyon | 1: başka boyutta 4K televizyon veya 55 inç 4K olmayan televizyon
+O11,orta,karışık dil,gaming laptop,2: oyuncu dizüstü bilgisayarı | 1: başka dizüstü bilgisayar veya oyuncu masaüstü bilgisayarı
+O12,orta,türkçe karakter,kulaklik,2: kulaklık | 1: kulaklık kılıfı veya kulaklık aksesuarı
+O13,orta,yazım hatası,ayakabı,2: ayakkabı (her türlü) | 1: ayakkabı aksesuarı (tabanlık bağcık vb.)
+O14,orta,eş anlam,erkek tişört,2: erkek tişört (T-shirt) | 1: unisex tişört veya erkek polo yaka
+O15,orta,kategori,dambıl seti,2: dambıl seti | 1: tek dambıl veya ağırlık plakası
+O16,orta,eş anlam,yoga matı,2: yoga veya pilates minderi | 1: egzersiz ekipmanı
+O17,orta,kategori,su matarası,2: su matarası veya sporcu şişesi | 1: termos
+O18,orta,kategori,espresso makinesi,2: espresso makinesi | 1: başka kahve makinesi
+O19,orta,özellik,kadın sırt çantası,2: kadın sırt çantası | 1: unisex sırt çantası veya kadın çantası
+O20,orta,ekli,bebek biberonu,2: biberon | 1: emzik veya biberon aksesuarı
+O21,orta,özellik,lavanta oda kokusu,2: lavanta kokulu oda kokusu | 1: başka kokulu oda kokusu
+O22,orta,özellik,çocuk futbol forması,2: çocuk futbol forması | 1: yetişkin futbol forması veya çocuk spor kıyafeti
+O23,orta,özellik,kadın pijama takımı,2: kadın pijama takımı | 1: gecelik veya kadın ev giyimi
+O24,orta,marka+kategori,lenovo tablet,2: Lenovo tablet | 1: başka marka tablet veya Lenovo tablet kılıfı
+O25,orta,ekli,televizyonlar,2: televizyon | 1: televizyon aksesuarı (askı aparatı uydu alıcısı)
+Z01,zor,doğal dil,koşarken giyilecek ayakkabı,2: koşu ayakkabısı | 1: spor ayakkabı veya sneaker
+Z02,zor,doğal dil,yağmurda giyilecek bir şey,2: yağmurluk veya su geçirmez mont/ceket | 1: yağmur botu veya şemsiye
+Z03,zor,doğal dil,kampa götürülecekler,2: kamp ve outdoor ekipmanı (çadır uyku tulumu kamp sandalyesi kamp ocağı fener outdoor sırt çantası termos çakı) | 1: kampta da kullanılabilecek genel ürün (piknik çantası) | 0: pilates/yoga minderi (başlıkta kamp yazsa bile)
+Z04,zor,doğal dil,kışın sıcak tutan bir şey,2: kışlık giysi (mont bere atkı termal içlik) veya ısıtıcı | 1: kışlık ayakkabı veya sıcak su torbası
+Z05,zor,doğal dil,müzik dinlemek için,2: kulaklık hoparlör müzik sistemi veya müzik çalar | 1: ses kayıt cihazı veya plak
+Z06,zor,hediye,yeni doğan bebeğe hediye,2: yenidoğan hediye seti veya hastane çıkışı | 1: bebek giyim veya bebek bakım ürünü
+Z07,zor,hediye,sevgiliye hediye,2: hediyelik ürün (kolye bileklik parfüm konsept hediye) | 1: genel hediyelik eşya
+Z08,zor,ihtiyaç,spor salonu için gerekenler,2: spor çantası matara spor eldiveni sporcu giyimi | 1: fitness ekipmanı veya protein tozu
+Z09,zor,ihtiyaç,kas yapmak için takviye,2: protein tozu kreatin mass gainer amino asit | 1: vitamin veya sporcu gıdası
+Z10,zor,ihtiyaç,sabah kahvesi için makine,2: kahve makinesi (filtre espresso Türk kahvesi) | 1: kahve değirmeni veya kahve
+Z11,zor,ihtiyaç,evde spor yapmak için alet,2: dambıl direnç lastiği egzersiz aleti pilates minderi | 1: fitness aksesuarı veya spor giyim
+Z12,zor,doğal dil,saçlarımı düzleştirmek istiyorum,2: saç düzleştirici | 1: düzleştirici fırça veya saç bakım ürünü
+Z13,zor,doğal dil,kedim için sağlıklı mama,2: kedi maması | 1: kedi vitamini veya kedi ödülü
+Z14,zor,ihtiyaç,banyoyu düzenlemek için,2: banyo düzenleyici raf organizer | 1: banyo seti veya banyo paspası
+Z15,zor,ihtiyaç,okula başlayan çocuk için,2: okul çantası beslenme çantası kırtasiye | 1: çocuk giyim veya eğitici oyuncak
+Z16,zor,ihtiyaç,uzun yolda telefonu şarj etmek için,2: powerbank veya araç şarj cihazı | 1: şarj kablosu veya duvar şarj cihazı
+Z17,zor,ihtiyaç,salonu aydınlatmak için,2: avize lambader aplik | 1: led ışık veya abajur
+Z18,zor,doğal dil,hamilelikte rahat giyim,2: hamile giyim (hamile taytı hamile eşofmanı) | 1: rahat kadın giyim
+Z19,zor,ihtiyaç,oyun oynamak için bilgisayar,2: oyuncu masaüstü veya oyuncu dizüstü bilgisayarı | 1: başka bilgisayar veya oyuncu ekipmanı
+Z20,zor,ihtiyaç,çamaşırları kurutmak için,2: kurutma makinesi veya çamaşırlık | 1: çamaşır makinesi veya mandal
+Z21,zor,ihtiyaç,duvarı süslemek için,2: tablo duvar dekorasyonu duvar saati duvar kağıdı | 1: genel ev dekorasyonu
+Z22,zor,ihtiyaç,bilgisayarımı virüslerden korumak,2: antivirüs programı | 1: başka güvenlik yazılımı
+Z23,zor,ihtiyaç,makyaj malzemelerimi düzenlemek için,2: makyaj organizeri | 1: genel saklama kutusu veya kozmetik çantası
+Z24,zor,doğal dil,yürüyüşe çıkarken giyilecek rahat ayakkabı,2: yürüyüş ayakkabısı veya outdoor ayakkabı | 1: sneaker veya spor ayakkabı
+Z25,zor,hediye,fotoğraf çekmeyi seven birine hediye,2: fotoğraf makinesi veya kamera | 1: kamera aksesuarı (tripod lens çantası)
+Z26,zor,özellik,kablosuz şarj cihazı,2: kablosuz şarj cihazı | 1: kablolu şarj cihazı veya powerbank
