@@ -1,0 +1,17 @@
+sorgu_id,sorgu,grup,fiyat_min,fiyat_max,renk,cinsiyet,not
+F01,500 tl altı siyah kadın bot,fiyat+renk+cinsiyet,,500,Siyah,Kadın,
+F02,300 tl altı lacivert erkek mont,fiyat+renk+cinsiyet,,300,Lacivert,Erkek,
+F03,800 tl altı beyaz kadın spor ayakkabı,fiyat+renk+cinsiyet,,800,Beyaz,Kadın,
+F04,1000 tl üstü siyah erkek ayakkabı,fiyat+renk+cinsiyet,1000,,Siyah,Erkek,
+F05,500 ile 1000 tl arası siyah kadın çanta,fiyat+renk+cinsiyet,500,1000,Siyah,Kadın,
+F06,kız çocuk pembe elbise,renk+cinsiyet,,,Pembe,Çocuk,
+F07,gri kadın sweatshirt,renk+cinsiyet,,,Gri,Kadın,
+F08,haki erkek pantolon,renk+cinsiyet,,,Haki,Erkek,
+F09,mavi çocuk tişört,renk+cinsiyet,,,Mavi,Çocuk,
+F10,150 tl'ye kadar siyah erkek tişört,fiyat+renk+cinsiyet,,150,Siyah,Erkek,
+F11,3000 tl üstü laptop,fiyat,3000,,,,
+F12,en fazla 500 lira kolye,fiyat,,500,,,
+F13,5000 tl altı siyah akıllı saat,fiyat+renk,,5000,Siyah,,
+F14,20000 tl altı beyaz buzdolabı,fiyat+renk,,20000,Beyaz,,
+F15,altın kolye,kontrol,,,,,belirsiz renk: filtre olmamalı
+F16,4k televizyon,kontrol,,,,,4k fiyat sayılmamalı

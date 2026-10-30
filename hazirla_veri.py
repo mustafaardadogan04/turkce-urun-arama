@@ -23,9 +23,14 @@ OLCU_M = 20  # Bayesci puan icin onsel agirlik
 SON_KOLONLAR = [
     "urun_id", "baslik", "baslik_temiz", "satici_kodu", "marka", "marka_slug",
     "kategori_yolu", "ust_kategori", "kategori", "cinsiyet", "fiyat", "puan",
-    "puan_sayisi", "yorum_sayisi", "guvenilir_puan", "renk", "materyal", "desen",
+    "puan_sayisi", "yorum_sayisi", "guvenilir_puan", "renk", "renk_kaynagi", "materyal", "desen",
     "ozellikler", "link",
 ]
+ANA_RENKLER = [
+    "siyah", "beyaz", "gri", "pembe", "mavi", "lacivert", "kırmızı", "yeşil", "bej",
+    "kahverengi", "mor", "turuncu", "sarı", "haki", "bordo", "ekru", "turkuaz",
+]
+CINSIYET_COCUK = ("çocuk", "bebek", "kız", "oğlan")
 
 pd.options.display.width = 160
 pd.options.display.max_columns = 30
@@ -218,6 +223,85 @@ def kod_ayir(title):
             break
     return " ".join(kelimeler), (" ".join(cikan) if cikan else None)
 
+# --- Veri duzeltmeleri (cinsiyet, renk) ---
+
+KANONIK_RENK_ADLARI = [baslik_harfi(r) for r in ANA_RENKLER] + [
+    "Gümüş", "Altın", "Şeffaf", "Metalik", "Çok Renkli", "Renkli", "Krem", "Kahve", "Inox",
+]
+KANONIK_RENK = {tr_kucuk(r): r for r in KANONIK_RENK_ADLARI}
+
+
+def renk_normalle(renk):
+    """Yalnizca buyuk/kucuk harf farki olan bilinen renk yazimlarini kanonik hale getirir."""
+    if bos_mu(renk):
+        return renk
+    return KANONIK_RENK.get(tr_kucuk(renk).strip(), renk)
+
+
+def baslik_cinsiyeti(baslik):
+    """Basliktan 'Kadın' / 'Erkek' doner; belirsiz, cocuk veya unisex ise None."""
+    t = tr_kucuk(baslik) if not bos_mu(baslik) else ""
+    if any(kelime_var(t, k) for k in CINSIYET_COCUK) or kelime_var(t, "unisex"):
+        return None
+    kadin = kelime_var(t, "kadın") or kelime_var(t, "bayan")
+    erkek = kelime_var(t, "erkek") or kelime_var(t, "bay")
+    if kadin == erkek:
+        return None
+    return "Kadın" if kadin else "Erkek"
+
+
+def baslik_rengi(baslik):
+    """Basliktaki tek ana rengi doner; hic yoksa veya birden cok ise None."""
+    t = tr_kucuk(baslik) if not bos_mu(baslik) else ""
+    bulunan = [r for r in ANA_RENKLER if kelime_var(t, r)]
+    return baslik_harfi(bulunan[0]) if len(bulunan) == 1 else None
+
+
+def veri_duzelt(df):
+    """Cinsiyet ve renk duzeltmelerini uygular; (yeni df, rapor sozlugu) doner."""
+    df = df.copy()
+    rapor = {}
+
+    # Cinsiyet: basliktaki tek kadin/erkek ifadesi alanla celisiyorsa baslik esas
+    hedef = df["baslik"].map(baslik_cinsiyeti)
+    celisir = hedef.notna() & df["cinsiyet"].isin(["Kadın", "Erkek"]) & (hedef != df["cinsiyet"])
+    bos = hedef.notna() & df["cinsiyet"].isna()
+    rapor["cinsiyet_onceki"] = df["cinsiyet"].copy()
+    df.loc[celisir | bos, "cinsiyet"] = hedef[celisir | bos]
+    rapor["cinsiyet_maske"] = celisir | bos
+    rapor["kadin_erkek"] = int((celisir & (rapor["cinsiyet_onceki"] == "Kadın")).sum())
+    rapor["erkek_kadin"] = int((celisir & (rapor["cinsiyet_onceki"] == "Erkek")).sum())
+    rapor["cinsiyet_bos_dolan"] = int(bos.sum())
+
+    # Renk: once yazim normalizasyonu, sonra bos alanlari basliktan doldur
+    onceki = df["renk"].copy()
+    df["renk"] = onceki.map(renk_normalle)
+    degisen = onceki.notna() & (onceki != df["renk"])
+    rapor["renk_yazim"] = pd.DataFrame({"onceki": onceki[degisen], "sonraki": df["renk"][degisen]})         .value_counts().rename("adet").reset_index()
+    dolu_ozgun = df["renk"].notna()
+    br = df["baslik"].map(baslik_rengi)
+    doldur = ~dolu_ozgun & br.notna()
+    df.loc[doldur, "renk"] = br[doldur]
+    df["renk_kaynagi"] = None
+    df.loc[dolu_ozgun, "renk_kaynagi"] = "alan"
+    df.loc[doldur, "renk_kaynagi"] = "baslik"
+    rapor["renk_maske"] = doldur
+    rapor["renk_bos_once"] = int((~dolu_ozgun).sum())
+    rapor["renk_doldurulan"] = int(doldur.sum())
+    return df, rapor
+
+
+def duzeltme_raporu_yaz(rapor):
+    baslik_yaz("Veri düzeltmeleri: cinsiyet")
+    print(f"Kadın -> Erkek: {rapor['kadin_erkek']} | Erkek -> Kadın: {rapor['erkek_kadin']} "
+          f"| Boşken doldurulan: {rapor['cinsiyet_bos_dolan']}")
+    baslik_yaz("Veri düzeltmeleri: renk")
+    print(f"Boş renk (öncesi): {rapor['renk_bos_once']} | Başlıktan doldurulan: {rapor['renk_doldurulan']}")
+    if len(rapor["renk_yazim"]):
+        print("Yazımı normalize edilen renkler:")
+        print(rapor["renk_yazim"].to_string(index=False))
+    print("Uyarı: başlıktaki renk adı marka adının parçası olabilir (ör. 'Pembe Panjur'); doldurma buna karşı korumasızdır.")
+
 
 def main():
     try:
@@ -332,7 +416,10 @@ def main():
         "desen": desen,
         "ozellikler": ozellikler,
         "link": df["product_link"],
-    })[SON_KOLONLAR]
+    })
+    cikti, rapor = veri_duzelt(cikti)
+    duzeltme_raporu_yaz(rapor)
+    cikti = cikti[SON_KOLONLAR]
     CIKTI.parent.mkdir(parents=True, exist_ok=True)
     cikti.to_parquet(CIKTI, index=False)
     mb = CIKTI.stat().st_size / 1024 / 1024

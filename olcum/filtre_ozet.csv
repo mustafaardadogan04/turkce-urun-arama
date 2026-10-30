@@ -1,0 +1,18 @@
+﻿sorgu_id,sorgu,grup,fiyat_uyum_filtreli,renk_celismeyen_filtreli,renk_kesin_filtreli,cinsiyet_celismeyen_filtreli,cinsiyet_kesin_filtreli,tum_kisit_filtreli,sonuc_sayisi_filtreli,tur_p_filtreli,ndcg_filtreli,ayristirici_dogru,bulunan,uyan_sayisi,yakin_sayisi,fiyat_uyum_filtresiz,renk_celismeyen_filtresiz,renk_kesin_filtresiz,cinsiyet_celismeyen_filtresiz,cinsiyet_kesin_filtresiz,tum_kisit_filtresiz,sonuc_sayisi_filtresiz,tur_p_filtresiz,ndcg_filtresiz
+F01,500 tl altı siyah kadın bot,fiyat+renk+cinsiyet,1.0,0.9,0.9,0.5,0.5,1.0,10.0,0.4,0.7078,True,fiyat=None-500.0 renk=['siyah'] cinsiyet=kadın var=True,5.0,5.0,0.6,1.0,1.0,0.9,0.9,0.5,50.0,0.6,0.7554
+F02,300 tl altı lacivert erkek mont,fiyat+renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,50.0,0.0,0.0,True,fiyat=None-300.0 renk=['lacivert'] cinsiyet=erkek var=True,10.0,0.0,0.6,0.8,0.8,1.0,1.0,0.6,50.0,0.1,0.5
+F03,800 tl altı beyaz kadın spor ayakkabı,fiyat+renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=None-800.0 renk=['beyaz'] cinsiyet=kadın var=True,10.0,0.0,0.4,1.0,1.0,1.0,1.0,0.4,50.0,1.0,1.0
+F04,1000 tl üstü siyah erkek ayakkabı,fiyat+renk+cinsiyet,1.0,1.0,0.9,1.0,1.0,1.0,20.0,0.9,0.8724,True,fiyat=1000.0-None renk=['siyah'] cinsiyet=erkek var=True,10.0,0.0,0.4,1.0,1.0,1.0,1.0,0.4,50.0,1.0,1.0
+F05,500 ile 1000 tl arası siyah kadın çanta,fiyat+renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,14.0,1.0,1.0,True,fiyat=500.0-1000.0 renk=['siyah'] cinsiyet=kadın var=True,10.0,0.0,0.2,1.0,1.0,1.0,1.0,0.2,50.0,1.0,1.0
+F06,kız çocuk pembe elbise,renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,50.0,0.1,0.301,True,fiyat=None-None renk=['pembe'] cinsiyet=çocuk var=True,10.0,0.0,1.0,0.9,0.9,1.0,1.0,0.9,50.0,0.0,0.0
+F07,gri kadın sweatshirt,renk+cinsiyet,1.0,0.5,0.5,0.7,0.7,1.0,50.0,0.5,0.8195,True,fiyat=None-None renk=['gri'] cinsiyet=kadın var=True,2.0,8.0,1.0,0.8,0.8,0.7,0.7,0.5,50.0,0.7,0.8461
+F08,haki erkek pantolon,renk+cinsiyet,1.0,0.8,0.7,0.8,0.8,1.0,50.0,0.7,0.7539,True,fiyat=None-None renk=['haki'] cinsiyet=erkek var=True,6.0,4.0,1.0,1.0,1.0,0.9,0.9,0.9,50.0,0.9,0.8716
+F09,mavi çocuk tişört,renk+cinsiyet,1.0,0.1,0.1,0.0,0.0,,50.0,1.0,1.0,True,fiyat=None-None renk=['mavi'] cinsiyet=çocuk var=True,0.0,10.0,1.0,0.2,0.2,0.3,0.3,0.2,50.0,0.7,0.6253
+F10,150 tl'ye kadar siyah erkek tişört,fiyat+renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,33.0,1.0,1.0,True,fiyat=None-150.0 renk=['siyah'] cinsiyet=erkek var=True,10.0,0.0,0.7,0.8,0.8,1.0,1.0,0.5,50.0,1.0,0.8905
+F11,3000 tl üstü laptop,fiyat,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=3000.0-None renk=- cinsiyet=- var=True,10.0,0.0,0.8,1.0,1.0,1.0,1.0,0.8,50.0,0.8,0.7663
+F12,en fazla 500 lira kolye,fiyat,1.0,1.0,1.0,1.0,1.0,1.0,47.0,1.0,1.0,True,fiyat=None-500.0 renk=- cinsiyet=- var=True,10.0,0.0,0.8,1.0,1.0,1.0,1.0,0.8,50.0,1.0,1.0
+F13,5000 tl altı siyah akıllı saat,fiyat+renk,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=None-5000.0 renk=['siyah'] cinsiyet=- var=True,10.0,0.0,1.0,0.9,0.9,1.0,1.0,0.9,50.0,1.0,0.9558
+F14,20000 tl altı beyaz buzdolabı,fiyat+renk,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=None-20000.0 renk=['beyaz'] cinsiyet=- var=True,10.0,0.0,0.9,0.9,0.9,1.0,1.0,0.8,50.0,1.0,0.9074
+F15,altın kolye,kontrol,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=None-None renk=- cinsiyet=- var=False,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0
+F16,4k televizyon,kontrol,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=None-None renk=- cinsiyet=- var=False,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0
+GENEL,(ortalama),,1.0,0.8938,0.8812,0.875,0.875,1.0,42.125,0.7875,0.8409,1.0,,7.0625,1.6875,0.775,0.8938,0.8938,0.925,0.925,0.65,50.0,0.8,0.8199

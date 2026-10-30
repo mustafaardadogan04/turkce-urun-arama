@@ -63,3 +63,37 @@ yeniden_siralama:
     ytu:
       ad: ytu-ce-cosmos/modernbert-tr-reranker
       surum: d6aabbe061f1bf6cb796e317ecb6d9b8f7b96c54
+sorgu_anlama:
+  acik: true                     # sorgudan fiyat/renk/cinsiyet çıkarıp filtre uygula
+  aday_havuzu: 500               # filtre varken BM25 ve vektör aramasından alınacak aday sayısı
+  tur_koruma:                    # filtre azsa alakasız türdeki ürünlerin girmesini önler
+    acik: true                   # false: kategori adımı ve gevşetme atlanır
+    bakilan_ilk: 30              # filtresiz birleşik listenin kategorisine bakılan ürün sayısı
+    en_az_pay: 0.15              # bir kategorinin tür sayılması için asgari pay
+    baskin_pay: 0.40             # en kalabalık kategori bundan azsa sorgu belirsizdir (koruma yok)
+    tur_sorgusu_kullan: true     # true: kategori kümesi renk/cinsiyet çıkarılmış sorgunun hafif aramasından bulunur; false: tam sorgunun listesi
+    bakilan_havuz: 100           # tür aramasında (BM25 + vektör) çekilen aday sayısı
+    en_az_sonuc: 10              # tam filtreli benzersiz ürün bundan azsa renk/cinsiyet gevşetilir
+  kesin_renkler:                 # renk -> sorguda geçebilecek yazımlar (filtre olur)
+    Siyah: [siyah, black]
+    Beyaz: [beyaz, white]
+    Gri: [gri, gray, grey]
+    Pembe: [pembe, pink]
+    Bej: [bej, beige]
+    Kahverengi: [kahverengi, brown]
+    Mavi: [mavi, blue]
+    Yeşil: [yeşil, green]
+    Lacivert: [lacivert, navy]
+    Turuncu: [turuncu, orange]
+    Kırmızı: [kırmızı, red]
+    Sarı: [sarı, yellow]
+    Mor: [mor, purple]
+    Haki: [haki, khaki]
+    Ekru: [ekru]
+    Bordo: [bordo]
+    Turkuaz: [turkuaz, turquoise]
+  belirsiz_renkler: [altın, gümüş, bronz, gold, silver, metalik, inox, rose]   # filtre OLMAZ, yalnızca bilinen renk sayılır
+  cinsiyet:                      # ürün cinsiyeti -> sorguda geçebilecek yazımlar
+    Kadın: [kadın, bayan]
+    Erkek: [erkek]
+    Çocuk: [çocuk, kız, bebek]
