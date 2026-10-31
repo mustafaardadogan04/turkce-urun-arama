@@ -49,6 +49,7 @@ hibrit:
   rrf_k: 60                      # küçük k: üst sıralar daha baskın; büyük k: iki listede bulunmak daha önemli
   vektor_modeli: ytu             # test seti sonucuna göre değişecek (e5 | trendyol | ytu)
   sonuc_sayisi: 50               # birleşik listeden kaç ürün döner
+  varyant_gruplama: true         # aynı ürünün renk kopyaları tek satırda toplanır (son adım)
 yeniden_siralama:
   acik: true
   model: ytu                # bge | ytu (ölçüme göre seçilecek)

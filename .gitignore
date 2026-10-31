@@ -27,6 +27,7 @@ olcum/filtreli_etiket*.csv
 olcum/filtreli_etiketsiz.csv
 olcum/filtre_sonuclari.csv
 olcum/filtre_konsol.txt
+olcum/sonuc_*.txt
 
 # Öğrenme defterleri
 deneme_*.ipynb

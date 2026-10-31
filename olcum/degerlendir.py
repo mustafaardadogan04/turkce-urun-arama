@@ -3,7 +3,8 @@
 Kullanım (proje kökünden):
     python olcum/degerlendir.py [--haric O06,K03]
 Girdiler: olcum/test_sorgulari.csv, olcum/etiketler.csv, olcum/sistem_sonuclari.json
-Çıktılar: olcum/sonuclar_ozet.csv, olcum/sonuclar_sorgu.csv
+Çıktılar: olcum/sonuclar_ozet.csv, olcum/sonuclar_sorgu.csv, olcum/sonuclar_grup.csv
+(grup bazlı bölüm için ürün tablosunda varyant_grubu sütunu gerekir)
 """
 import argparse
 import json
@@ -15,6 +16,10 @@ import numpy as np
 import pandas as pd
 
 KOK = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(KOK))
+
+from arama.ayar import ayar_yukle, yol  # noqa: E402
+
 OLCUM = KOK / "olcum"
 K = 10
 SISTEMLER = [
@@ -59,6 +64,83 @@ def sorgu_olcumleri(ilk, etiket):
         mrr = nan
     p1 = float(ilk_rel[0] >= 1) if ilk_rel else 0.0
     return {"ndcg10": ndcg, "recall10": recall, "tam10": tam, "mrr10": mrr, "p1": p1}
+
+
+def grup_haritasi(urunler):
+    """urun_id -> varyant_grubu sözlüğü; sütun yoksa None. Grubu olmayan ürün haritada yer almaz."""
+    if "varyant_grubu" not in urunler.columns:
+        return None
+    return urunler["varyant_grubu"].dropna().to_dict()
+
+
+def grup_olcumleri(ilk, etiket, grup_of):
+    """Grup bazlı nDCG@10, ortalama tekrar ve etiketsiz temsilci sayısı.
+
+    İlk 10 grup anahtarına göre tekrarsızlaştırılır; grup etiketi ilk görülen temsilcinin etiketidir.
+    İdeal DCG için etiketli ürünler grup başına en yüksek etikete indirgenir.
+    """
+    def anahtar(u):
+        return grup_of.get(u, ("_tek", u))  # grubu bilinmeyen ürün kendi grubudur
+
+    goruldu, temsilciler = set(), []
+    for u in ilk[:K]:
+        g = anahtar(u)
+        if g not in goruldu:
+            goruldu.add(g)
+            temsilciler.append(u)
+    etiketsiz_temsilci = sum(1 for u in temsilciler if u not in etiket)
+    rel = [etiket.get(u, 0) for u in temsilciler]  # etiketsiz temsilci = 0
+
+    en_iyi = {}
+    for u, r in etiket.items():
+        g = anahtar(u)
+        en_iyi[g] = max(en_iyi.get(g, 0), r)
+    ideal = dcg(sorted(en_iyi.values(), reverse=True)[:K])
+    ndcg = dcg(rel) / ideal if ideal > 0 else float("nan")
+    return {"ndcg10_grup": ndcg, "tekrar": len(ilk[:K]) - len(temsilciler),
+            "etiketsiz_temsilci": etiketsiz_temsilci}
+
+
+def grup_bolumu(sorgular, sistemler, sonuc, etiketler, urunler, genel):
+    """Grup bazlı sonuç bölümünü basar ve olcum/sonuclar_grup.csv dosyasını yazar."""
+    grup_of = grup_haritasi(urunler)
+    if grup_of is None:
+        print("\nUYARI: ürün tablosunda varyant_grubu yok; grup bazlı bölüm atlandı "
+              "(önce python hazirla_veri.py çalıştırın).")
+        return
+    satirlar = []
+    for r in sorgular.itertuples():
+        etiket = etiketler.get(r.sorgu_id, {})
+        for s in sistemler:
+            liste = sorted(sonuc[s].get(r.sorgu_id, []), key=lambda x: x[1])
+            ilk = [int(x[0]) for x in liste[:K]]
+            satirlar.append({"sorgu_id": r.sorgu_id, "zorluk": r.zorluk, "sistem": s,
+                             **grup_olcumleri(ilk, etiket, grup_of)})
+    g = pd.DataFrame(satirlar)
+    ort = g.groupby("sistem")[["ndcg10_grup", "tekrar"]].mean().reindex(sistemler)
+    zor = g.pivot_table(index="sistem", columns="zorluk", values="ndcg10_grup", aggfunc="mean").reindex(sistemler)
+    zor = zor.reindex(columns=[z for z in ZORLUKLAR if z in zor.columns])
+    etiketsiz = g.groupby("sistem")["etiketsiz_temsilci"].sum().reindex(sistemler)
+
+    print("\nGrup bazlı sonuçlar (ilk 10 varyant_grubu'na göre tekrarsızlaştırılmış)")
+    print(f"{'Sistem':<17}{'nDCG@10 grup':>14}{'nDCG@10 ürün':>14}{'ort. tekrar':>13}{'etiketsiz tems.':>17}")
+    for s in sistemler:
+        print(f"{s:<17}{ort.loc[s, 'ndcg10_grup']:>14.3f}{genel.loc[s, 'ndcg10']:>14.3f}"
+              f"{ort.loc[s, 'tekrar']:>13.2f}{int(etiketsiz[s]):>17}")
+    print("\nGrup bazlı nDCG@10 — zorluğa göre")
+    tablo_yaz([(s, list(zor.loc[s]) + [ort.loc[s, "ndcg10_grup"]]) for s in sistemler],
+              list(zor.columns) + ["genel"])
+    if int(etiketsiz.sum()):
+        print("UYARI: etiketsiz temsilciler 0 sayıldı (yeni temsilciler için aday_havuzu.py yeniden çalıştırılıp etiketlenmeli).")
+
+    cikti = ort.rename(columns={"tekrar": "ort_tekrar"}).copy()
+    cikti["ndcg10_urun"] = genel["ndcg10"]
+    for z in zor.columns:
+        cikti[f"ndcg10_grup_{z}"] = zor[z]
+    cikti["etiketsiz_temsilci"] = etiketsiz
+    cikti.index.name = "sistem"
+    cikti.round(4).to_csv(OLCUM / "sonuclar_grup.csv", encoding="utf-8-sig")
+    print("Yazıldı: olcum/sonuclar_grup.csv")
 
 
 def tablo_yaz(satirlar, sutunlar):
@@ -180,6 +262,10 @@ def main():
     df[["sorgu_id", "zorluk", "sorgu", "sistem"] + METRIKLER].round(4).to_csv(
         OLCUM / "sonuclar_sorgu.csv", index=False, encoding="utf-8-sig")
     print("\nYazıldı: olcum/sonuclar_ozet.csv, olcum/sonuclar_sorgu.csv")
+
+    # Grup bazlı (varyantları birleştirilmiş) sonuçlar
+    urunler = pd.read_parquet(yol(ayar_yukle("tr"), "urunler")).set_index("urun_id")
+    grup_bolumu(sorgular, sistemler, sonuc, etiketler, urunler, genel)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ from arama.birlestir import rrf
 from arama.bm25 import BM25Arama
 from arama.metin import GEREKSIZ_KELIMELER
 from arama.sorgu_anlama import SorguAnlayici, fiyat_cikar, gruplara_ayir
+from arama.varyant import varyantlari_grupla
 from arama.vektor import VektorArama
 from arama.yazim import YazimDuzeltici, model_sorgusu, sozluk_yukle
 from arama.yeniden_sirala import YenidenSiralayici
@@ -65,7 +66,7 @@ class AramaHatti:
         self.ara("deneme ayakkabılar")
         return _ms(t0)
 
-    def ara(self, sorgu, yeniden_sirala=True, filtre=True):
+    def ara(self, sorgu, yeniden_sirala=True, filtre=True, varyant_grupla=None):
         h = self.ayar["hibrit"]
         ys = self.ayar["yeniden_siralama"]
         sureler = {}
@@ -193,10 +194,20 @@ class AramaHatti:
                                    if gevsetildi else []),
                 }
 
+        # Varyant gruplama en son adımdır; ürün tablosunda varyant_grubu yoksa sessizce atlanır
+        if varyant_grupla is None:
+            varyant_grupla = bool(h.get("varyant_gruplama", False))
+        sonuc_gruplanmamis = sonuc
+        if varyant_grupla and "varyant_grubu" in self.urunler.columns and not sonuc.empty:
+            t0 = time.perf_counter()
+            sonuc = varyantlari_grupla(sonuc, self.urunler)
+            sureler["varyant"] = _ms(t0)
+
         sureler["toplam"] = _ms(t_toplam)
         return {
             "orijinal": sorgu, "duzeltilmis": duzeltilmis, "model_metni": model_metni, "duzeltmeler": d["duzeltmeler"],
-            "oneriler": oneriler, "bm25": bm25, "vektor": vektor, "rrf": rrf_sonuc, "sonuc": sonuc, "sureler": sureler,
+            "oneriler": oneriler, "bm25": bm25, "vektor": vektor, "rrf": rrf_sonuc, "sonuc": sonuc,
+            "sonuc_gruplanmamis": sonuc_gruplanmamis, "sureler": sureler,
             "filtreler": filtreler,
         }
 

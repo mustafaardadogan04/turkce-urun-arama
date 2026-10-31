@@ -30,7 +30,7 @@ from arama.yazim import YazimDuzeltici, model_sorgusu, sozluk_yukle  # noqa: E40
 from arama.yeniden_sirala import YenidenSiralayici  # noqa: E402
 
 OLCUM = KOK / "olcum"
-HAVUZ_DERINLIK = 10      # havuza her sistemden alınan ilk N ürün
+HAVUZ_DERINLIK = 10      # havuza her sistemden alınan ilk N ürün (varyant_grubu varsa N benzersiz grup)
 KAYIT_DERINLIK = 50      # JSON'a yazılan liste uzunluğu (bm25 / vektör / rrf)
 VEKTOR_MODELLERI = ["e5", "ytu", "trendyol"]
 SISTEM_SIRASI = [
@@ -167,10 +167,24 @@ def main():
             ysr.bosalt()
 
     # 6) Havuz: sistem başına ilk HAVUZ_DERINLIK ürünün birleşimi
+    # varyant_grubu varsa liste grup-tekrarsızlaştırılır (ilk görülen temsilci kalır); yoksa ilk N ürün
+    grup_of = urunler["varyant_grubu"].dropna().to_dict() if "varyant_grubu" in urunler.columns else None
     kaynak = defaultdict(lambda: defaultdict(dict))  # sorgu_id -> urun_id -> {sistem: sira}
     for ad in SISTEM_SIRASI:
         for sid, liste in sonuc.get(ad, {}).items():
-            for u, s, _ in liste[:HAVUZ_DERINLIK]:
+            if grup_of is None:
+                secilen = liste[:HAVUZ_DERINLIK]
+            else:
+                goruldu, secilen = set(), []
+                for x in liste:
+                    g = grup_of.get(x[0], ("_tek", x[0]))
+                    if g in goruldu:
+                        continue
+                    goruldu.add(g)
+                    secilen.append(x)
+                    if len(secilen) == HAVUZ_DERINLIK:
+                        break
+            for u, s, _ in secilen:
                 kaynak[sid][u][ad] = s
     satirlar = []
     for r in sorgular.itertuples():

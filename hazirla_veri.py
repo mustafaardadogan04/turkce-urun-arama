@@ -24,7 +24,7 @@ SON_KOLONLAR = [
     "urun_id", "baslik", "baslik_temiz", "satici_kodu", "marka", "marka_slug",
     "kategori_yolu", "ust_kategori", "kategori", "cinsiyet", "fiyat", "puan",
     "puan_sayisi", "yorum_sayisi", "guvenilir_puan", "renk", "renk_kaynagi", "materyal", "desen",
-    "ozellikler", "link",
+    "ozellikler", "link", "varyant_grubu",
 ]
 ANA_RENKLER = [
     "siyah", "beyaz", "gri", "pembe", "mavi", "lacivert", "kırmızı", "yeşil", "bej",
@@ -291,6 +291,41 @@ def veri_duzelt(df):
     return df, rapor
 
 
+RENK_DESENI = re.compile(
+    r"(?<![a-zçğıöşü])(?:" + "|".join(ANA_RENKLER) + r")(?![a-zçğıöşü])"
+)
+
+
+def varyant_anahtari(df):
+    """Aynı ürünün renk kopyalarını birleştiren anahtar: marka_slug | renksiz küçük harfli başlık.
+
+    Yalnızca başlıktaki ayrı ana renk kelimeleri çıkarılır; marka anahtara dahil olduğu için
+    marka adındaki renkler (ör. 'Pembe Panjur') gruplamayı bozmaz.
+    """
+    def bir(marka, baslik, urun_id):
+        t = tr_kucuk(baslik) if not bos_mu(baslik) else ""
+        t = " ".join(RENK_DESENI.sub(" ", t).split())
+        if not t:
+            return f"#urun|{urun_id}"  # başlık yalnızca renkten oluşuyorsa kendi grubu
+        return f"{'' if bos_mu(marka) else marka}|{t}"
+
+    return pd.Series(
+        [bir(m, b, u) for m, b, u in zip(df["marka_slug"], df["baslik_temiz"], df["urun_id"])],
+        index=df.index,
+    )
+
+
+def varyant_raporu_yaz(anahtar):
+    """Varyant gruplarının özetini basar."""
+    baslik_yaz("Varyant grupları")
+    boyut = anahtar.value_counts()
+    coklu = boyut[boyut > 1]
+    print(f"Benzersiz grup: {len(boyut)} | Çoklu grup: {len(coklu)} | Çoklu gruptaki ürün: {int(coklu.sum())}")
+    print("En büyük 3 grup:")
+    for k, n in coklu.head(3).items():
+        print(f"  {n:>3}  {k[:90]}")
+
+
 def duzeltme_raporu_yaz(rapor):
     baslik_yaz("Veri düzeltmeleri: cinsiyet")
     print(f"Kadın -> Erkek: {rapor['kadin_erkek']} | Erkek -> Kadın: {rapor['erkek_kadin']} "
@@ -419,6 +454,8 @@ def main():
     })
     cikti, rapor = veri_duzelt(cikti)
     duzeltme_raporu_yaz(rapor)
+    cikti["varyant_grubu"] = varyant_anahtari(cikti)
+    varyant_raporu_yaz(cikti["varyant_grubu"])
     cikti = cikti[SON_KOLONLAR]
     CIKTI.parent.mkdir(parents=True, exist_ok=True)
     cikti.to_parquet(CIKTI, index=False)
