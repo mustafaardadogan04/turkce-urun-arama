@@ -32,11 +32,13 @@ from arama.yeniden_sirala import YenidenSiralayici  # noqa: E402
 OLCUM = KOK / "olcum"
 HAVUZ_DERINLIK = 10      # havuza her sistemden alınan ilk N ürün (varyant_grubu varsa N benzersiz grup)
 KAYIT_DERINLIK = 50      # JSON'a yazılan liste uzunluğu (bm25 / vektör / rrf)
-VEKTOR_MODELLERI = ["e5", "ytu", "trendyol"]
+VEKTOR_MODELLERI = ["e5", "ytu", "trendyol"]  # ince ayarlı ytu_ft ölçümde elendi (docs/DURUM.md)
 SISTEM_SIRASI = [
     "bm25_yok", "bm25_zeyrek", "vektor_e5", "vektor_ytu", "vektor_trendyol",
     "rrf_ytu", "rerank_ytu", "rerank_bge", "rrf_trendyol", "rerank_ytu_trendyol",
+    "rrf4", "rerank_ytu_rrf4", "rerank_bge_rrf4",
 ]
+RRF4_KAYNAKLARI = ("bm25_zeyrek", "vektor_trendyol", "vektor_ytu", "vektor_e5")
 CSV_SUTUNLARI = [
     "sorgu_id", "zorluk", "sorgu", "duzeltilmis", "beklenen", "urun_id", "baslik",
     "kategori_yolu", "marka", "renk", "cinsiyet", "fiyat", "kaynaklar", "kaynak_sayisi",
@@ -140,12 +142,28 @@ def main():
         else:
             warnings.warn(f"{ad} için bm25_zeyrek ve vektor_{vm} gerekli; atlandı.")
 
+    # 4b) Dört kaynaklı RRF: BM25 (zeyrek) + Trendyol + YTÜ + e5 vektörleri
+    if all(a in sonuc for a in RRF4_KAYNAKLARI):
+        t0 = time.perf_counter()
+        sonuc["rrf4"] = {}
+        for sid in sorgular["sorgu_id"]:
+            kaynaklar = {
+                a.replace("vektor_", "v_"): _tablo(sonuc[a][sid], "bm25_puani" if a.startswith("bm25") else "vektor_puani")
+                for a in RRF4_KAYNAKLARI
+            }
+            sonuc["rrf4"][sid] = _liste(rrf(kaynaklar, k=h["rrf_k"]).head(KAYIT_DERINLIK), "rrf_puani")
+        sureler["rrf4"] = time.perf_counter() - t0
+    else:
+        warnings.warn("rrf4 için dört kaynağın hepsi gerekli; atlandı.")
+
     # 5) Yeniden sıralayıcılar (RRF'nin ilk aday_sayisi ürünü)
     # (çıktı adı, sıralayıcı modeli, aday kaynağı); her sıralayıcı bir kez yüklenir
     rerank_isleri = [
         ("rerank_ytu", "ytu", "rrf_ytu"),
         ("rerank_ytu_trendyol", "ytu", "rrf_trendyol"),
         ("rerank_bge", "bge", "rrf_ytu"),
+        ("rerank_ytu_rrf4", "ytu", "rrf4"),
+        ("rerank_bge_rrf4", "bge", "rrf4"),
     ]
     for m in ("ytu", "bge"):
         isler = [(ad, kay) for ad, mm, kay in rerank_isleri if mm == m and kay in sonuc]
@@ -211,7 +229,8 @@ def main():
         "meta": {
             "zaman": datetime.now().isoformat(timespec="seconds"),
             "sorgu_sayisi": len(sorgular),
-            "vektor_surumleri": {m: ayar["vektor"]["modeller"][m]["surum"] for m in VEKTOR_MODELLERI},
+            # ince ayarlı (yerel) modelde surum anahtarı yok
+            "vektor_surumleri": {m: ayar["vektor"]["modeller"][m].get("surum", "yerel") for m in VEKTOR_MODELLERI},
             "siralayici_surumleri": {m: ys["modeller"][m]["surum"] for m in ("ytu", "bge")},
             "rrf_k": h["rrf_k"], "aday_sayisi": ys["aday_sayisi"],
             "duzeltilmis": duzeltilmis,

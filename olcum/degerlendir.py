@@ -25,6 +25,9 @@ K = 10
 SISTEMLER = [
     "bm25_yok", "bm25_zeyrek", "vektor_e5", "vektor_ytu", "vektor_trendyol",
     "rrf_ytu", "rerank_ytu", "rerank_bge", "rrf_trendyol", "rerank_ytu_trendyol",
+    "vektor_ytu_ft", "rrf_ytu_ft", "rerank_ytu_ft",
+    "top_ytu_bge_ort", "top_ytu_bge_rrf", "top_3rerank_rrf", "top_vektor3_rrf", "top_vektor4_rrf",
+    "rrf4", "rerank_ytu_rrf4", "rerank_bge_rrf4", "top_rrf4_ytu_bge_rrf", "top_rrf4_ytu_bge_ort",
 ]
 ZORLUKLAR = ["kolay", "orta", "zor"]
 METRIKLER = ["ndcg10", "recall10", "tam10", "mrr10", "p1"]
@@ -36,7 +39,19 @@ CIFTLER = [
     ("rrf_trendyol", "rrf_ytu"), ("rrf_trendyol", "vektor_trendyol"),
     ("rerank_ytu_trendyol", "rerank_ytu"), ("rerank_ytu_trendyol", "rrf_trendyol"),
     ("rerank_ytu_trendyol", "rerank_bge"),
+    ("vektor_ytu_ft", "vektor_ytu"), ("vektor_ytu_ft", "vektor_trendyol"),
+    ("rrf_ytu_ft", "rrf_ytu"), ("rerank_ytu_ft", "rerank_ytu"),
+    ("rerank_ytu_ft", "rerank_ytu_trendyol"), ("rerank_ytu_ft", "rerank_bge"),
+    ("top_ytu_bge_ort", "rerank_ytu"), ("top_ytu_bge_ort", "rerank_bge"),
+    ("top_ytu_bge_rrf", "rerank_ytu"), ("top_ytu_bge_rrf", "rerank_bge"),
+    ("top_3rerank_rrf", "rerank_ytu"), ("top_3rerank_rrf", "rerank_bge"),
+    ("top_vektor3_rrf", "rrf_trendyol"), ("top_vektor3_rrf", "vektor_trendyol"),
+    ("top_vektor4_rrf", "rrf_trendyol"), ("top_vektor4_rrf", "vektor_trendyol"),
+    ("rrf4", "rrf_trendyol"), ("rerank_ytu_rrf4", "rerank_ytu"), ("rerank_bge_rrf4", "rerank_bge"),
+    ("top_rrf4_ytu_bge_rrf", "top_ytu_bge_rrf"), ("top_rrf4_ytu_bge_rrf", "rerank_bge"),
+    ("top_rrf4_ytu_bge_ort", "top_ytu_bge_ort"),
 ]
+INCE_AYAR = ["vektor_ytu_ft", "rrf_ytu_ft", "rerank_ytu_ft"]
 ORNEK = 10_000
 TOHUM = 42
 
@@ -191,6 +206,10 @@ def main():
     etk = pd.read_csv(OLCUM / "etiketler.csv", encoding="utf-8-sig", dtype=str).fillna("")
     with open(OLCUM / "sistem_sonuclari.json", encoding="utf-8") as f:
         sonuc = json.load(f)["sistemler"]
+    topluluk_dosyasi = OLCUM / "sistem_sonuclari_topluluk.json"  # topluluk.py çıktısı (varsa eklenir)
+    if topluluk_dosyasi.exists():
+        with open(topluluk_dosyasi, encoding="utf-8") as f:
+            sonuc.update(json.load(f)["sistemler"])
 
     etiketler = {}  # sorgu_id -> {urun_id: etiket}
     for r in etk.itertuples():
@@ -200,6 +219,9 @@ def main():
     print(f"Dışlanan sorgular: {', '.join(sorted(haric)) if haric else 'yok'}")
     print(f"Değerlendirilen sorgu sayısı: {len(sorgular)}")
     sistemler = [s for s in SISTEMLER if s in sonuc]
+    if any(s in sistemler for s in INCE_AYAR):
+        print("UYARI: ytu_ft eğitiminde test sorgularının ilişkili kategorileri dışlandı "
+              "(egitim/veri/dislanan_kategoriler.json)")
 
     satirlar, etiketsiz = [], 0
     for r in sorgular.itertuples():

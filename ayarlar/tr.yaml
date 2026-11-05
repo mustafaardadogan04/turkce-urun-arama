@@ -45,6 +45,9 @@ vektor:
       ad: ytu-ce-cosmos/modernbert-tr-embed
       surum: 855820e0079102805908d60d32cd9fd59c970b80
       sorgu_prompt_adi: query
+    ytu_ft:                      # ytu'nun e-ticaret verisiyle ince ayarlı hali (egitim/egit.py üretir)
+      yerel_yol: Veri/Modeller/ytu_ft   # proje köküne göre; sürüm/uzak kod yok, çevrimdışı yüklenir
+      sorgu_prompt_adi: query
 hibrit:
   rrf_k: 60                      # küçük k: üst sıralar daha baskın; büyük k: iki listede bulunmak daha önemli
   vektor_modeli: ytu             # test seti sonucuna göre değişecek (e5 | trendyol | ytu)
@@ -98,3 +101,28 @@ sorgu_anlama:
     Kadın: [kadın, bayan]
     Erkek: [erkek]
     Çocuk: [çocuk, kız, bebek]
+egitim:                          # egitim/egit.py (özel eğitim döngüsü)
+  temel_model: ytu               # vektor.modeller altındaki anahtar
+  ogrenme_orani: 5.0e-6          # 2. deneme: düşük oran (unutmayı azaltır)
+  egitilen_katman: 6             # yalnızca son N transformer katmanı + son norm eğitilir (0/null: hepsi)
+  enterpolasyon: 0.5             # WiSE-FT: son = (1-a)*taban + a*ince_ayarli (1: ham model)
+  agirlik_sonumu: 0.01
+  isinma_orani: 0.1              # toplam adımın bu kadarında doğrusal ısınma, sonra doğrusal azalma
+  epoch: 1
+  toplu_boyut: 32                # etkin toplu boyut (optimizer adımı başına örnek)
+  mikro_boyut: 16                # tek ileri/geri geçişteki örnek; toplu_boyut'tan küçükse gradient accumulation (toplu içi negatifler mikro toplu ile sınırlı)
+  ispat_adimi: 100               # doğrulama aralığı (optimizer adımı)
+  gomme_dondur: true             # kelime gömme matrisini dondur (optimizer belleğini düşürür)
+  gradient_checkpointing: false  # true: bellek azalır, hız düşer
+  fp16: true                     # autocast + GradScaler
+  sorgu_en_uzun: 32              # token
+  urun_en_uzun: 128              # token
+  olcek: 20                      # kayıp logit ölçeği (1/sıcaklık)
+  grad_kirpma: 1.0
+  seed: 42
+  veri_klasoru: egitim/veri      # egitim.jsonl, dogrulama.jsonl
+  cikti_klasoru: Veri/Modeller/ytu_ft            # enterpolasyonlu model
+  ham_cikti_klasoru: Veri/Modeller/ytu_ft_ham    # enterpolasyonsuz (a=1) en iyi checkpoint
+  dogal_urun_basina: 5           # doğal sorgu başına en çok bu kadar farklı ürün pozitif olur (uret_veri.py)
+  zor_negatif_atla: 5            # zor negatif: elemeden sonra ilk N aday atlanır (yanlış negatif riski)
+  zor_negatif_aralik: 60         # ... ilk bu kadar aday içinden rastgele biri seçilir (zor_negatif.py)

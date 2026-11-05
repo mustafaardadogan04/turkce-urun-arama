@@ -1,6 +1,7 @@
 """Hibrit arama projesi: anlam (embedding) dizinlerini kurup diske yazar.
 
-Kullanım: python hazirlik_vektor.py [e5 trendyol ytu]   (boşsa hepsi: e5, ytu, trendyol)
+Kullanım: python hazirlik_vektor.py [e5 trendyol ytu ytu_ft]
+(boşsa e5, ytu, trendyol ve — eğitilmişse — ytu_ft)
 """
 import sys
 import traceback
@@ -8,7 +9,7 @@ import traceback
 import pandas as pd
 
 from arama.ayar import ayar_yukle, yol
-from arama.vektor import VektorArama
+from arama.vektor import VektorArama, yerel_yol_coz
 
 SIRA = ["e5", "ytu", "trendyol"]
 
@@ -20,10 +21,23 @@ def klasor_mb(klasor):
 def main():
     ayar = ayar_yukle("tr")
     modeller = ayar["vektor"]["modeller"]
-    istenen = sys.argv[1:] or ([k for k in SIRA if k in modeller] + [k for k in modeller if k not in SIRA])
+    yerel_eksik = [k for k, m in modeller.items() if yerel_yol_coz(m) is not None and not yerel_yol_coz(m).is_dir()]
+    if sys.argv[1:]:
+        istenen = sys.argv[1:]
+    else:
+        # Yerel (ince ayarlı) model henüz eğitilmediyse varsayılan listeden çıkar
+        istenen = [k for k in SIRA if k in modeller] + [k for k in modeller if k not in SIRA]
+        istenen = [k for k in istenen if k not in yerel_eksik]
+        for k in yerel_eksik:
+            print(f"Not: [{k}] atlandı, yerel model yok ({yerel_yol_coz(modeller[k])}).")
     bilinmeyen = [k for k in istenen if k not in modeller]
     if bilinmeyen:
         print(f"HATA: Bilinmeyen model: {', '.join(bilinmeyen)} (seçenekler: {', '.join(modeller)})")
+        sys.exit(1)
+
+    eksik = [k for k in istenen if k in yerel_eksik]
+    if eksik:
+        print(f"HATA: Yerel model bulunamadı: {', '.join(eksik)}. Önce egitim/egit.py çalıştırın.")
         sys.exit(1)
 
     urun_yolu = yol(ayar, "urunler")

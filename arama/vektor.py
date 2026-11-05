@@ -10,6 +10,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from arama.ayar import PROJE_KOKU
+
 SUTUNLAR = ["sira", "urun_id", "vektor_puani"]
 
 
@@ -110,6 +112,79 @@ class _SabitSurumKwargs(dict):
         return super().pop(anahtar, *varsayilan)
 
 
+def yerel_yol_coz(model_ayari):
+    """Ayarda `yerel_yol` varsa proje köküne göre mutlak yolu döndürür, yoksa None."""
+    yerel = model_ayari.get("yerel_yol")
+    if not yerel:
+        return None
+    yerel = Path(yerel)
+    return yerel if yerel.is_absolute() else PROJE_KOKU / yerel
+
+
+def _yerel_iz(model_ayari):
+    """Yerel (ince ayarlı) modelin eğitim tarihi; model yeniden eğitildiyse dizin bayatlar."""
+    yerel = yerel_yol_coz(model_ayari)
+    if yerel is None:
+        return None
+    try:
+        with open(yerel / "egitim_meta.json", encoding="utf-8") as f:
+            return json.load(f).get("tarih")
+    except (OSError, ValueError):
+        return None
+
+
+def model_yukle(model_ayari, ayar_vektor, yarim_hassasiyet=None):
+    """SentenceTransformer'ı çevrimdışı ve sabit sürümle (ya da yerel yoldan) yükler.
+
+    yarim_hassasiyet: None ise ayardaki değer; eğitim için False verilir (fp32 ağırlık).
+    (model, cihaz) döndürür.
+    """
+    # Modeller önceden indirilip sürümü sabitlendi; çevrimdışı mod,
+    # doğrulanmamış kodun/ağırlığın ağdan çekilmesini engeller.
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    import torch
+    import transformers
+    from sentence_transformers import SentenceTransformer
+
+    m = model_ayari
+    yerel = yerel_yol_coz(m)
+    uzak_kod = bool(m.get("uzak_kod", False)) and yerel is None
+    if uzak_kod:
+        uzak_kod_dogrula(m)
+
+    cihaz = "cuda" if torch.cuda.is_available() else "cpu"
+    yarim = ayar_vektor["yarim_hassasiyet"] if yarim_hassasiyet is None else yarim_hassasiyet
+    model_kwargs, config_kwargs, processor_kwargs = {}, {}, {}
+    if cihaz == "cuda" and yarim:
+        # transformers 5'te torch_dtype yerine dtype kullanılır
+        dtype_adi = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
+        model_kwargs[dtype_adi] = torch.float16
+    if uzak_kod:
+        # Uzak kod kaynağı (Alibaba-NLP/new-impl) sabit sürümden çözülür
+        model_kwargs = _SabitSurumKwargs(model_kwargs)
+        model_kwargs["code_revision"] = m["uzak_kod_surumu"]
+        config_kwargs["code_revision"] = m["uzak_kod_surumu"]
+        processor_kwargs["code_revision"] = m["uzak_kod_surumu"]  # tokenizer/işlemci de config'i yeniden çözer
+
+    if yerel is not None:
+        # Yerel ince ayarlı model: revizyon ve uzak kod yok
+        if not yerel.is_dir():
+            raise RuntimeError(f"Yerel model bulunamadı: {yerel}. Önce egitim/egit.py çalıştırılmalı.")
+        model = SentenceTransformer(
+            str(yerel), trust_remote_code=False, device=cihaz, model_kwargs=model_kwargs,
+        )
+    else:
+        model = SentenceTransformer(
+            m["ad"], revision=m["surum"], trust_remote_code=uzak_kod, device=cihaz,
+            model_kwargs=model_kwargs, config_kwargs=config_kwargs,
+            processor_kwargs=processor_kwargs,
+        )
+    if uzak_kod:
+        _uzak_kod_uyumu_onar(model[0].auto_model)
+    model.max_seq_length = min(ayar_vektor["en_uzun"], model.max_seq_length or 10**9)
+    return model, cihaz
+
+
 class VektorArama:
     def __init__(self, ayar, model_anahtari):
         self.ayar_vektor = ayar["vektor"]
@@ -125,44 +200,8 @@ class VektorArama:
     @property
     def model(self):
         if self._model is None:
-            self._model = self._model_yukle()
+            self._model, self.cihaz = model_yukle(self.model_ayari, self.ayar_vektor)
         return self._model
-
-    def _model_yukle(self):
-        # Modeller önceden indirilip sürümü sabitlendi; çevrimdışı mod,
-        # doğrulanmamış kodun/ağırlığın ağdan çekilmesini engeller.
-        os.environ["HF_HUB_OFFLINE"] = "1"
-        import torch
-        import transformers
-        from sentence_transformers import SentenceTransformer
-
-        m = self.model_ayari
-        uzak_kod = bool(m.get("uzak_kod", False))
-        if uzak_kod:
-            uzak_kod_dogrula(m)
-
-        self.cihaz = "cuda" if torch.cuda.is_available() else "cpu"
-        model_kwargs, config_kwargs, processor_kwargs = {}, {}, {}
-        if self.cihaz == "cuda" and self.ayar_vektor["yarim_hassasiyet"]:
-            # transformers 5'te torch_dtype yerine dtype kullanılır
-            dtype_adi = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
-            model_kwargs[dtype_adi] = torch.float16
-        if uzak_kod:
-            # Uzak kod kaynağı (Alibaba-NLP/new-impl) sabit sürümden çözülür
-            model_kwargs = _SabitSurumKwargs(model_kwargs)
-            model_kwargs["code_revision"] = m["uzak_kod_surumu"]
-            config_kwargs["code_revision"] = m["uzak_kod_surumu"]
-            processor_kwargs["code_revision"] = m["uzak_kod_surumu"]  # tokenizer/işlemci de config'i yeniden çözer
-
-        model = SentenceTransformer(
-            m["ad"], revision=m["surum"], trust_remote_code=uzak_kod, device=self.cihaz,
-            model_kwargs=model_kwargs, config_kwargs=config_kwargs,
-            processor_kwargs=processor_kwargs,
-        )
-        if uzak_kod:
-            _uzak_kod_uyumu_onar(model[0].auto_model)
-        model.max_seq_length = min(self.ayar_vektor["en_uzun"], model.max_seq_length or 10**9)
-        return model
 
     def urun_metni(self, satir):
         """Ürün alanlarından boş olmayanları ' | ' ile birleştirir."""
@@ -224,8 +263,9 @@ class VektorArama:
         np.save(klasor / "urun_idleri.npy", np.asarray(self.urun_idleri))
         meta = {
             "model_anahtari": self.model_anahtari,
-            "ad": self.model_ayari["ad"],
-            "surum": self.model_ayari["surum"],
+            "ad": self.model_ayari.get("ad") or self.model_ayari.get("yerel_yol"),
+            "surum": self.model_ayari.get("surum"),
+            "yerel_iz": _yerel_iz(self.model_ayari),
             "alanlar": self.ayar_vektor["urun_alanlari"],
             "boyut": self.boyut,
             "urun_sayisi": len(self.urun_idleri),
@@ -247,7 +287,8 @@ class VektorArama:
             meta = json.load(f)
         nesne.boyut = meta["boyut"]
         m = nesne.model_ayari
-        if (meta["ad"] != m["ad"] or meta["surum"] != m["surum"]
+        if (meta["ad"] != (m.get("ad") or m.get("yerel_yol")) or meta.get("surum") != m.get("surum")
+                or meta.get("yerel_iz") != _yerel_iz(m)
                 or meta["alanlar"] != nesne.ayar_vektor["urun_alanlari"]):
             warnings.warn(
                 f"Vektör dizini [{model_anahtari}] farklı ayarlarla kurulmuş; "
