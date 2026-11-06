@@ -26,7 +26,8 @@ def varyantlari_grupla(sonuc_df, urunler, en_fazla_varyant=None):
 
     Her grubun en yüksek sıralı satırı temsilci kalır; diğer üyeler `varyantlar` listesine girer,
     `varyant_sayisi` temsilci dahil gruptaki sonuç ürünü sayısıdır. Gruplama filtre_durumu
-    ("uyan"/"yakin") içinde ayrı yapılır; mevcut sıra korunur ve sira 1..n yeniden numaralanır.
+    ("uyan"/"yakin") içinde ayrı yapılır; yalnız grubu "uyan" bölümünde zaten temsilci sahibi olan "yakin"
+    satırı ayrı satır olmaz, o temsilcinin varyantlarına katılır. Mevcut sıra korunur ve sira 1..n yeniden numaralanır.
     `varyant_grubu` sütunu yoksa tablo gruplanmadan (varyant_sayisi=1) döner.
     """
     sonuc = sonuc_df.copy()
@@ -57,6 +58,8 @@ def varyantlari_grupla(sonuc_df, urunler, en_fazla_varyant=None):
             uyeler[i] = []
             continue
         t = temsilci.get((d, g))
+        if t is None and d == "yakin":  # grubu uyan'da zaten gösterilen yakın satır tekrar etmez
+            t = temsilci.get(("uyan", g))
         if t is None:
             temsilci[(d, g)] = i
             uyeler[i] = []

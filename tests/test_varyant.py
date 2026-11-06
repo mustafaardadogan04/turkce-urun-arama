@@ -76,10 +76,10 @@ def test_en_fazla_varyant():
 
 def test_filtre_durumu_ayrimi():
     s = varyantlari_grupla(_sonuc([1, 2, 3, 6], ["uyan", "uyan", "yakin", "yakin"]), _urunler())
-    # 3 (yakın) uyan grubundaki 1'e katılmaz; yakın içinde 3 temsilci, 6 varyant
-    assert list(s["urun_id"]) == [1, 2, 3]
-    assert list(s["filtre_durumu"]) == ["uyan", "uyan", "yakin"]
-    assert list(s["varyant_sayisi"]) == [1, 1, 2]
+    # 3 ve 6 (yakın) uyan grubundaki 1 ile aynı grupta: ayrı satır olmaz, 1'in varyantlarına katılır
+    assert list(s["urun_id"]) == [1, 2]
+    assert list(s["filtre_durumu"]) == ["uyan", "uyan"]
+    assert list(s["varyant_sayisi"]) == [3, 1]
 
 
 def test_sutun_yoksa_degismez():
@@ -96,6 +96,28 @@ def test_nan_grup_gruplanmaz():
     u.loc[[1, 3], "varyant_grubu"] = None
     s = varyantlari_grupla(_sonuc([1, 3, 6]), u)
     assert list(s["urun_id"]) == [1, 3, 6]
+
+
+def test_yakin_uyan_grubuna_katilir():
+    s = varyantlari_grupla(_sonuc([1, 2, 3, 4, 6], ["uyan", "uyan", "yakin", "yakin", "yakin"]), _urunler())
+    # 3 ve 6 (grup a) uyan temsilcisi 1'e katılır; 4 (grup c) yakında ayrı kalır
+    assert list(s["urun_id"]) == [1, 2, 4]
+    assert list(s["filtre_durumu"]) == ["uyan", "uyan", "yakin"]
+    assert list(s["varyant_sayisi"]) == [3, 1, 1]
+    assert [v["urun_id"] for v in s.iloc[0]["varyantlar"]] == [3, 6]
+    assert list(s["sira"]) == [1, 2, 3]
+
+
+def test_yakin_kendi_icinde_gruplanir():
+    s = varyantlari_grupla(_sonuc([1, 4, 2, 5], ["uyan", "yakin", "yakin", "yakin"]), _urunler())
+    # b grubu uyan'da yok: 2 yakın temsilci, 5 ona katılır
+    assert list(s["urun_id"]) == [1, 4, 2]
+    assert list(s["varyant_sayisi"]) == [1, 1, 2]
+
+
+def test_filtre_durumu_yoksa_tek_bolum():
+    s = varyantlari_grupla(_sonuc([1, 3, 6]), _urunler())
+    assert list(s["urun_id"]) == [1] and list(s["varyant_sayisi"]) == [3]
 
 
 if __name__ == "__main__":

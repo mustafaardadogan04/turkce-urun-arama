@@ -9,7 +9,9 @@ from arama.ayar import ayar_yukle, yol
 from arama.birlestir import rrf
 from arama.bm25 import BM25Arama
 from arama.metin import GEREKSIZ_KELIMELER
-from arama.sorgu_anlama import SorguAnlayici, fiyat_cikar, gruplara_ayir
+from arama.sorgu_anlama import (
+    RENK_KADEMELERI, SorguAnlayici, fiyat_cikar, gruplara_ayir, kademeye_gore_sirala, renk_uyumu,
+)
 from arama.varyant import varyantlari_grupla
 from arama.vektor import VektorArama
 from arama.yazim import YazimDuzeltici, model_sorgusu, sozluk_yukle
@@ -66,7 +68,7 @@ class AramaHatti:
         self.ara("deneme ayakkabılar")
         return _ms(t0)
 
-    def ara(self, sorgu, yeniden_sirala=True, filtre=True, varyant_grupla=None):
+    def ara(self, sorgu, yeniden_sirala=True, filtre=True, varyant_grupla=None, renk_kademesi=None):
         h = self.ayar["hibrit"]
         ys = self.ayar["yeniden_siralama"]
         sureler = {}
@@ -80,6 +82,11 @@ class AramaHatti:
             temiz, fmin, fmax = fiyat_cikar(sorgu)
             if temiz.strip():  # yalnızca fiyat yazıldıysa özgün sorgu aranır
                 arama_sorgusu = temiz
+        if renk_kademesi is None:
+            renk_kademesi = self.anlayici.renk_kademesi if self.anlayici is not None else "kapali"
+        if renk_kademesi not in RENK_KADEMELERI:
+            raise ValueError(
+                f"Geçersiz renk_kademesi: {renk_kademesi!r}; geçerli değerler: {', '.join(RENK_KADEMELERI)}")
         d = self.duzeltici.duzelt(arama_sorgusu)
         duzeltilmis = d["duzeltilmis"]
         oneriler = []
@@ -168,11 +175,18 @@ class AramaHatti:
             sonuc = self._yeniden_sirala(model_metni, rrf_sonuc, ys["aday_sayisi"])
             sureler["yeniden_siralama"] = _ms(t0)
 
-        uyan_sayisi = len(sonuc)
         yakin_sayisi = 0
+        kademe_sayilari = None
+        renk_istendi = suz and bool(filtreler["renk"])
         if suz:
             sonuc = sonuc.copy()
             sonuc["filtre_durumu"] = "uyan"
+            if renk_istendi and not sonuc.empty:
+                # Renk uyumu her zaman yazılır (şeffaflık, ileride LightGBM özelliği); sıralama yalnızca ayar açıksa değişir
+                sonuc["renk_uyumu"] = self._renk_uyumu(sonuc, filtreler).to_numpy()
+                sonuc = kademeye_gore_sirala(sonuc, sonuc["renk_uyumu"], renk_kademesi)
+                kademe_sayilari = {k: int((sonuc["renk_uyumu"] == k).sum()) for k in ("kesin", "kismi", "bilinmiyor")}
+            uyan_sayisi = len(sonuc)
             if yakin_listeler:
                 yakin = rrf({"bm25": yakin_listeler[0], "vektor": yakin_listeler[1]}, k=h["rrf_k"]).head(h["sonuc_sayisi"])
                 if siralanacak and not yakin.empty:
@@ -181,6 +195,8 @@ class AramaHatti:
                     sureler["yeniden_siralama"] = round(sureler.get("yeniden_siralama", 0) + _ms(t0), 1)
                 yakin = yakin.copy()
                 yakin["filtre_durumu"] = "yakin"
+                if renk_istendi:
+                    yakin["renk_uyumu"] = self._renk_uyumu(yakin, filtreler).to_numpy()
                 sonuc = pd.concat([sonuc, yakin], ignore_index=True).head(h["sonuc_sayisi"])
                 sonuc["sira"] = np.arange(1, len(sonuc) + 1)
                 yakin_sayisi = int((sonuc["filtre_durumu"] == "yakin").sum())
@@ -189,6 +205,7 @@ class AramaHatti:
                     **filtreler,
                     "tur_kategorileri": sorted(kategoriler) if kategoriler is not None else None,
                     "tur_sorgusu": tur_sorgusu,
+                    "renk_kademesi": renk_kademesi, "renk_kademe_sayilari": kademe_sayilari,
                     "uyan_sayisi": uyan_sayisi, "yakin_sayisi": yakin_sayisi, "gevsetildi": gevsetildi,
                     "gevsetilen": ([a for a, v in (("renk", filtreler["renk"]), ("cinsiyet", filtreler["cinsiyet"])) if v]
                                    if gevsetildi else []),
@@ -214,6 +231,11 @@ class AramaHatti:
     def _suz(self, liste, filtreler, aday_sayisi, kategoriler=None, gevset=False):
         """Aday listesini filtreden (ve tür kategorilerinden) geçirir ve ilk aday_sayisi kaydı tutar."""
         return self.anlayici.filtre_uygula(liste, self.urunler, filtreler, kategoriler, gevset).head(aday_sayisi)
+
+    def _renk_uyumu(self, liste, filtreler):
+        """Listedeki ürünlerin istenen renkle uyumu (kesin | kismi | bilinmiyor)."""
+        satirlar = self.urunler.reindex(liste["urun_id"].tolist())
+        return renk_uyumu(satirlar, filtreler["renk"], self.anlayici.bilinen_renkler)
 
     def _yeniden_sirala(self, sorgu, rrf_sonuc, aday_sayisi):
         """RRF listesinin ilk aday_sayisi ürününü yeniden sıralar; kalanlar sırasıyla arkaya eklenir."""

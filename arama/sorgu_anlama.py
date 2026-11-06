@@ -157,6 +157,11 @@ class SorguAnlayici:
             | {tr_kucuk(ad) for ad in ayar["kesin_renkler"]}
             | {tr_kucuk(b) for b in ayar["belirsiz_renkler"]}
         )
+        self.aileler = aile_haritasi((ayar.get("tur_koruma") or {}).get("kategori_aileleri"))
+        self.renk_kademesi = ayar.get("renk_kademesi", "kapali")
+        if self.renk_kademesi not in RENK_KADEMELERI:
+            raise ValueError(
+                f"Geçersiz renk_kademesi: {self.renk_kademesi!r}; geçerli değerler: {', '.join(RENK_KADEMELERI)}")
 
     def fiyat_cikar(self, metin):
         return fiyat_cikar(metin)
@@ -238,18 +243,30 @@ class SorguAnlayici:
         return self.filtreler(fmin, fmax, kesin, yumusak, cinsiyet, bulunanlar, temiz)
 
     def filtre_uygula(self, sonuc_df, urunler, filtreler, kategoriler=None, gevset=False):
-        return filtre_uygula(sonuc_df, urunler, filtreler, self.bilinen_renkler, kategoriler, gevset)
+        return filtre_uygula(sonuc_df, urunler, filtreler, self.bilinen_renkler, kategoriler, gevset, self.aileler)
 
     def tur_kategorileri(self, birlesik_df, urunler):
-        return tur_kategorileri(birlesik_df, urunler, self.ayar.get("tur_koruma") or {})
+        return tur_kategorileri(birlesik_df, urunler, self.ayar.get("tur_koruma") or {}, self.aileler)
 
 
-def tur_kategorileri(birlesik_df, urunler, ayar):
-    """Filtresiz birleşik listenin baskın ürün türlerini (kategori kümesi) bulur.
+def aile_haritasi(aileler):
+    """{aile: [kategori, ...]} ayarından {tr_kucuk(kategori): aile} eşlemesi kurar (aile anahtarı tr_kucuk)."""
+    return {tr_kucuk(k): tr_kucuk(aile) for aile, kategoriler in (aileler or {}).items() for k in kategoriler}
+
+
+def _aileye_cevir(kategoriler, aileler):
+    """Kategori serisini tr_kucuk ile normalize eder; ailesi olanı aile anahtarına çevirir (yoksa kendisi)."""
+    kucuk = kategoriler.map(tr_kucuk)
+    return kucuk.map(lambda k: aileler.get(k, k)) if aileler else kucuk
+
+
+def tur_kategorileri(birlesik_df, urunler, ayar, aileler=None):
+    """Filtresiz birleşik listenin baskın ürün türlerini (kategori ailesi kümesi) bulur.
 
     İlk `bakilan_ilk` ürünün kategorileri sayılır. En kalabalık kategorinin payı `baskin_pay` altındaysa
     sorgu belirsizdir -> None (tür koruması uygulanmaz). Aksi hâlde payı `en_az_pay` ve üstü olan
-    kategorilerin (tr_kucuk ile normalize) kümesi döner.
+    kategorilerin (tr_kucuk ile normalize) kümesi döner. `aileler` (aile_haritasi çıktısı) verilirse paylar
+    aile bazında hesaplanır ve küme aile anahtarlarından oluşur; verilmezse her kategori kendi ailesidir.
     """
     ayar = ayar or {}
     bakilan = int(ayar.get("bakilan_ilk", 30))
@@ -260,7 +277,7 @@ def tur_kategorileri(birlesik_df, urunler, ayar):
     if "urun_id" in urunler.columns:
         urunler = urunler.set_index("urun_id")
     idler = birlesik_df["urun_id"].head(bakilan).tolist()
-    kategoriler = urunler.reindex(idler)["kategori"].map(tr_kucuk)
+    kategoriler = _aileye_cevir(urunler.reindex(idler)["kategori"], aileler)
     kategoriler = kategoriler[kategoriler != ""]  # kategorisi bilinmeyenler paya girmez
     if kategoriler.empty:
         return None
@@ -300,13 +317,14 @@ def gruplara_ayir(uyan_listeler, gevsek_uretici, en_az_sonuc):
     return True, yakin
 
 
-def filtre_uygula(sonuc_df, urunler, filtreler, bilinen_renkler=None, kategoriler=None, gevset=False):
+def filtre_uygula(sonuc_df, urunler, filtreler, bilinen_renkler=None, kategoriler=None, gevset=False, aileler=None):
     """Sonuç listesini süzer; sira 1..n yeniden yazılır.
 
     Fiyat sert; renkte boş, 'çok renkli', istenen ve bilinmeyen (bozuk) renkler kalır, başka bilinen renk elenir;
     cinsiyette boş ve unisex kalır. Belirsiz (yumuşak) renkler hiçbir zaman eleme yapmaz.
     kategoriler (küme, tr_kucuk) verilirse kategorisi kümede olmayan ürünler elenir; gevset=True renk ve
-    cinsiyet filtrelerini atlar (fiyat ve kategori korunur).
+    cinsiyet filtrelerini atlar (fiyat ve kategori korunur). `aileler` verilirse kategori kontrolü ürünün
+    ailesiyle yapılır; kategorisi boş ürünler elenmez (tür bilinmiyorsa eleme).
     """
     filtreler = filtreler or {}
     if sonuc_df is None or sonuc_df.empty or not (filtreler.get("var") or kategoriler is not None):
@@ -329,7 +347,15 @@ def filtre_uygula(sonuc_df, urunler, filtreler, bilinen_renkler=None, kategorile
     istenen = {tr_kucuk(r) for r in filtreler.get("renk") or []}
     if istenen and not gevset:
         renk = ozet["renk"].map(tr_kucuk).reset_index(drop=True)
-        tut &= (renk == "") | (renk == "çok renkli") | renk.isin(istenen) | ~renk.isin(bilinen)
+        uyar = (renk == "") | (renk == "çok renkli") | renk.isin(istenen) | ~renk.isin(bilinen)
+        # Renk alanı ile başlık bazı ürünlerde çelişir (625 ürün): ikisinden biri uyuyorsa ürün elenmez
+        if "baslik_renk" in ozet.columns:
+            uyar |= ozet["baslik_renk"].map(tr_kucuk).reset_index(drop=True).isin(istenen)
+        # Başlıkta birden çok renk geçen ürünler: istenen renk bunlardan biriyse ürün elenmez
+        if "baslik_renkleri" in ozet.columns:
+            uyar |= ozet["baslik_renkleri"].map(
+                lambda l: bool({tr_kucuk(r) for r in _liste(l)} & istenen)).reset_index(drop=True)
+        tut &= uyar
 
     cinsiyet = tr_kucuk(filtreler.get("cinsiyet"))
     if cinsiyet and not gevset:
@@ -338,9 +364,72 @@ def filtre_uygula(sonuc_df, urunler, filtreler, bilinen_renkler=None, kategorile
 
     if kategoriler is not None:
         izinli = {tr_kucuk(k) for k in kategoriler}
-        tut &= ozet["kategori"].map(tr_kucuk).reset_index(drop=True).isin(izinli)
+        kat = _aileye_cevir(ozet["kategori"], aileler).reset_index(drop=True)
+        tut &= (kat == "") | kat.isin(izinli)
 
     sonuc = sonuc_df[tut.to_numpy()].reset_index(drop=True)
+    if "sira" in sonuc.columns:
+        sonuc["sira"] = range(1, len(sonuc) + 1)
+    return sonuc
+
+
+RENK_KADEMELERI = ("kapali", "cift_renk", "cift_ve_bilinmeyen")
+
+
+def _liste(deger):
+    """Parquet'ten gelen liste/dizi/boş değeri düz listeye çevirir."""
+    if deger is None or (isinstance(deger, float) and pd.isna(deger)):
+        return []
+    return [x for x in list(deger) if isinstance(x, str) and x]
+
+
+def renk_uyumu(urun_satirlari, istenen, bilinen_renkler=None):
+    """Her ürün için renk uyumu: 'kesin' | 'kismi' | 'bilinmiyor' (pd.Series, girişle aynı indeks).
+
+    K = bilinen renk alanı (boş/'çok renkli'/bozuk değil) ∪ başlık renkleri (yoksa baslik_renk).
+    K boş ve alan 'çok renkli' değilse bilinmiyor; K istenenin altkümesi ve alan 'çok renkli' değilse kesin; aksi kısmi.
+    """
+    bilinen = bilinen_renkler if bilinen_renkler is not None else VARSAYILAN_BILINEN_RENKLER
+    istenen = {tr_kucuk(r) for r in istenen}
+    renkler = urun_satirlari["renk"] if "renk" in urun_satirlari.columns else pd.Series("", index=urun_satirlari.index)
+    if "baslik_renkleri" in urun_satirlari.columns:
+        basliklar = urun_satirlari["baslik_renkleri"].map(_liste)
+    elif "baslik_renk" in urun_satirlari.columns:
+        basliklar = urun_satirlari["baslik_renk"].map(lambda r: _liste([r]) if isinstance(r, str) else [])
+    else:
+        basliklar = pd.Series([[] for _ in range(len(urun_satirlari))], index=urun_satirlari.index)
+
+    def sinifla(alan, baslik):
+        a = tr_kucuk(alan)
+        cok = a == "çok renkli"
+        k = {tr_kucuk(r) for r in baslik}
+        if a and not cok and a in bilinen:
+            k.add(a)
+        if cok:
+            return "kismi"
+        if not k:
+            return "bilinmiyor"
+        return "kesin" if k <= istenen else "kismi"
+
+    return pd.Series([sinifla(a, b) for a, b in zip(renkler, basliklar)], index=urun_satirlari.index, dtype=object)
+
+
+def kademeye_gore_sirala(df, uyum_serisi, kademe):
+    """Sonuç listesini renk kademesine göre kararlı (stabil) yeniden sıralar; sira 1..n yazılır.
+
+    kapali: değişmez; cift_renk: 'kismi' olanlar sona; cift_ve_bilinmeyen: önce 'kesin', sonra diğerleri.
+    """
+    if kademe not in RENK_KADEMELERI:
+        raise ValueError(f"Geçersiz renk_kademesi: {kademe!r}; geçerli değerler: {', '.join(RENK_KADEMELERI)}")
+    if kademe == "kapali" or df is None or df.empty:
+        return df
+    uyum = pd.Series(list(uyum_serisi), index=range(len(df)))
+    if kademe == "cift_renk":
+        anahtar = (uyum == "kismi").astype(int)
+    else:
+        anahtar = (uyum != "kesin").astype(int)
+    sira = anahtar.sort_values(kind="stable").index
+    sonuc = df.iloc[list(sira)].reset_index(drop=True)
     if "sira" in sonuc.columns:
         sonuc["sira"] = range(1, len(sonuc) + 1)
     return sonuc

@@ -156,6 +156,44 @@ def test_tur_sorgusu_bos_none():
     assert ANLAYICI.tur_sorgusu("siyah") is None
 
 
+# ---- Kategori aileleri ve boş kategori ----
+AILELER = {"sneaker": "ayakkabi", "koşu ayakkabısı": "ayakkabi"}
+
+
+def test_tur_aile_payi():
+    u = _urunler(["Sneaker"] * 5 + ["Koşu Ayakkabısı"] * 3 + ["Çanta"] * 2)
+    liste = _liste(list(range(1, 11)))
+    # ailesiz: sneaker %50, koşu ayakkabısı %30, çanta %20 ayrı kategoridir
+    assert tur_kategorileri(liste, u, AYAR) == {"sneaker", "koşu ayakkabısı", "çanta"}
+    kume = tur_kategorileri(liste, u, AYAR, AILELER)
+    assert kume == {"ayakkabi", "çanta"}  # çanta %20 >= en_az_pay
+    u2 = _urunler(["Sneaker"] * 5 + ["Koşu Ayakkabısı"] * 3 + ["Çanta"] + ["Valiz"])
+    assert tur_kategorileri(liste, u2, AYAR, AILELER) == {"ayakkabi"}  # çanta ve valiz %10
+
+
+def test_filtre_aile_ile():
+    u = _urunler(["Sneaker", "Koşu Ayakkabısı", "Çanta"])
+    f = {"var": False}
+    sonuc = filtre_uygula(_liste([1, 2, 3]), u, f, kategoriler={"ayakkabi"}, aileler=AILELER)
+    assert _idler(sonuc) == [1, 2]
+    # aile verilmezse eski davranış: kategori kendisi
+    assert _idler(filtre_uygula(_liste([1, 2, 3]), u, f, kategoriler={"sneaker"})) == [1]
+
+
+def test_filtre_bos_kategori_elenmez():
+    u = _urunler(["Tişört", None, "Valiz"])
+    f = {"var": False}
+    assert _idler(filtre_uygula(_liste([1, 2, 3]), u, f, kategoriler={"tişört"})) == [1, 2]
+
+
+def test_ayar_aileleri_kurulur():
+    a = SorguAnlayici(ayar_yukle("tr")["sorgu_anlama"])
+    assert a.aileler["sneaker"] == "ayakkabi"
+    assert a.aileler["t-shirt"] == "tisort" and a.aileler["spor t-shirt"] == "tisort"
+    assert a.aileler["büyük beden sütyen"] == "sutyen"
+    assert "çanta" not in a.aileler
+
+
 if __name__ == "__main__":
     basarisiz = 0
     testler = [(ad, f) for ad, f in sorted(globals().items()) if ad.startswith("test_") and callable(f)]

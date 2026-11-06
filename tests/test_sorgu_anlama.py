@@ -195,6 +195,29 @@ def test_filtre_sinifi_urun_id_sutunu():
     assert _idler(sonuc) == [1, 3]
 
 
+# ---- Renk: başlıktan çıkarılan renk (baslik_renk) ----
+def _renkli_urunler(baslik_renk=True):
+    u = pd.DataFrame({
+        "urun_id": [1, 2, 3], "fiyat": [100.0] * 3, "cinsiyet": [""] * 3,
+        "renk": ["Gri", "Gri", "Siyah"],
+    })
+    if baslik_renk:
+        u["baslik_renk"] = ["Siyah", None, None]
+    return u
+
+
+def test_filtre_baslik_renk_kurtarir():
+    f = {"var": True, "renk": ["Siyah"]}
+    sonuc = filtre_uygula(pd.DataFrame({"sira": [1, 2, 3], "urun_id": [1, 2, 3]}), _renkli_urunler(), f)
+    assert sonuc["urun_id"].tolist() == [1, 3]  # 2: alan Gri, başlıkta renk yok -> elenir
+
+
+def test_filtre_baslik_renk_sutunu_yoksa_eski_davranis():
+    f = {"var": True, "renk": ["Siyah"]}
+    sonuc = filtre_uygula(pd.DataFrame({"sira": [1, 2, 3], "urun_id": [1, 2, 3]}), _renkli_urunler(False), f)
+    assert sonuc["urun_id"].tolist() == [3]
+
+
 if __name__ == "__main__":
     basarisiz = 0
     testler = [(ad, f) for ad, f in sorted(globals().items()) if ad.startswith("test_") and callable(f)]

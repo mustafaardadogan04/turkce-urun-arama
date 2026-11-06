@@ -69,6 +69,9 @@ yeniden_siralama:
       surum: d6aabbe061f1bf6cb796e317ecb6d9b8f7b96c54
 sorgu_anlama:
   acik: true                     # sorgudan fiyat/renk/cinsiyet çıkarıp filtre uygula
+  # Renk istendiğinde filtreyi geçen ürünlerin sırası. cift_renk: "kısmi" (başka renk de içeren/çok renkli) ürünler
+  # "kesin" ve "bilinmiyor"ların arkasına; cift_ve_bilinmeyen: önce "kesin", sonra diğerleri. Kademe içinde alaka sırası korunur.
+  renk_kademesi: cift_renk       # kapali | cift_renk | cift_ve_bilinmeyen (2026-11-07 ölçümü: renk_kesin 0,858 -> 0,871, nDCG ~aynı)
   aday_havuzu: 500               # filtre varken BM25 ve vektör aramasından alınacak aday sayısı
   tur_koruma:                    # filtre azsa alakasız türdeki ürünlerin girmesini önler
     acik: true                   # false: kategori adımı ve gevşetme atlanır
@@ -78,6 +81,22 @@ sorgu_anlama:
     tur_sorgusu_kullan: true     # true: kategori kümesi renk/cinsiyet çıkarılmış sorgunun hafif aramasından bulunur; false: tam sorgunun listesi
     bakilan_havuz: 100           # tür aramasında (BM25 + vektör) çekilen aday sayısı
     en_az_sonuc: 10              # tam filtreli benzersiz ürün bundan azsa renk/cinsiyet gevşetilir
+    # Tür aileleri: aynı ürün türünün kategori varyantları tek tür sayılır (pay hesabı ve filtre aile bazında).
+    # Otomatik önek silme kullanılmadı: "Spor Bileklik" takı bilekliği, "Spor Body" bebek body, "Spor Korse" iç giyim korsesi değildir.
+    kategori_aileleri:
+      ayakkabi: [Sneaker, Koşu Ayakkabısı, Yürüyüş Ayakkabısı, Casual Ayakkabı, Outdoor Ayakkabı]
+      akilli_saat: [Akıllı Saat, Akıllı Bileklik, Akıllı Çocuk Saati]
+      tayt: [Tayt, Spor Tayt, Büyük Beden Tayt]
+      tisort: [T-shirt, Spor T-shirt, Büyük Beden T-shirt]
+      esofman_alti: [Eşofman Altı, Spor Eşofman Altı, Büyük Beden Eşofman Altı, Tesettür Eşofman Altı, Hamile Eşofman Altı]
+      esofman_takimi: [Eşofman Takımı, Büyük Beden Eşofman Takımı, Tesettür Eşofman Takımı]
+      sort: [Şort, Spor Şort, Büyük Beden Şort]
+      pantolon: [Pantolon, Spor Pantolon, Büyük Beden Pantolon]
+      pijama: [Pijama Takımı, Büyük Beden Pijama Takımı]
+      sweatshirt: [Sweatshirt, Spor Sweatshirt]
+      atlet: [Atlet, Spor Atlet]
+      mont: [Mont, Spor Mont]
+      sutyen: [Sütyen, Büyük Beden Sütyen]
   kesin_renkler:                 # renk -> sorguda geçebilecek yazımlar (filtre olur)
     Siyah: [siyah, black]
     Beyaz: [beyaz, white]
