@@ -6,14 +6,14 @@ import numpy as np
 import pandas as pd
 
 from arama.ayar import ayar_yukle, yol
-from arama.birlestir import rrf
+from arama.birlestir import puan_ortalamasi, rrf
 from arama.bm25 import BM25Arama
 from arama.metin import GEREKSIZ_KELIMELER
 from arama.sorgu_anlama import (
     RENK_KADEMELERI, SorguAnlayici, fiyat_cikar, gruplara_ayir, kademeye_gore_sirala, renk_uyumu,
 )
 from arama.varyant import varyantlari_grupla
-from arama.vektor import VektorArama
+from arama.vektor import VektorArama, urun_metni
 from arama.yazim import YazimDuzeltici, model_sorgusu, sozluk_yukle
 from arama.yeniden_sirala import YenidenSiralayici
 
@@ -23,25 +23,39 @@ def _ms(t0):
 
 
 class AramaHatti:
-    def __init__(self, ayar=None, vektor_modeli=None, siralayici_modeli=None):
+    def __init__(self, ayar=None, vektor_modeli=None, siralayici_modeli=None, profil=None):
+        """profil: ayardaki `profiller` anahtarı (hafif | tam); verilmezse ayardaki `profil`.
+
+        vektor_modeli / siralayici_modeli verilirse profilin ilgili listesini tek modelle değiştirir.
+        """
         ayar = ayar or ayar_yukle("tr")
         self.ayar = ayar
         klasor = yol(ayar, "dizin_klasoru")
         kok = ayar["metin"]["kok_bulma"]
-        self.vektor_modeli = vektor_modeli or ayar["hibrit"]["vektor_modeli"]
+        profiller = ayar.get("profiller") or {}
+        self.profil = profil or ayar.get("profil") if profiller else None
+        if self.profil is not None and self.profil not in profiller:
+            raise ValueError(f"Bilinmeyen profil: {self.profil!r}; geçerli: {', '.join(profiller)}")
+        p = profiller.get(self.profil, {})
+        self.vektor_modelleri = ([vektor_modeli] if vektor_modeli
+                                 else list(p.get("vektor_modelleri") or [ayar["hibrit"]["vektor_modeli"]]))
+        self.siralayici_modelleri = ([siralayici_modeli] if siralayici_modeli
+                                     else list(p.get("siralayicilar") or [ayar["yeniden_siralama"]["model"]]))
+        self.siralayici_birlestirme = p.get("siralayici_birlestirme", "ortalama")
+        if self.siralayici_birlestirme != "ortalama":
+            raise ValueError(f"Bilinmeyen siralayici_birlestirme: {self.siralayici_birlestirme!r}")
+        self.vektor_modeli = self.vektor_modelleri[0]  # geriye uyumluluk: ilk model
 
         bm25_dosya = klasor / f"bm25_{kok}.pkl"
         sozluk_dosya = klasor / "sozluk.json"
-        vektor_klasor = klasor / f"vektor_{self.vektor_modeli}"
         if not bm25_dosya.exists():
             raise FileNotFoundError(f"BM25 dizini yok: {bm25_dosya.name}. Önce `python hazirlik.py` çalıştırın.")
         if not sozluk_dosya.exists():
             raise FileNotFoundError(f"Sözlük yok: {sozluk_dosya.name}. Önce `python hazirlik.py` çalıştırın.")
-        if not (vektor_klasor / "faiss.index").exists():
-            raise FileNotFoundError(
-                f"Vektör dizini yok: {vektor_klasor.name}. "
-                f"Önce `python hazirlik_vektor.py {self.vektor_modeli}` çalıştırın."
-            )
+        for m in self.vektor_modelleri:
+            if not (klasor / f"vektor_{m}" / "faiss.index").exists():
+                raise FileNotFoundError(
+                    f"Vektör dizini yok: vektor_{m}. Önce `python hazirlik_vektor.py {m}` çalıştırın.")
 
         # BM25 dizini bu kök bulma yöntemiyle kurulduğu için ayar kopyası ona göre ayarlanır
         ayar_bm25 = copy.deepcopy(ayar)
@@ -50,13 +64,18 @@ class AramaHatti:
         self.duzeltici = YazimDuzeltici(
             sozluk_yukle(sozluk_dosya), ayar["yazim"], GEREKSIZ_KELIMELER, kok_yontemi=kok
         )
-        self.vektor = VektorArama.yukle(vektor_klasor, ayar, self.vektor_modeli)
+        self.vektorler = {m: VektorArama.yukle(klasor / f"vektor_{m}", ayar, m) for m in self.vektor_modelleri}
+        self.vektor = self.vektorler[self.vektor_modeli]
+        # Tek vektör modelinde liste adı "vektor" (eski sütun adları); çoklu modelde "vektor_<model>"
+        tek = len(self.vektorler) == 1
+        self.vektor_adlari = {m: "vektor" if tek else f"vektor_{m}" for m in self.vektorler}
 
         # Ürün tablosu filtreler ve yeniden sıralama için bir kez yüklenir
         self.urunler = pd.read_parquet(yol(ayar, "urunler")).set_index("urun_id")
-        self.siralayici = None
+        self.siralayicilar = {}
         if ayar["yeniden_siralama"]["acik"]:
-            self.siralayici = YenidenSiralayici(ayar, siralayici_modeli)
+            self.siralayicilar = {m: YenidenSiralayici(ayar, m) for m in self.siralayici_modelleri}
+        self.siralayici = next(iter(self.siralayicilar.values()), None)  # geriye uyumluluk: ilk sıralayıcı
 
         # Sorgu anlama (fiyat/renk/cinsiyet filtreleri)
         self.sorgu_anlama = ayar.get("sorgu_anlama") or {}
@@ -120,7 +139,7 @@ class AramaHatti:
         sureler["bm25"] = _ms(t0)
 
         t0 = time.perf_counter()
-        vektor_ham = self.vektor.ara(model_metni, k=havuz)
+        vektor_ham = {ad: self.vektorler[m].ara(model_metni, k=havuz) for m, ad in self.vektor_adlari.items()}
         vektor = vektor_ham
         sureler["vektor"] = _ms(t0)
 
@@ -131,7 +150,7 @@ class AramaHatti:
             # Tür koruması: filtresiz birleşik listenin baskın kategorileri (ek model çağrısı yok)
             t0 = time.perf_counter()
             if tur_acik:
-                birlesik_ham = rrf({"bm25": bm25_ham, "vektor": vektor_ham}, k=h["rrf_k"])
+                birlesik_ham = rrf({"bm25": bm25_ham, **vektor_ham}, k=h["rrf_k"])
                 # Renk/cinsiyet çıkarılmış sorgu farklıysa tür için ayrı, hafif arama yapılır (yeniden sıralama yok)
                 if tk.get("tur_sorgusu_kullan"):
                     aday = self.anlayici.tur_sorgusu(model_metni)
@@ -140,7 +159,7 @@ class AramaHatti:
                         n = int(tk.get("bakilan_havuz", 100))
                         birlesik_ham = rrf(
                             {"bm25": self.bm25.ara(self.duzeltici.duzelt(aday)["duzeltilmis"], k=n),
-                             "vektor": self.vektor.ara(aday, k=n)},
+                             **{ad: self.vektorler[m].ara(aday, k=n) for m, ad in self.vektor_adlari.items()}},
                             k=h["rrf_k"],
                         )
                 kategoriler = self.anlayici.tur_kategorileri(birlesik_ham, self.urunler)
@@ -150,26 +169,27 @@ class AramaHatti:
             bm25 = self._suz(bm25_ham, filtreler, bm25_aday, kategoriler)
             sureler["bm25"] += _ms(t0)
             t0 = time.perf_counter()
-            vektor = self._suz(vektor_ham, filtreler, vektor_aday, kategoriler)
+            vektor = {ad: self._suz(df, filtreler, vektor_aday, kategoriler) for ad, df in vektor_ham.items()}
             sureler["vektor"] += _ms(t0)
 
             # Tam filtre yetersizse renk/cinsiyet gevşetilir; fazladan gelenler "yakın" grup olur
             if tur_acik and (filtreler["renk"] or filtreler["cinsiyet"]):
                 t0 = time.perf_counter()
                 gevsetildi, yakin_listeler = gruplara_ayir(
-                    [bm25, vektor],
+                    [bm25, *vektor.values()],
                     lambda: [self._suz(bm25_ham, filtreler, bm25_aday, kategoriler, gevset=True),
-                             self._suz(vektor_ham, filtreler, vektor_aday, kategoriler, gevset=True)],
+                             *[self._suz(df, filtreler, vektor_aday, kategoriler, gevset=True)
+                               for df in vektor_ham.values()]],
                     int(tk.get("en_az_sonuc", 10)),
                 )
                 sureler["tur_koruma"] += _ms(t0)
 
         t0 = time.perf_counter()
-        sonuc = rrf({"bm25": bm25, "vektor": vektor}, k=h["rrf_k"]).head(h["sonuc_sayisi"])
+        sonuc = rrf({"bm25": bm25, **vektor}, k=h["rrf_k"]).head(h["sonuc_sayisi"])
         sureler["rrf"] = _ms(t0)
 
         rrf_sonuc = sonuc
-        siralanacak = yeniden_sirala and self.siralayici is not None
+        siralanacak = yeniden_sirala and bool(self.siralayicilar)
         if siralanacak and not rrf_sonuc.empty:
             t0 = time.perf_counter()
             sonuc = self._yeniden_sirala(model_metni, rrf_sonuc, ys["aday_sayisi"])
@@ -188,7 +208,8 @@ class AramaHatti:
                 kademe_sayilari = {k: int((sonuc["renk_uyumu"] == k).sum()) for k in ("kesin", "kismi", "bilinmiyor")}
             uyan_sayisi = len(sonuc)
             if yakin_listeler:
-                yakin = rrf({"bm25": yakin_listeler[0], "vektor": yakin_listeler[1]}, k=h["rrf_k"]).head(h["sonuc_sayisi"])
+                yakin = rrf({"bm25": yakin_listeler[0], **dict(zip(vektor, yakin_listeler[1:]))},
+                            k=h["rrf_k"]).head(h["sonuc_sayisi"])
                 if siralanacak and not yakin.empty:
                     t0 = time.perf_counter()
                     yakin = self._yeniden_sirala(model_metni, yakin, ys["aday_sayisi"])
@@ -223,7 +244,8 @@ class AramaHatti:
         sureler["toplam"] = _ms(t_toplam)
         return {
             "orijinal": sorgu, "duzeltilmis": duzeltilmis, "model_metni": model_metni, "duzeltmeler": d["duzeltmeler"],
-            "oneriler": oneriler, "bm25": bm25, "vektor": vektor, "rrf": rrf_sonuc, "sonuc": sonuc,
+            "oneriler": oneriler, "bm25": bm25, "vektor": next(iter(vektor.values())), "vektorler": vektor,
+            "rrf": rrf_sonuc, "sonuc": sonuc,
             "sonuc_gruplanmamis": sonuc_gruplanmamis, "sureler": sureler,
             "filtreler": filtreler,
         }
@@ -237,9 +259,32 @@ class AramaHatti:
         satirlar = self.urunler.reindex(liste["urun_id"].tolist())
         return renk_uyumu(satirlar, filtreler["renk"], self.anlayici.bilinen_renkler)
 
+    def _coklu_sirala(self, sorgu, adaylar):
+        """Her sıralayıcı adayları ayrı puanlar; puanlar min-max normalize edilip ortalanır.
+
+        rerank_puani_<model> sütunları model puanlarını (LightGBM özelliği), rerank_puani ortalamayı tutar.
+        """
+        cikti = adaylar.copy().reset_index(drop=True)
+        cikti["onceki_sira"] = np.arange(1, len(cikti) + 1)
+        alanlar = self.ayar["vektor"]["urun_alanlari"]
+        metinler = [urun_metni(self.urunler.loc[u], alanlar) for u in cikti["urun_id"]]
+        puanlar = {}
+        for m, ysr in self.siralayicilar.items():
+            puanlar[m] = np.round(ysr.puanla(sorgu, metinler), 4)
+            cikti[f"rerank_puani_{m}"] = puanlar[m]
+        cikti["rerank_puani"] = puan_ortalamasi(puanlar)
+        cikti = cikti.sort_values(
+            ["rerank_puani", "onceki_sira"], ascending=[False, True], kind="stable"
+        ).reset_index(drop=True)
+        cikti["sira"] = np.arange(1, len(cikti) + 1)
+        return cikti
+
     def _yeniden_sirala(self, sorgu, rrf_sonuc, aday_sayisi):
         """RRF listesinin ilk aday_sayisi ürününü yeniden sıralar; kalanlar sırasıyla arkaya eklenir."""
-        ust = self.siralayici.sirala(sorgu, rrf_sonuc.head(aday_sayisi), self.urunler)
+        if len(self.siralayicilar) == 1:
+            ust = self.siralayici.sirala(sorgu, rrf_sonuc.head(aday_sayisi), self.urunler)
+        else:
+            ust = self._coklu_sirala(sorgu, rrf_sonuc.head(aday_sayisi))
         kalan = rrf_sonuc.iloc[aday_sayisi:].copy()
         kalan["onceki_sira"] = np.arange(aday_sayisi + 1, aday_sayisi + 1 + len(kalan))
         kalan["rerank_puani"] = np.nan

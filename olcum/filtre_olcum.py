@@ -5,6 +5,7 @@ Kullanım (proje kökünden):
 Girdiler: olcum/filtreli_sorgular.csv (elle yazılmış beklenen kısıtlar), olcum/filtreli_etiketler.csv (isteğe bağlı)
 Çıktılar: olcum/filtre_sonuclari.csv, olcum/filtre_ozet.csv, olcum/filtreli_etiketsiz.csv
 """
+import argparse
 import math
 import sys
 from pathlib import Path
@@ -146,13 +147,18 @@ def bicim(x):
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Filtre ölçümü.")
+    ap.add_argument("--profil", default=None, help="hat profili (hafif | tam); verilmezse ayardaki profil")
+    ap.add_argument("--etiketler", default=None, help="etiket dosyası (varsayılan olcum/filtreli_etiketler.csv)")
+    args = ap.parse_args()
+    ek = f"_{args.profil}" if args.profil else ""  # profil verilince resmi çıktıların üzerine yazılmaz
     sys.stdout.reconfigure(encoding="utf-8")
     sorgular = pd.read_csv(OLCUM / "filtreli_sorgular.csv", encoding="utf-8-sig", dtype=str).fillna("")
 
-    hat = AramaHatti()
+    hat = AramaHatti(**({"profil": args.profil} if args.profil else {}))
     print(f"Isınma: {hat.isinma()} ms")
 
-    etiket_dosya = OLCUM / "filtreli_etiketler.csv"
+    etiket_dosya = Path(args.etiketler) if args.etiketler else OLCUM / "filtreli_etiketler.csv"
     etiketler = None  # sorgu_id -> {urun_id: etiket}
     if etiket_dosya.exists():
         etk = pd.read_csv(etiket_dosya, encoding="utf-8-sig", dtype=str).fillna("")
@@ -212,7 +218,7 @@ def main():
 
     # 1) İlk 10 ürün satırları
     sonuc_df = pd.DataFrame(satirlar)
-    sonuc_df.to_csv(OLCUM / "filtre_sonuclari.csv", index=False, encoding="utf-8-sig")
+    sonuc_df.to_csv(OLCUM / f"filtre_sonuclari{ek}.csv", index=False, encoding="utf-8-sig")
     for (sid, mod), g in sonuc_df.groupby(["sorgu_id", "mod"], sort=False):
         sorgu = sorgular.loc[sorgular["sorgu_id"] == sid, "sorgu"].iloc[0]
         print(f"\n[{sid}] {sorgu}  ({mod})")
@@ -236,7 +242,7 @@ def main():
     for c in sayisal + [c for c in ozet_df.columns if c.startswith("sonuc_sayisi")]:
         genel[c] = ortalama(ozet_df[c])
     ozet_df = pd.concat([ozet_df, pd.DataFrame([genel])], ignore_index=True)
-    ozet_df.round(4).to_csv(OLCUM / "filtre_ozet.csv", index=False, encoding="utf-8-sig")
+    ozet_df.round(4).to_csv(OLCUM / f"filtre_ozet{ek}.csv", index=False, encoding="utf-8-sig")
 
     print("\n\nÖZET (filtreli / filtresiz, ilk 10)")
     baslik = f"{'id':<5}{'dogru':<7}" + "".join(f"{m[:11]:>19}" for m in METRIKLER) + f"{'sonuc':>12}"
@@ -282,9 +288,9 @@ def main():
     sorgu_adi = sorgular.set_index("sorgu_id")["sorgu"]
     cift = cift.assign(sorgu=cift["sorgu_id"].map(sorgu_adi))[ETIKETSIZ_SUTUNLAR]
     if etiketler is None or len(cift):
-        cift.to_csv(OLCUM / "filtreli_etiketsiz.csv", index=False, encoding="utf-8-sig")
+        cift.to_csv(OLCUM / f"filtreli_etiketsiz{ek}.csv", index=False, encoding="utf-8-sig")
         print(f"Etiketlenecek çift: {len(cift)} -> olcum/filtreli_etiketsiz.csv")
-    print("\nYazıldı: olcum/filtre_sonuclari.csv, olcum/filtre_ozet.csv")
+    print(f"\nYazıldı: olcum/filtre_sonuclari{ek}.csv, olcum/filtre_ozet{ek}.csv")
 
 
 if __name__ == "__main__":

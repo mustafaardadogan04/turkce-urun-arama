@@ -47,3 +47,19 @@ def rrf(listeler, k=60):
     ).reset_index(drop=True)
     birlesik["sira"] = range(1, len(birlesik) + 1)
     return birlesik[sutunlar]
+
+
+def puan_ortalamasi(puanlar):
+    """Aynı adaylar için model puanlarını ortalar: her model kendi içinde [0, 1] aralığına (min-max) çekilir.
+
+    puanlar: {model: np.ndarray}, hepsi aynı uzunlukta ve aday sırasında. Tek aday ya da sabit puanda model 0 verir.
+    olcum/topluluk.py ortalama_birlestir ile aynı yöntem.
+    """
+    import numpy as np
+
+    norm = []
+    for p in puanlar.values():
+        p = np.asarray(p, dtype=float)
+        aralik = (p.max() - p.min()) if len(p) else 0.0
+        norm.append((p - p.min()) / (aralik or 1.0))
+    return np.mean(norm, axis=0)
