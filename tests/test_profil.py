@@ -47,9 +47,14 @@ def test_profiller_gecerli_modellere_isaret_eder():
             assert p.get("siralayici_birlestirme") == "ortalama", ad
 
 
-def test_varsayilan_profil_eski_hat_gibi():
-    # Varsayılan davranış değişmedi: tek vektör modeli (hibrit.vektor_modeli) ve tek sıralayıcı (yeniden_siralama.model)
+def test_hafif_profil_eski_hat_gibi():
+    # "hafif" profil, profilsiz eski hattın ayarlarıyla aynı: tek vektör modeli ve tek sıralayıcı
     ayar = ayar_yukle("tr")
-    p = ayar["profiller"][ayar["profil"]]
+    p = ayar["profiller"]["hafif"]
     assert p["vektor_modelleri"] == [ayar["hibrit"]["vektor_modeli"]]
     assert p["siralayicilar"] == [ayar["yeniden_siralama"]["model"]]
+
+
+def test_varsayilan_profil_orta():
+    # 2026-11-08 kararı: varsayılan "orta" (hafif kadar hızlı, +0,011 nDCG); değişirse rehber ve DURUM güncellenmeli
+    assert ayar_yukle("tr")["profil"] == "orta"

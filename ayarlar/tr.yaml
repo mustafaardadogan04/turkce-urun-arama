@@ -48,10 +48,13 @@ vektor:
     ytu_ft:                      # ytu'nun e-ticaret verisiyle ince ayarlı hali (egitim/egit.py üretir)
       yerel_yol: Veri/Modeller/ytu_ft   # proje köküne göre; sürüm/uzak kod yok, çevrimdışı yüklenir
       sorgu_prompt_adi: query
-profil: hafif                    # hafif | tam (hattın hangi modelleri çalıştıracağı; aşağıdaki profiller)
+profil: orta                     # hafif | orta | tam (hattın hangi modelleri çalıştıracağı; aşağıdaki profiller)
 profiller:                       # 2026-11-07 taraması (olcum/tarama.py, 780 kombinasyon): e5 katkı vermedi, Trendyol vektörü ve iki sıralayıcı verdi
   hafif:                         # nDCG@10 ~0,938
     vektor_modelleri: [ytu]
+    siralayicilar: [ytu]
+  orta:                          # BM25 + Trendyol + YTÜ, tek sıralayıcı (BGE yok: bellek çalışma kümesi küçük)
+    vektor_modelleri: [trendyol, ytu]
     siralayicilar: [ytu]
   tam:                           # nDCG@10 ~0,962 (BM25 + Trendyol + YTÜ, k=60, 30 aday, YTÜ+BGE puan ortalaması)
     vektor_modelleri: [trendyol, ytu]
