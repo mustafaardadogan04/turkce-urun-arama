@@ -36,3 +36,6 @@ olcum/*_deneme.*
 
 # Embedding eğitim verisi (üretilir)
 egitim/veri/
+
+# macOS
+.DS_Store

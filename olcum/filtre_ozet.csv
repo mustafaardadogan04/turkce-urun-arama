@@ -4,7 +4,7 @@ F02,300 tl altı lacivert erkek mont,fiyat+renk+cinsiyet,1.0,0.3333,0.3333,1.0,1
 F03,800 tl altı beyaz kadın spor ayakkabı,fiyat+renk+cinsiyet,1.0,1.0,1.0,1.0,0.8,1.0,48.0,1.0,1.0,True,fiyat=None-800.0 renk=['beyaz'] cinsiyet=kadın var=True,10.0,0.0,0.4,1.0,1.0,1.0,1.0,0.4,48.0,1.0,1.0
 F04,1000 tl üstü siyah erkek ayakkabı,fiyat+renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,39.0,1.0,1.0,True,fiyat=1000.0-None renk=['siyah'] cinsiyet=erkek var=True,10.0,0.0,0.4,1.0,1.0,1.0,0.9,0.4,49.0,1.0,1.0
 F05,500 ile 1000 tl arası siyah kadın çanta,fiyat+renk+cinsiyet,1.0,1.0,1.0,1.0,0.9,1.0,13.0,1.0,1.0,True,fiyat=500.0-1000.0 renk=['siyah'] cinsiyet=kadın var=True,10.0,0.0,0.2,1.0,1.0,1.0,0.8,0.2,47.0,1.0,1.0
-F06,kız çocuk pembe elbise,renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,50.0,0.1,0.3333,True,fiyat=None-None renk=['pembe'] cinsiyet=çocuk var=True,10.0,0.0,1.0,0.9,0.9,1.0,1.0,0.9,46.0,0.0,0.0
+F06,kız çocuk pembe elbise,renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,50.0,0.1,0.2044,True,fiyat=None-None renk=['pembe'] cinsiyet=çocuk var=True,10.0,0.0,1.0,0.9,0.9,1.0,1.0,0.9,46.0,0.0,0.0
 F07,gri kadın sweatshirt,renk+cinsiyet,1.0,0.7,0.7,0.7,0.2,0.8,50.0,0.8,0.8361,True,fiyat=None-None renk=['gri'] cinsiyet=kadın var=True,5.0,5.0,1.0,0.8,0.8,0.7,0.4,0.5,48.0,0.7,0.6111
 F08,haki erkek pantolon,renk+cinsiyet,1.0,0.9,0.8,0.8,0.8,1.0,44.0,1.0,0.8958,True,fiyat=None-None renk=['haki'] cinsiyet=erkek var=True,7.0,3.0,1.0,1.0,1.0,0.9,0.9,0.9,48.0,0.9,0.8716
 F09,mavi çocuk tişört,renk+cinsiyet,1.0,0.2,0.2,0.3,0.0,0.6667,46.0,0.9,0.7799,True,fiyat=None-None renk=['mavi'] cinsiyet=çocuk var=True,3.0,7.0,1.0,0.2,0.2,0.4,0.3,0.2,46.0,0.7,0.6253
@@ -15,4 +15,4 @@ F13,5000 tl altı siyah akıllı saat,fiyat+renk,1.0,1.0,1.0,1.0,1.0,1.0,49.0,1.
 F14,20000 tl altı beyaz buzdolabı,fiyat+renk,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=None-20000.0 renk=['beyaz'] cinsiyet=- var=True,10.0,0.0,0.7,0.7,0.7,1.0,1.0,0.6,50.0,1.0,0.7899
 F15,altın kolye,kontrol,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=None-None renk=- cinsiyet=- var=False,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0
 F16,4k televizyon,kontrol,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=None-None renk=- cinsiyet=- var=False,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0
-GENEL,(ortalama),,1.0,0.8771,0.8708,0.8938,0.825,0.9667,40.0625,0.925,0.91,1.0,,6.9375,1.375,0.7563,0.8875,0.8875,0.9312,0.8875,0.6375,48.0,0.8,0.7726
+GENEL,(ortalama),,1.0,0.8771,0.8708,0.8938,0.825,0.9667,40.0625,0.925,0.902,1.0,,6.9375,1.375,0.7563,0.8875,0.8875,0.9312,0.8875,0.6375,48.0,0.8,0.7726
