@@ -1,6 +1,6 @@
 ﻿sorgu_id,sorgu,grup,fiyat_uyum_filtreli,renk_celismeyen_filtreli,renk_kesin_filtreli,cinsiyet_celismeyen_filtreli,cinsiyet_kesin_filtreli,tum_kisit_filtreli,sonuc_sayisi_filtreli,tur_p_filtreli,ndcg_filtreli,ayristirici_dogru,bulunan,uyan_sayisi,yakin_sayisi,fiyat_uyum_filtresiz,renk_celismeyen_filtresiz,renk_kesin_filtresiz,cinsiyet_celismeyen_filtresiz,cinsiyet_kesin_filtresiz,tum_kisit_filtresiz,sonuc_sayisi_filtresiz,tur_p_filtresiz,ndcg_filtresiz
 F01,500 tl altı siyah kadın bot,fiyat+renk+cinsiyet,1.0,0.9,0.9,0.5,0.5,1.0,10.0,1.0,0.8833,True,fiyat=None-500.0 renk=['siyah'] cinsiyet=kadın var=True,5.0,5.0,0.6,1.0,1.0,0.9,0.9,0.5,48.0,0.6,0.6094
-F02,300 tl altı lacivert erkek mont,fiyat+renk+cinsiyet,1.0,0.3333,0.3333,1.0,1.0,1.0,3.0,1.0,0.8319,True,fiyat=None-300.0 renk=['lacivert'] cinsiyet=erkek var=True,1.0,2.0,0.6,0.8,0.8,1.0,1.0,0.6,49.0,0.1,0.1952
+F02,300 tl altı lacivert erkek mont,fiyat+renk+cinsiyet,1.0,0.3333,0.3333,1.0,1.0,1.0,3.0,1.0,0.7227,True,fiyat=None-300.0 renk=['lacivert'] cinsiyet=erkek var=True,1.0,2.0,0.6,0.8,0.8,1.0,1.0,0.6,49.0,0.1,0.1696
 F03,800 tl altı beyaz kadın spor ayakkabı,fiyat+renk+cinsiyet,1.0,1.0,1.0,1.0,0.8,1.0,48.0,1.0,1.0,True,fiyat=None-800.0 renk=['beyaz'] cinsiyet=kadın var=True,10.0,0.0,0.4,1.0,1.0,1.0,1.0,0.4,48.0,1.0,1.0
 F04,1000 tl üstü siyah erkek ayakkabı,fiyat+renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,39.0,1.0,1.0,True,fiyat=1000.0-None renk=['siyah'] cinsiyet=erkek var=True,10.0,0.0,0.4,1.0,1.0,1.0,0.9,0.4,49.0,1.0,1.0
 F05,500 ile 1000 tl arası siyah kadın çanta,fiyat+renk+cinsiyet,1.0,1.0,1.0,1.0,0.9,1.0,13.0,1.0,1.0,True,fiyat=500.0-1000.0 renk=['siyah'] cinsiyet=kadın var=True,10.0,0.0,0.2,1.0,1.0,1.0,0.8,0.2,47.0,1.0,1.0
@@ -15,4 +15,30 @@ F13,5000 tl altı siyah akıllı saat,fiyat+renk,1.0,1.0,1.0,1.0,1.0,1.0,49.0,1.
 F14,20000 tl altı beyaz buzdolabı,fiyat+renk,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=None-20000.0 renk=['beyaz'] cinsiyet=- var=True,10.0,0.0,0.7,0.7,0.7,1.0,1.0,0.6,50.0,1.0,0.7899
 F15,altın kolye,kontrol,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=None-None renk=- cinsiyet=- var=False,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0
 F16,4k televizyon,kontrol,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=None-None renk=- cinsiyet=- var=False,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0
-GENEL,(ortalama),,1.0,0.8771,0.8708,0.8938,0.825,0.9667,40.0625,0.925,0.902,1.0,,6.9375,1.375,0.7563,0.8875,0.8875,0.9312,0.8875,0.6375,48.0,0.8,0.7726
+F17,bebek body,cinsiyet,1.0,1.0,1.0,1.0,0.9,1.0,40.0,0.9,0.9266,True,fiyat=None-None renk=- cinsiyet=çocuk var=True,10.0,0.0,1.0,1.0,1.0,1.0,0.9,1.0,40.0,0.9,0.9306
+F18,erkek çocuk mont,cinsiyet,1.0,1.0,1.0,0.0,0.0,,16.0,1.0,1.0,True,fiyat=None-None renk=- cinsiyet=çocuk var=True,0.0,10.0,1.0,1.0,1.0,0.3,0.3,0.3,43.0,1.0,1.0
+F19,kız çocuk tayt,cinsiyet,1.0,1.0,1.0,0.1,0.0,1.0,41.0,1.0,1.0,True,fiyat=None-None renk=- cinsiyet=çocuk var=True,1.0,9.0,1.0,1.0,1.0,0.9,0.9,0.9,44.0,0.4,0.4658
+F20,pembe kız çocuk ayakkabı,renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,46.0,1.0,1.0,True,fiyat=None-None renk=['pembe'] cinsiyet=çocuk var=True,10.0,0.0,1.0,0.9,0.9,1.0,1.0,0.9,47.0,1.0,1.0
+F21,mavi erkek çocuk tişört,renk+cinsiyet,1.0,0.2,0.2,0.2,0.0,0.5,46.0,1.0,1.0,True,fiyat=None-None renk=['mavi'] cinsiyet=çocuk var=True,2.0,8.0,1.0,0.1,0.1,0.0,0.0,0.0,45.0,1.0,1.0
+F22,oğlan pantolon,cinsiyet,1.0,1.0,1.0,0.3,0.0,1.0,43.0,1.0,1.0,True,fiyat=None-None renk=- cinsiyet=çocuk var=True,3.0,7.0,1.0,1.0,1.0,0.0,0.0,0.0,47.0,1.0,1.0
+F23,beyaz kadın sneaker,renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,47.0,1.0,1.0,True,fiyat=None-None renk=['beyaz'] cinsiyet=kadın var=True,10.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,47.0,1.0,1.0
+F24,siyah erkek sweatshirt,renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,49.0,0.5,0.6706,True,fiyat=None-None renk=['siyah'] cinsiyet=erkek var=True,10.0,0.0,1.0,0.7,0.7,1.0,0.9,0.7,46.0,0.9,0.8757
+F25,unisex sweatshirt,kontrol,1.0,1.0,1.0,1.0,1.0,1.0,47.0,0.7,0.9955,True,fiyat=None-None renk=- cinsiyet=- var=False,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,47.0,0.7,0.9955
+F26,kadın bel çantası,cinsiyet,1.0,1.0,1.0,1.0,0.0,1.0,44.0,1.0,1.0,True,fiyat=None-None renk=- cinsiyet=kadın var=True,10.0,0.0,1.0,1.0,1.0,1.0,0.1,1.0,39.0,1.0,0.9074
+F27,siyah beyaz sneaker,renk2,1.0,1.0,1.0,1.0,1.0,1.0,43.0,1.0,1.0,True,"fiyat=None-None renk=['beyaz', 'siyah'] cinsiyet=- var=True",10.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,44.0,1.0,1.0
+F28,lacivert beyaz erkek tişört,renk2+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,49.0,1.0,1.0,True,"fiyat=None-None renk=['beyaz', 'lacivert'] cinsiyet=erkek var=True",10.0,0.0,1.0,0.8,0.8,1.0,1.0,0.8,45.0,0.9,0.9052
+F29,kırmızı siyah kadın çanta,renk2+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,40.0,1.0,1.0,True,"fiyat=None-None renk=['kırmızı', 'siyah'] cinsiyet=kadın var=True",10.0,0.0,1.0,0.8,0.8,1.0,1.0,0.8,37.0,1.0,0.9511
+F30,mavi beyaz çocuk tişört,renk2+cinsiyet,1.0,1.0,1.0,1.0,0.0,1.0,12.0,1.0,1.0,True,"fiyat=None-None renk=['beyaz', 'mavi'] cinsiyet=çocuk var=True",10.0,0.0,1.0,0.7,0.7,0.2,0.1,0.0,49.0,1.0,1.0
+F31,siyah kadın tayt,renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,50.0,1.0,1.0,True,fiyat=None-None renk=['siyah'] cinsiyet=kadın var=True,10.0,0.0,1.0,0.9,0.9,1.0,1.0,0.9,49.0,1.0,0.9558
+F32,gri erkek eşofman altı,renk+cinsiyet,1.0,1.0,1.0,1.0,0.9,1.0,49.0,1.0,1.0,True,fiyat=None-None renk=['gri'] cinsiyet=erkek var=True,10.0,0.0,1.0,0.8,0.8,1.0,0.9,0.8,50.0,1.0,0.9048
+F33,mavi erkek şort,renk+cinsiyet,1.0,0.3,0.3,0.8,0.8,1.0,45.0,1.0,1.0,True,fiyat=None-None renk=['mavi'] cinsiyet=erkek var=True,1.0,9.0,1.0,0.5,0.5,0.9,0.9,0.4,47.0,0.2,0.5176
+F34,pembe kadın pijama takımı,renk+cinsiyet,1.0,0.6,0.3,1.0,1.0,1.0,43.0,1.0,1.0,True,fiyat=None-None renk=['pembe'] cinsiyet=kadın var=True,6.0,4.0,1.0,0.6,0.4,1.0,1.0,0.6,41.0,0.8,0.6459
+F35,bej kadın sütyen,renk+cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,43.0,1.0,0.9266,True,fiyat=None-None renk=['bej'] cinsiyet=kadın var=True,10.0,0.0,1.0,0.5,0.5,1.0,1.0,0.5,47.0,1.0,0.6884
+F36,beyaz erkek atlet,renk+cinsiyet,1.0,0.3,0.3,0.8,0.8,1.0,25.0,1.0,0.8864,True,fiyat=None-None renk=['beyaz'] cinsiyet=erkek var=True,2.0,8.0,1.0,0.7,0.6,0.9,0.9,0.6,45.0,1.0,0.7826
+F37,siyah kadın mont,renk+cinsiyet,1.0,0.8,0.8,0.0,0.0,,16.0,1.0,1.0,True,fiyat=None-None renk=['siyah'] cinsiyet=kadın var=True,0.0,10.0,1.0,1.0,1.0,0.3,0.2,0.3,46.0,0.7,0.7968
+F38,siyah erkek eşofman takımı,renk+cinsiyet,1.0,1.0,1.0,1.0,0.9,1.0,26.0,1.0,1.0,True,fiyat=None-None renk=['siyah'] cinsiyet=erkek var=True,10.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,46.0,1.0,0.9576
+F39,beyaz kadın akıllı saat,renk+cinsiyet,1.0,1.0,1.0,1.0,0.1,1.0,38.0,1.0,1.0,True,fiyat=None-None renk=['beyaz'] cinsiyet=kadın var=True,10.0,0.0,1.0,0.7,0.7,1.0,0.1,0.7,42.0,0.8,0.8116
+F40,erkek bebek tulum,cinsiyet,1.0,1.0,1.0,1.0,1.0,1.0,45.0,1.0,0.7304,True,fiyat=None-None renk=- cinsiyet=çocuk var=True,10.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,47.0,1.0,0.7927
+GENEL,(ortalama),,1.0,0.8808,0.8708,0.8375,0.715,0.9728,39.6,0.9475,0.9365,1.0,,6.9,2.175,0.9025,0.8475,0.84,0.86,0.785,0.66,46.2,0.8525,0.8305
+GENEL_ESKI,"(ortalama, 16 sorgu)",,1.0,0.8771,0.8708,0.8938,0.825,0.9667,40.0625,0.925,0.8951,1.0,,6.9375,1.375,0.7563,0.8875,0.8875,0.9312,0.8875,0.6375,48.0,0.8,0.771
+GENEL_YENI,"(ortalama, 24 sorgu)",,1.0,0.8833,0.8708,0.8,0.6417,0.9773,39.2917,0.9625,0.964,1.0,,6.875,2.7083,1.0,0.8208,0.8083,0.8125,0.7167,0.675,45.0,0.8875,0.8702

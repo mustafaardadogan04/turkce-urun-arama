@@ -1,4 +1,4 @@
-sorgu_id,sorgu,grup,fiyat_min,fiyat_max,renk,cinsiyet,not
+﻿sorgu_id,sorgu,grup,fiyat_min,fiyat_max,renk,cinsiyet,not
 F01,500 tl altı siyah kadın bot,fiyat+renk+cinsiyet,,500,Siyah,Kadın,
 F02,300 tl altı lacivert erkek mont,fiyat+renk+cinsiyet,,300,Lacivert,Erkek,
 F03,800 tl altı beyaz kadın spor ayakkabı,fiyat+renk+cinsiyet,,800,Beyaz,Kadın,
@@ -15,3 +15,27 @@ F13,5000 tl altı siyah akıllı saat,fiyat+renk,,5000,Siyah,,
 F14,20000 tl altı beyaz buzdolabı,fiyat+renk,,20000,Beyaz,,
 F15,altın kolye,kontrol,,,,,belirsiz renk: filtre olmamalı
 F16,4k televizyon,kontrol,,,,,4k fiyat sayılmamalı
+F17,bebek body,cinsiyet,,,,Çocuk,bebek ürünleri Çocuk
+F18,erkek çocuk mont,cinsiyet,,,,Çocuk,"erkek çocuk: Çocuk (Erkek düşer; ölçüyle doğrulanacak)"
+F19,kız çocuk tayt,cinsiyet,,,,Çocuk,
+F20,pembe kız çocuk ayakkabı,renk+cinsiyet,,,Pembe,Çocuk,
+F21,mavi erkek çocuk tişört,renk+cinsiyet,,,Mavi,Çocuk,
+F22,oğlan pantolon,cinsiyet,,,,Çocuk,oğlan kelimesi (tr.yaml)
+F23,beyaz kadın sneaker,renk+cinsiyet,,,Beyaz,Kadın,unisex ürünler kalmalı
+F24,siyah erkek sweatshirt,renk+cinsiyet,,,Siyah,Erkek,unisex ürünler kalmalı
+F25,unisex sweatshirt,kontrol,,,,,unisex: filtre olmamalı
+F26,kadın bel çantası,cinsiyet,,,,Kadın,bel çantası cinsiyetsiz kategori
+F27,siyah beyaz sneaker,renk2,,,Siyah|Beyaz,,iki renk
+F28,lacivert beyaz erkek tişört,renk2+cinsiyet,,,Lacivert|Beyaz,Erkek,iki renk
+F29,kırmızı siyah kadın çanta,renk2+cinsiyet,,,Kırmızı|Siyah,Kadın,iki renk
+F30,mavi beyaz çocuk tişört,renk2+cinsiyet,,,Mavi|Beyaz,Çocuk,iki renk
+F31,siyah kadın tayt,renk+cinsiyet,,,Siyah,Kadın,tür ailesi tayt
+F32,gri erkek eşofman altı,renk+cinsiyet,,,Gri,Erkek,tür ailesi eşofman altı
+F33,mavi erkek şort,renk+cinsiyet,,,Mavi,Erkek,tür ailesi şort
+F34,pembe kadın pijama takımı,renk+cinsiyet,,,Pembe,Kadın,tür ailesi pijama
+F35,bej kadın sütyen,renk+cinsiyet,,,Bej,Kadın,tür ailesi sütyen
+F36,beyaz erkek atlet,renk+cinsiyet,,,Beyaz,Erkek,tür ailesi atlet
+F37,siyah kadın mont,renk+cinsiyet,,,Siyah,Kadın,tür ailesi mont
+F38,siyah erkek eşofman takımı,renk+cinsiyet,,,Siyah,Erkek,tür ailesi eşofman takımı
+F39,beyaz kadın akıllı saat,renk+cinsiyet,,,Beyaz,Kadın,tür ailesi akıllı saat
+F40,erkek bebek tulum,cinsiyet,,,,Çocuk,bebek+erkek

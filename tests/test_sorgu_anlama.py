@@ -166,6 +166,13 @@ def test_filtre_renk_kurallari():
     assert _idler(filtre_uygula(s, URUNLER, _filtre(renk=["Siyah"]))) == [1, 2, 3, 4, 6, 8]
 
 
+def test_oglan_cocuk_sayilir():
+    # "oğlan" (erkek çocuk) sorgusu Çocuk filtresi olur; katalogda kelime geçmese de sorgu tarafı tanır
+    for q in ("oğlan pantolon", "oğlan çocuk pantolon"):
+        _, _, cinsiyet, _ = ANLAYICI.nitelik_bul(q)
+        assert cinsiyet == "Çocuk", q
+
+
 def test_filtre_cinsiyet_kurallari():
     s = _sonuc([1, 2, 3, 4, 5, 6, 7, 8])
     # boş ve unisex kalır, çelişenler elenir

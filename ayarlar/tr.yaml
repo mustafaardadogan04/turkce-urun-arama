@@ -131,7 +131,7 @@ sorgu_anlama:
   cinsiyet:                      # ürün cinsiyeti -> sorguda geçebilecek yazımlar
     Kadın: [kadın, bayan]
     Erkek: [erkek]
-    Çocuk: [çocuk, kız, bebek]
+    Çocuk: [çocuk, kız, bebek, oğlan]
 egitim:                          # egitim/egit.py (özel eğitim döngüsü)
   temel_model: ytu               # vektor.modeller altındaki anahtar
   ogrenme_orani: 5.0e-6          # 2. deneme: düşük oran (unutmayı azaltır)

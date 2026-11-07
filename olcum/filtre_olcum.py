@@ -25,6 +25,7 @@ MODLAR = [("filtreli", True), ("filtresiz", False)]
 METRIKLER = [
     "fiyat_uyum", "renk_celismeyen", "renk_kesin", "cinsiyet_celismeyen", "cinsiyet_kesin", "tum_kisit",
 ]
+ESKI_SORGULAR = {f"F{i:02d}" for i in range(1, 17)}  # ilk 16 sorgu: eski sonuçlarla karşılaştırılabilirlik için ayrı raporlanır
 ETIKETSIZ_SUTUNLAR = ["sorgu_id", "sorgu", "urun_id", "baslik", "kategori_yolu", "renk", "cinsiyet", "fiyat"]
 
 
@@ -52,12 +53,17 @@ def fiyat_uygun(fiyat, fmin, fmax):
     return (fmin is None or f >= fmin) and (fmax is None or f <= fmax)
 
 
+def _renk_kumesi(beklenen):
+    """"Siyah|Beyaz" -> {"siyah", "beyaz"}; boş -> boş küme."""
+    return {tr_kucuk(r).strip() for r in str(beklenen or "").split("|")} - {""}
+
+
 def renk_durumu(renk, beklenen):
     """-> 'yok' (kısıt yok) | 'kesin' | 'belirsiz' (boş / çok renkli) | 'celisen'."""
     if not beklenen:
         return "yok"
     r = tr_kucuk(renk).strip()
-    if r == tr_kucuk(beklenen):
+    if r in _renk_kumesi(beklenen):  # beklenen "Siyah|Beyaz" gibi birden çok renk olabilir
         return "kesin"
     if r in ("", "çok renkli"):
         return "belirsiz"
@@ -105,7 +111,7 @@ def ayristirici_kontrol(filtreler, beklenen):
     """Bulunan filtreler beklenenle aynı mı? -> (dogru, bulunan_metin)."""
     f = filtreler or {}
     b_min, b_max = _sayi(beklenen["fiyat_min"]), _sayi(beklenen["fiyat_max"])
-    b_renk = {tr_kucuk(beklenen["renk"]).strip()} - {""}
+    b_renk = _renk_kumesi(beklenen["renk"])
     b_cins = tr_kucuk(beklenen["cinsiyet"]).strip()
     bulunan_renk = {tr_kucuk(r).strip() for r in f.get("renk") or []} - {""}
     bulunan_cins = tr_kucuk(f.get("cinsiyet")).strip()
@@ -241,7 +247,16 @@ def main():
              "ayristirici_dogru": float(ozet_df["ayristirici_dogru"].mean())}
     for c in sayisal + [c for c in ozet_df.columns if c.startswith("sonuc_sayisi")]:
         genel[c] = ortalama(ozet_df[c])
-    ozet_df = pd.concat([ozet_df, pd.DataFrame([genel])], ignore_index=True)
+    genel_satirlari = [genel]
+    for ad, maske in (("GENEL_ESKI", ozet_df["sorgu_id"].isin(ESKI_SORGULAR)),
+                      ("GENEL_YENI", ~ozet_df["sorgu_id"].isin(ESKI_SORGULAR))):
+        if maske.any():
+            g = {"sorgu_id": ad, "sorgu": f"(ortalama, {int(maske.sum())} sorgu)", "grup": "",
+                 "ayristirici_dogru": float(ozet_df.loc[maske, "ayristirici_dogru"].mean())}
+            for c in sayisal + [c for c in ozet_df.columns if c.startswith("sonuc_sayisi")]:
+                g[c] = ortalama(ozet_df.loc[maske, c])
+            genel_satirlari.append(g)
+    ozet_df = pd.concat([ozet_df, pd.DataFrame(genel_satirlari)], ignore_index=True)
     ozet_df.round(4).to_csv(OLCUM / f"filtre_ozet{ek}.csv", index=False, encoding="utf-8-sig")
 
     print("\n\nÖZET (filtreli / filtresiz, ilk 10)")
@@ -250,11 +265,11 @@ def main():
     print(" " * 12 + "".join(f"{'filtreli':>10}{'filtresiz':>9}" for _ in METRIKLER) + f"{'f / fsz':>12}{'uyan':>6}{'yakın':>6}")
     for r in ozet_df.to_dict("records"):
         dogru = r["ayristirici_dogru"]
-        dogru = f"{dogru:.2f}" if r["sorgu_id"] == "GENEL" else ("evet" if dogru else "HAYIR")
+        dogru = f"{dogru:.2f}" if r["sorgu_id"].startswith("GENEL") else ("evet" if dogru else "HAYIR")
         hucre = "".join(f"{bicim(r[f'{m}_filtreli']):>10}{bicim(r[f'{m}_filtresiz']):>9}" for m in METRIKLER)
         sayi = f"{r['sonuc_sayisi_filtreli']:.0f} / {r['sonuc_sayisi_filtresiz']:.0f}"
         uy, ya = r.get("uyan_sayisi"), r.get("yakin_sayisi")
-        uy_ya = f"{uy:>6.1f}{ya:>6.1f}" if r["sorgu_id"] == "GENEL" else f"{uy:>6.0f}{ya:>6.0f}"
+        uy_ya = f"{uy:>6.1f}{ya:>6.1f}" if r["sorgu_id"].startswith("GENEL") else f"{uy:>6.0f}{ya:>6.0f}"
         print(f"{r['sorgu_id']:<5}{dogru:<7}{hucre}{sayi:>12}{uy_ya}")
     print("\nAyrıştırıcı hataları:")
     hatali = [r for r in ozet_satirlari if not r["ayristirici_dogru"]]
@@ -274,10 +289,15 @@ def main():
     # 4) Tür doğruluğu
     if etiketler is not None:
         print("\nTür doğruluğu (etiket >= 1 oranı ve nDCG@10; etiketli ürünü olmayan sorgular atlanır)")
-        for mod, _ in MODLAR:
-            p = ortalama(ozet_df[f"tur_p_{mod}"][:-1])
-            nd = ortalama(ozet_df[f"ndcg_{mod}"][:-1])
-            print(f"  {mod:<10} tur_p@10={bicim(p)}  nDCG@10={bicim(nd)}")
+        gercek = ~ozet_df["sorgu_id"].str.startswith("GENEL")
+        for ad, maske in (("tüm", gercek), ("eski (F01-F16)", gercek & ozet_df["sorgu_id"].isin(ESKI_SORGULAR)),
+                          ("yeni (F17+)", gercek & ~ozet_df["sorgu_id"].isin(ESKI_SORGULAR))):
+            if not maske.any():
+                continue
+            for mod, _ in MODLAR:
+                p = ortalama(ozet_df.loc[maske, f"tur_p_{mod}"])
+                nd = ortalama(ozet_df.loc[maske, f"ndcg_{mod}"])
+                print(f"  {ad:<16}{mod:<10} tur_p@10={bicim(p)}  nDCG@10={bicim(nd)}")
     else:
         print(f"\n{etiket_dosya.name} yok; tür doğruluğu atlandı.")
 
