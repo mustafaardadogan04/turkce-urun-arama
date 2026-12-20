@@ -1,0 +1,61 @@
+﻿sorgu_id,zorluk,tur,sorgu,beklenen
+V001,kolay,kategori,şort,2: şort (erkek veya kadın) | 1: bermuda veya eşofman şortu | 0: eşofman altı
+V002,kolay,kategori,defter,2: defter | 1: not defteri veya çizim defteri | 0: kalem
+V003,kolay,kategori,topuklu ayakkabı,2: topuklu ayakkabı | 1: abiye ayakkabı veya topuklu sandalet | 0: düz babet
+V004,kolay,kategori,loafer,2: loafer | 1: casual ayakkabı veya mokasen | 0: spor ayakkabı
+V005,kolay,kategori,diş fırçası,2: diş fırçası (manuel veya bebek) | 1: şarjlı diş fırçası veya diş macunu | 0: diş ipi
+V006,kolay,kategori,yüzük,2: yüzük (bijuteri veya gümüş) | 1: alyans veya bileklik | 0: küpe veya kolye
+V007,kolay,kategori,tansiyon aleti,2: tansiyon aleti (dijital veya manuel) | 1: ateş ölçer veya nabız ölçer | 0: akıllı saat
+V008,kolay,kategori,kahve fincanı,2: kahve fincanı | 1: çay fincanı veya kahve fincanı takımı | 0: kahve makinesi
+V009,kolay,marka+kategori,molten futbol topu,2: Molten futbol topu | 1: başka marka futbol topu | 0: basketbol topu
+V010,kolay,marka+kategori,arnell ocak,2: Arnell ocak | 1: başka marka ocak | 0: fırın veya fritöz
+V011,kolay,marka+kategori,fizello etiket,2: Fizello etiket | 1: başka marka etiket veya çıkartma | 0: kalem
+V012,kolay,marka+kategori,hasbro kutu oyunu,2: Hasbro kutu oyunu | 1: başka marka kutu oyunu | 0: yapboz
+V013,orta,kategori,mama sandalyesi,2: mama sandalyesi | 1: beslenme sandalyesi veya bebek oturağı | 0: yetişkin sandalyesi
+V014,orta,kategori,boy aynası,2: boy aynası | 1: duvar aynası veya makyaj aynası | 0: dekoratif tablo
+V015,orta,marka+kategori,apple yenilenmiş telefon,2: Apple yenilenmiş telefon | 1: başka marka yenilenmiş telefon | 0: iPhone kılıfı
+V016,orta,marka+kategori,q-in direnç lastiği,2: Q-İN direnç lastiği | 1: başka marka direnç lastiği | 0: dambıl
+V017,orta,marka+kategori,fibaks tablet kılıfı,2: Fibaks tablet kılıfı | 1: başka marka tablet kılıfı | 0: laptop çantası
+V018,orta,özellik,çift kişilik pike,2: çift kişilik pike takımı | 1: tek kişilik pike veya yatak örtüsü | 0: çarşaf takımı
+V019,orta,özellik,gümüş yüzük,2: gümüş yüzük | 1: bijuteri yüzük | 0: gümüş kolye
+V020,orta,eş anlam,sofra bezi,2: masa örtüsü | 1: runner veya amerikan servisi | 0: havlu
+V021,orta,eş anlam,blazer ceket,2: blazer ceket | 1: kısa ceket veya kapüşonlu üst | 0: tişört
+V022,orta,yazım hatası,pantalon,2: pantolon | 1: kot pantolon veya eşofman altı | 0: etek
+V023,orta,yazım hatası,topkulu ayakkabı,2: topuklu ayakkabı | 1: abiye ayakkabı veya platform ayakkabı | 0: spor ayakkabı
+V024,orta,ekli,defterleri,2: defter | 1: not defteri veya spiral defter | 0: kalem
+V025,orta,ekli,duş başlıklarını,2: duş başlığı | 1: duş seti veya musluk başlığı | 0: banyo paspası
+V026,orta,sayı,4 kişilik mutfak masası takımı,2: 4 kişilik mutfak masası takımı | 1: 2 veya 6 kişilik masa takımı | 0: bahçe masası
+V027,orta,sayı,3'lü diş fırçası,2: 3'lü diş fırçası paketi | 1: tekli diş fırçası | 0: diş ipi
+V028,orta,türkçe karakter,boy aynasi,2: boy aynası | 1: duvar aynası | 0: pencere perdesi
+V029,orta,karışık dil,mini projector,2: mini projeksiyon cihazı | 1: projeksiyon perdesi veya başka projeksiyon | 0: televizyon
+V030,orta,kategori,yan sehpa,2: yan sehpa | 1: orta sehpa veya zigon | 0: yemek masası
+V031,zor,doğal dil,kışın üstümü örtecek kalın bir şey,2: kalın battaniye | 1: yorgan veya pike | 0: nevresim takımı
+V032,zor,doğal dil,podcast kaydı için bir şey lazım,2: kayıt veya podcast için mikrofon | 1: ses kayıt cihazı veya kulaklık mikrofonu | 0: web kamerası
+V033,zor,doğal dil,evde kedi tüyleri her yere yapışıyor,2: tüy toplayıcı | 1: lastik süpürge fırçası veya halı temizleyici | 0: kedi maması
+V034,zor,doğal dil,banyoya kaymayan bir paspas lazım,2: kaymaz tabanlı banyo paspası | 1: banyo paspası veya duş matı | 0: oto paspası
+V035,zor,doğal dil,her sabah yüzümü temizleyecek bir köpük,2: yüz temizleme köpüğü veya jeli | 1: yüz temizleme cihazı veya yüz maskesi | 0: tıraş köpüğü
+V036,zor,doğal dil,"evde pilates yapacağım, bir top lazım",2: pilates topu | 1: yoga minderi veya dambıl | 0: basketbol topu
+V037,zor,doğal dil,gün boyu takabileceğim hafif bir küpe,2: bijuteri veya gümüş küpe | 1: bijuteri kolye veya bileklik | 0: gözlük
+V038,zor,doğal dil,kitaplarımı koyacak bir yer,2: kitaplık | 1: duvar rafı veya raf sistemi | 0: yatak odası dolabı
+V039,zor,doğal dil,ofise giyebileceğim şık bir üst,2: bluz | 1: gömlek veya kadın tişört | 0: eşofman takımı
+V040,zor,doğal dil,yatağımı süsleyecek bir örtü,2: yatak örtüsü | 1: battaniye veya pike | 0: nevresim takımı
+V041,zor,doğal dil,buzlu çay için büyük bir cam kap,2: cam sürahi veya karafa | 1: cam bardak veya cam kavanoz | 0: termos
+V042,zor,ihtiyaç,bebeğin yatağı ıslanmasın diye koruyucu,2: alez | 1: bebek yatağı koruyucu veya örtü | 0: bebek arabası
+V043,zor,ihtiyaç,elektrik kesilirse yanacak bir şey,2: mum veya kandil | 1: LED fener veya el feneri | 0: avize
+V044,zor,ihtiyaç,suyu içmeden önce temizlemek için cihaz,2: su arıtma cihazı | 1: duş filtresi veya su sebili | 0: su ısıtıcı
+V045,zor,ihtiyaç,fayansları fırçalamak için bir şey,2: temizlik fırçası | 1: süpürge veya bulaşık fırçası | 0: saç fırçası
+V046,zor,ihtiyaç,"saçlarım çok kuru, bakım için",2: saç maskesi | 1: saç kremi veya saç bakım yağı | 0: yüz maskesi
+V047,zor,ihtiyaç,mutfakta dökülen sıvıyı silmek için,2: kağıt havlu | 1: peçete veya ıslak mendil | 0: tuvalet kağıdı
+V048,zor,ihtiyaç,pencereye sinek girmesin diye,2: pencere sineklik | 1: sinek kovucu | 0: perde
+V049,zor,ihtiyaç,duvara raf takmak için alet,2: akülü vidalama veya matkap | 1: matkap ucu veya el aleti | 0: mutfak robotu
+V050,zor,ihtiyaç,yiyecekleri buzluğa koymak için poşet,2: gıda saklama poşeti | 1: çöp torbası veya vakumlu poşet | 0: sofra bezi
+V051,zor,ihtiyaç,balkonda çamaşır asmak için askı,2: çamaşır askısı veya çamaşırlık | 1: elbise askısı | 0: çanta askısı
+V052,zor,hediye,birine hediye edebileceğim bir kart,2: ön ödemeli kart (hediye kartı) | 1: alışveriş kartı veya e-hediye | 0: banka kartı kılıfı
+V053,zor,hediye,yeni eve taşınan arkadaşıma hediye,2: dekoratif obje veya biblo | 1: vazo veya dekoratif tablo | 0: temizlik ürünü
+V054,zor,hediye,tatlı bir hediye istiyorum,2: çikolata | 1: şekerleme veya lokum | 0: protein tozu
+V055,zor,hediye,işyerindeki arkadaşıma küçük bir hediye,2: tükenmez kalem | 1: kalem seti veya defter | 0: ofis koltuğu
+V056,zor,hediye,kız arkadaşıma hediye olsun,2: peluş oyuncak (ayı) | 1: yastık veya battaniye oyuncak | 0: kolye
+V057,zor,hediye,resim yapmayı seven yeğenime hediye,2: boya kalemi veya resim seti | 1: çizim defteri | 0: kolay boyama kitabı
+V058,zor,özellik,sessiz çalışan duvar saati,2: sessiz duvar saati | 1: duvar saati veya masa saati | 0: akıllı saat
+V059,zor,özellik,yıkanabilir banyo paspası,2: yıkanabilir banyo paspası | 1: banyo paspası | 0: oto paspası
+V060,zor,özellik,3 katlı raf,2: 3 katlı raf veya organizer | 1: 2 katlı raf | 0: yatak odası dolabı

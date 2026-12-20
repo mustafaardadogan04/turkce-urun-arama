@@ -2,6 +2,7 @@ dil: tr
 veri:
   urunler: Veri/Islenmis/urunler.parquet   # temizlenmiş ürün tablosu
   dizin_klasoru: Veri/Dizinler             # hazırlanan dizinlerin yazılacağı klasör
+  ltr_a_model: Veri/Modeller/ltr_a/model.json   # öğrenen sıralama modeli (olcum/ltr_egit.py üretir); profildeki `ltr: ltr_a` buna bakar
 metin:
   rakam_harf_ayir: true          # "750ml" -> "750 ml"
   gereksiz_kelimeleri_at: true   # "ve", "ile" gibi kelimeleri at
@@ -48,7 +49,7 @@ vektor:
     ytu_ft:                      # ytu'nun e-ticaret verisiyle ince ayarlı hali (egitim/egit.py üretir)
       yerel_yol: Veri/Modeller/ytu_ft   # proje köküne göre; sürüm/uzak kod yok, çevrimdışı yüklenir
       sorgu_prompt_adi: query
-profil: orta                     # hafif | orta | tam (hattın hangi modelleri çalıştıracağı; aşağıdaki profiller)
+profil: orta_ltr                   # hafif | orta | orta_ltr | tam (hattın hangi modelleri çalıştıracağı; aşağıdaki profiller)
 profiller:                       # 2026-11-07 taraması (olcum/tarama.py, 780 kombinasyon): e5 katkı vermedi, Trendyol vektörü ve iki sıralayıcı verdi
   hafif:                         # nDCG@10 ~0,938
     vektor_modelleri: [ytu]
@@ -56,6 +57,10 @@ profiller:                       # 2026-11-07 taraması (olcum/tarama.py, 780 ko
   orta:                          # BM25 + Trendyol + YTÜ, tek sıralayıcı (BGE yok: bellek çalışma kümesi küçük)
     vektor_modelleri: [trendyol, ytu]
     siralayicilar: [ytu]
+  orta_ltr:                      # varsayılan (2026-11-12): orta + öğrenen sıralama (LTR-A; V kör sette +0,070, E elle yazılmış sette +0,066 nDCG@10)
+    vektor_modelleri: [trendyol, ytu]
+    siralayicilar: [ytu]
+    ltr: ltr_a                   # veri.ltr_a_model dosyası; YTÜ sıralamasından geçen ilk aday_sayisi ürün LTR puanıyla yeniden sıralanır
   tam:                           # nDCG@10 ~0,962 (BM25 + Trendyol + YTÜ, k=60, 30 aday, YTÜ+BGE puan ortalaması)
     vektor_modelleri: [trendyol, ytu]
     siralayicilar: [ytu, bge]

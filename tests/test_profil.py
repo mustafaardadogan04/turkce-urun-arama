@@ -55,6 +55,6 @@ def test_hafif_profil_eski_hat_gibi():
     assert p["siralayicilar"] == [ayar["yeniden_siralama"]["model"]]
 
 
-def test_varsayilan_profil_orta():
-    # 2026-11-08 kararı: varsayılan "orta" (hafif kadar hızlı, +0,011 nDCG); değişirse rehber ve DURUM güncellenmeli
-    assert ayar_yukle("tr")["profil"] == "orta"
+def test_varsayilan_profil_orta_ltr():
+    # 2026-11-12 kararı: varsayılan "orta_ltr" (orta + öğrenen sıralama); değişirse rehber ve DURUM güncellenmeli
+    assert ayar_yukle("tr")["profil"] == "orta_ltr"

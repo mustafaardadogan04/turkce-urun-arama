@@ -3,6 +3,7 @@ import contextlib
 import io
 import logging
 import re
+import unicodedata
 import warnings
 from functools import lru_cache
 
@@ -16,16 +17,26 @@ GEREKSIZ_KELIMELER = {
     "şey", "şeyler", "bana", "benim",
 }
 
+# İngilizce için küçük liste; "with" ve sayı kelimeleri bilerek yok
+GEREKSIZ_KELIMELER_EN = {
+    "a", "an", "the", "and", "or", "of", "for", "to", "in", "on", "at", "by",
+    "from", "is", "are", "this", "that", "it",
+}
+
 HARF = "a-zçğıöşüâî"
 RAKAM_HARF = re.compile(rf"(?<=[0-9])(?=[{HARF}])|(?<=[{HARF}])(?=[0-9])")
 HARF_DISI = re.compile(rf"[^0-9{HARF}]+")
+HARF_EN = "a-z"
+RAKAM_HARF_EN = re.compile(rf"(?<=[0-9])(?=[{HARF_EN}])|(?<=[{HARF_EN}])(?=[0-9])")
+HARF_DISI_EN = re.compile(rf"[^0-9{HARF_EN}]+")
 
 KATLA_TABLO = str.maketrans("çğıöşüâî", "cgiosuai")
-KOK_YONTEMLERI = ("yok", "snowball", "zeyrek")
+KOK_YONTEMLERI = ("yok", "snowball", "zeyrek", "snowball_en")
 EN_KISA_KOK = 3  # bundan kısa veya rakamlı kelimeler köke indirilmez
 
 # Pahalı nesneler ilk kullanımda bir kez kurulur
 _snowball = None
+_snowball_en = None
 _zeyrek = None
 _zeyrek_hata_sayisi = 0
 
@@ -42,12 +53,33 @@ def katla(s):
     return s.translate(KATLA_TABLO)
 
 
-def normallestir(metin, rakam_harf_ayir=True):
-    """Küçük harf, rakam-harf ayırma, harf/rakam dışını boşluğa çevirme."""
+def en_kucuk(s):
+    """İngilizce küçük harf: aksanlar atılır (décor -> decor). Boş değer -> ''."""
+    if s is None or (isinstance(s, float) and pd.isna(s)):
+        return ""
+    ayrik = unicodedata.normalize("NFKD", str(s))
+    return "".join(c for c in ayrik if not unicodedata.combining(c)).lower()
+
+
+def normallestir(metin, rakam_harf_ayir=True, dil="tr"):
+    """Küçük harf, rakam-harf ayırma, harf/rakam dışını boşluğa çevirme. dil: tr | en."""
+    if dil == "en":
+        m = en_kucuk(metin)
+        if rakam_harf_ayir:
+            m = RAKAM_HARF_EN.sub(" ", m)
+        return " ".join(HARF_DISI_EN.sub(" ", m).split())
     m = tr_kucuk(metin)
     if rakam_harf_ayir:
         m = RAKAM_HARF.sub(" ", m)
     return " ".join(HARF_DISI.sub(" ", m).split())
+
+
+def _snowball_en_kok(kelime):
+    global _snowball_en
+    if _snowball_en is None:
+        import snowballstemmer  # tembel içe aktarma
+        _snowball_en = snowballstemmer.stemmer("english")
+    return _snowball_en.stemWord(kelime)
 
 
 def _snowball_kok(kelime):
@@ -165,28 +197,31 @@ def zeyrek_taniyor_mu(kelime):
 
 @lru_cache(maxsize=None)
 def kok_bul(kelime, yontem):
-    """Kelimenin kökünü verir. yontem: yok | snowball | zeyrek."""
+    """Kelimenin kökünü verir. yontem: yok | snowball | zeyrek | snowball_en."""
     if yontem not in KOK_YONTEMLERI:
-        raise ValueError(f"Bilinmeyen kök bulma yöntemi: {yontem!r} (yok | snowball | zeyrek)")
+        raise ValueError(f"Bilinmeyen kök bulma yöntemi: {yontem!r} (yok | snowball | zeyrek | snowball_en)")
     if yontem == "yok":
         return kelime
     if len(kelime) < EN_KISA_KOK or any(c.isdigit() for c in kelime):
         return kelime
     if yontem == "snowball":
         return _snowball_kok(kelime)
+    if yontem == "snowball_en":
+        return _snowball_en_kok(kelime)
     return _zeyrek_kok(kelime)
 
 
 def kelimeler_ham(metin, ayar_metin):
     """Normalleştirilmiş kelimeler; gereksiz kelime atma ve kök bulma YOK (yazım sözlüğü için)."""
-    return normallestir(metin, ayar_metin.get("rakam_harf_ayir", True)).split()
+    return normallestir(metin, ayar_metin.get("rakam_harf_ayir", True), ayar_metin.get("dil", "tr")).split()
 
 
 def parcala(metin, ayar_metin):
     """Metni kelime listesine çevirir (ayar['metin'] bölümüne göre)."""
     kelimeler = kelimeler_ham(metin, ayar_metin)
     if ayar_metin.get("gereksiz_kelimeleri_at", True):
-        kelimeler = [k for k in kelimeler if k not in GEREKSIZ_KELIMELER]
+        gereksiz = GEREKSIZ_KELIMELER_EN if ayar_metin.get("dil", "tr") == "en" else GEREKSIZ_KELIMELER
+        kelimeler = [k for k in kelimeler if k not in gereksiz]
     yontem = ayar_metin.get("kok_bulma", "yok")
     if yontem != "yok":
         kelimeler = [kok_bul(k, yontem) for k in kelimeler]

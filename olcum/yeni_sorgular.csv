@@ -1,0 +1,121 @@
+﻿sorgu_id,zorluk,tur,sorgu,beklenen
+Y001,kolay,kategori,saç şampuanı,2: saç şampuanı | 1: saç bakım kremi veya saç maskesi | 0: köpek veya oto şampuanı
+Y002,kolay,kategori,kadın sütyen,2: kadın sütyeni (sporcu sütyeni dahil) | 1: külot veya iç çamaşırı takımı | 0: erkek iç giyim
+Y003,kolay,kategori,valiz,2: valiz (kabin veya büyük boy) | 1: seyahat çantası veya bavul düzenleyici | 0: laptop çantası
+Y004,kolay,kategori,güneş gözlüğü,2: güneş gözlüğü | 1: mavi ışık gözlüğü veya gözlük çerçevesi | 0: gözlük kılıfı veya gözlük bakım ürünü
+Y005,kolay,kategori,erkek cüzdan,2: erkek cüzdanı (deri veya kartlık dahil) | 1: unisex cüzdan veya kartlık | 0: erkek çanta veya kemer
+Y006,kolay,kategori,kadın bot,2: kadın bot | 1: kadın çizme veya bilek bot | 0: erkek ayakkabı
+Y007,kolay,kategori,şapka,2: şapka (beyzbol şapkası dahil) | 1: bere veya kep | 0: saç bandı gibi başlık aksesuarı
+Y008,kolay,kategori,spor çorap,2: spor çorabı (tenis veya koşu çorabı dahil) | 1: genel çorap veya patik | 0: külot veya iç çamaşırı
+Y009,kolay,kategori,sweatshirt,"2: sweatshirt | 1: kapüşonlu üst, polar veya hırka | 0: tişört veya gömlek"
+Y010,kolay,kategori,kadın sandalet,2: kadın sandalet | 1: terlik veya kadın yaz ayakkabısı | 0: erkek ayakkabı
+Y011,kolay,kategori,bornoz,2: bornoz | 1: havlu veya havlu seti | 0: pijama takımı
+Y012,kolay,kategori,ana kucağı,2: ana kucağı (bebek taşıyıcı) | 1: bebek sling veya kanguru taşıyıcı | 0: bebek arabası
+Y013,kolay,kategori,bebek arabası,2: bebek arabası (puset dahil) | 1: pazar arabası veya seyahat sistemi | 0: oyuncak araba
+Y014,kolay,kategori,koşu bandı,2: koşu bandı | 1: kondisyon bisikleti veya eliptik | 0: koşu ayakkabısı
+Y015,kolay,kategori,kondisyon bisikleti,2: kondisyon bisikleti | 1: koşu bandı veya eliptik | 0: çocuk bisikleti veya bisiklet kaskı
+Y016,kolay,kategori,kreatin,2: kreatin | 1: protein tozu veya amino asit | 0: vitamin veya çay
+Y017,kolay,kategori,yüz kremi,2: yüz kremi | 1: yüz serumu veya yüz güneş kremi | 0: saç kremi
+Y018,kolay,kategori,bebek şampuanı,2: bebek şampuanı | 1: bebek vücut yıkama veya bebek losyonu | 0: yetişkin şampuanı
+Y019,kolay,kategori,kadın parfüm,2: kadın parfümü | 1: unisex parfüm veya parfüm seti | 0: erkek parfümü veya deodorant
+Y020,kolay,kategori,pişirme kağıdı,2: pişirme kağıdı | 1: fırın kağıdı veya silikon pişirme seti | 0: tuvalet kağıdı
+Y021,kolay,kategori,çerçeve,2: fotoğraf veya resim çerçevesi | 1: duvar dekorasyon ürünü | 0: çerçeveli güneş gözlüğü
+Y022,kolay,kategori,kedi tuvaleti,2: kedi tuvaleti | 1: kedi kumu veya tuvalet paspası | 0: kedi maması
+Y023,kolay,kategori,çöp kovası,2: çöp kovası | 1: temizlik kovası veya çöp poşeti | 0: sepet veya saklama kutusu
+Y024,kolay,kategori,airpods kılıfı,2: AirPods kılıfı | 1: diğer kulaklık kılıfı | 0: telefon kılıfı
+Y025,kolay,marka+kategori,samsung cep telefonu,2: Samsung cep telefonu | 1: başka marka cep telefonu veya Samsung tablet | 0: telefon kılıfı veya ekran koruyucu
+Y026,orta,kategori,mavi ışık gözlüğü,2: mavi ışık korumalı gözlük | 1: bilgisayar gözlüğü veya optik gözlük | 0: gözlük kılıfı
+Y027,orta,kategori,duvar rafı,2: duvar rafı | 1: raf sistemi veya kitaplık | 0: dolap içi düzenleyici
+Y028,orta,kategori,tencere seti,2: tencere seti | 1: tek tencere veya düdüklü tencere | 0: tava veya tabak
+Y029,orta,kategori,oto paspası,2: araç (oto) paspası | 1: bagaj havuzu veya araç içi koruma | 0: ev için banyo paspası
+Y030,orta,marka+kategori,bosch süpürge,2: Bosch süpürge | 1: başka marka dik veya şarjlı süpürge | 0: çamaşır makinesi
+Y031,orta,marka+kategori,paşabahçe bardak,2: Paşabahçe bardak veya kase | 1: başka marka cam bardak veya Paşabahçe saklama kabı | 0: plastik tabak
+Y032,orta,marka+kategori,fujifilm fotoğraf makinesi,2: Fujifilm fotoğraf makinesi (instax dahil) | 1: instax film veya başka marka fotoğraf makinesi | 0: fotoğraf albümü
+Y033,orta,marka+kategori,huawei akıllı saat,2: Huawei akıllı saat | 1: başka marka akıllı saat | 0: saat kordonu
+Y034,orta,marka+kategori,philips ütü,2: Philips ütü (buharlı veya buhar kazanlı) | 1: başka marka ütü | 0: Philips saç düzleştirici
+Y035,orta,eş anlam,peşkir,"2: havlu (banyo, el veya yüz havlusu) | 1: bornoz veya havlu seti | 0: çarşaf takımı"
+Y036,orta,eş anlam,puset,2: bebek arabası (puset) | 1: pazar arabası veya ana kucağı | 0: oyuncak araba
+Y037,orta,eş anlam,hoodie,2: kapüşonlu sweatshirt (hoodie) | 1: sweatshirt veya polar | 0: tişört
+Y038,orta,eş anlam,yapboz,2: yapboz (puzzle) | 1: ahşap veya eğitici oyuncak | 0: kutu oyunu
+Y039,orta,yazım hatası,bornos,2: bornoz | 1: havlu veya pijama takımı | 0: nevresim takımı
+Y040,orta,yazım hatası,sandalat,2: sandalet | 1: terlik veya babet | 0: spor ayakkabı
+Y041,orta,yazım hatası,şapak,2: şapka | 1: bere veya kep | 0: saç bandı gibi başlık aksesuarı
+Y042,orta,yazım hatası,tencre seti,2: tencere seti | 1: tek tencere veya tava | 0: çaydanlık
+Y043,orta,ekli,yapay çiçekleri,2: yapay çiçek | 1: vazo veya yapay bitki | 0: canlı çiçek tohumu
+Y044,orta,ekli,saklama kutularını,2: saklama kutusu | 1: saklama kabı veya sepet | 0: çöp kovası
+Y045,orta,ekli,tıraş bıçaklarını,2: tıraş bıçağı (yedek başlık dahil) | 1: tıraş makinesi | 0: tıraş köpüğü
+Y046,orta,ekli,kolyeleri,2: kolye | 1: bileklik veya küpe | 0: ev dekorasyonu ürünü
+Y047,orta,sayı,3'lü spor çorap,2: 3'lü spor çorabı paketi | 1: tekli spor çorap veya 10'lu çorap paketi | 0: çorap dışı ürün
+Y048,orta,sayı,6'lı bardak takımı,2: 6 parça bardak takımı | 1: 4 veya 12 parça bardak takımı | 0: tek kupa
+Y049,orta,sayı,12 parça çatal kaşık takımı,2: 12 kişilik çatal kaşık takımı | 1: 6 veya 24 parça çatal kaşık | 0: tek bıçak
+Y050,orta,sayı,2'li yastık kılıfı,2: yastık kılıfı (2'li paket) | 1: tek yastık kılıfı veya çarşaf takımı | 0: yorgan
+Y051,orta,türkçe karakter,gunes gozlugu,2: güneş gözlüğü | 1: mavi ışık gözlüğü | 0: gözlük kılıfı
+Y052,orta,türkçe karakter,tuvalet kagidi,2: tuvalet kağıdı | 1: ıslak mendil veya tuvalet kağıtlığı | 0: kağıt havlu
+Y053,orta,türkçe karakter,kedi tirmalamasi,2: kedi tırmalama tahtası | 1: kedi oyuncağı veya kedi tüneli | 0: kedi maması
+Y054,orta,karışık dil,gaming mouse,2: oyuncu (gaming) mouse | 1: mouse pad veya oyuncu klavyesi | 0: bilgisayar çantası
+Y055,orta,karışık dil,power bank,2: powerbank (taşınabilir batarya) | 1: powerbanklı kulaklık veya araç şarj cihazı | 0: duvar prizi
+Y056,orta,özellik,dantelli gecelik,2: dantelli gecelik | 1: gecelik takımı veya saten pijama | 0: pijama üstü
+Y057,orta,özellik,siyah oyuncu koltuğu,2: siyah oyuncu koltuğu | 1: başka renk oyuncu koltuğu veya ofis koltuğu | 0: koltuk örtüsü
+Y058,orta,özellik,ahşap oyuncak,2: ahşap oyuncak | 1: eğitici veya plastik oyuncak | 0: ahşap mobilya
+Y059,orta,özellik,yüksek bel kot pantolon,2: yüksek bel kot pantolon (jean) | 1: yüksek bel pantolon veya düz kot | 0: tayt
+Y060,orta,özellik,pamuklu dikişsiz külot,2: pamuklu dikişsiz külot | 1: pamuklu külot veya string | 0: sütyen
+Y061,zor,doğal dil,ter kokusunu önleyen bir şey,"2: deodorant, roll-on veya antiperspirant | 1: vücut spreyi veya parfüm | 0: losyon veya krem"
+Y062,zor,doğal dil,arabada telefonumu tutacak bir şey,2: araç içi telefon tutucu | 1: araç şarj cihazı veya araç aksesuarı | 0: telefon kılıfı
+Y063,zor,doğal dil,kedim koltukları tırmalamasın diye,2: kedi tırmalama tahtası | 1: kedi oyuncağı | 0: koltuk örtüsü
+Y064,zor,doğal dil,çocuğum yerde oynasın diye yumuşak bir zemin,2: oyun halısı veya oyun minderi | 1: oyun parkı veya yatak | 0: mutfak paspası
+Y065,zor,doğal dil,akşamları loş ışık için okuma lambası,2: abajur veya okuma lambası | 1: lambader veya masa lambası | 0: avize
+Y066,zor,doğal dil,kışın ayaklarım üşümesin,"2: kışlık çorap, termal içlik, ev terliği veya ısıtıcı ped | 1: kalın battaniye veya polar pijama | 0: yazlık sandalet"
+Y067,zor,doğal dil,sırt ağrısına iyi gelen bir minder,2: ortopedik bel minderi veya oturma simidi | 1: masaj cihazı veya ortopedik yastık | 0: yoga matı
+Y068,zor,doğal dil,çiçeklerim için saksı,2: bitki saksısı | 1: bahçe aksesuarı veya çiçek standı | 0: yapay çiçek
+Y069,zor,doğal dil,mutfakta zeytinyağını koymak için,2: yağdanlık | 1: baharatlık veya saklama kabı | 0: zeytinyağı (gıda)
+Y070,zor,doğal dil,kahvaltıda kullanılacak tabaklar,"2: kahvaltı veya yemek tabağı seti | 1: pasta, servis veya çay tabağı | 0: dolap içi tabak düzenleyici"
+Y071,zor,doğal dil,yanımda küçük bir çanta taşımak,2: bel çantası veya mini çanta | 1: omuz çantası veya postacı çanta | 0: valiz
+Y072,zor,doğal dil,evde spor yaparken kaymayan bir mat,2: yoga veya pilates matı | 1: egzersiz minderi | 0: banyo paspası
+Y073,zor,doğal dil,sakal bakımı için bir şey,2: sakal tıraş makinesi veya sakal bakım ürünü | 1: genel tıraş makinesi | 0: saç şekillendirici
+Y074,zor,doğal dil,gözlerimin altındaki morlukları azaltmak,2: göz altı kremi veya serumu | 1: yüz kremi veya cilt serumu | 0: makyaj paleti
+Y075,zor,doğal dil,kedim sıkılmasın diye bir şey,2: kedi oyuncağı | 1: kedi tırmalama tahtası veya kedi nanesi | 0: kedi maması
+Y076,zor,doğal dil,bahçede oturabileceğimiz bir takım,"2: bahçe takımı (masa ve sandalye, koltuk) | 1: bahçe sandalyesi veya şezlong | 0: mutfak masası"
+Y077,zor,doğal dil,evde çay demlemek için,2: çaydanlık takımı | 1: su ısıtıcı veya çay makinesi | 0: termos
+Y078,zor,doğal dil,kendime spa hissi yaşatacak bir şey,"2: masaj cihazı, masaj yağı veya banyo ürünü | 1: uyku maskesi veya aromaterapi | 0: temizlik ürünü"
+Y079,zor,ihtiyaç,bebek bezi değiştirirken eşyalarımı taşıyacağım çanta,2: anne bebek bakım çantası | 1: bebek sırt çantası veya bebek organizer | 0: okul çantası
+Y080,zor,ihtiyaç,kiralık dairede duvara zarar vermeden raf,2: yapışkanlı veya vidasız raf veya kanca | 1: duvar rafı | 0: duvar kağıdı
+Y081,zor,ihtiyaç,dolap içindeki çorapları düzenlemek için,2: dolap içi düzenleyici | 1: çekmece organizeri veya saklama kutusu | 0: duvar rafı
+Y082,zor,ihtiyaç,kirli çamaşırlarımı koymak için,2: çamaşır sepeti | 1: çamaşırlık veya çamaşır torbası | 0: çamaşır makinesi
+Y083,zor,ihtiyaç,mutfak tezgahını temiz tutmak için,2: yüzey veya tezgah temizleyici | 1: deterjan veya temizlik bezi | 0: bulaşık makinesi
+Y084,zor,ihtiyaç,bıçaklarımı düzenli saklamak için,2: bıçak standı veya bıçak seti | 1: mutfak bıçağı veya kesme tahtası | 0: çatal kaşık takımı
+Y085,zor,ihtiyaç,arabamı evde yıkamak için,2: araç yıkama veya oto şampuanı | 1: oto temizlik ürünü | 0: çamaşır deterjanı
+Y086,zor,ihtiyaç,bebek odasında gece ışığı,2: gece lambası | 1: led ışık veya projektör | 0: avize
+Y087,zor,ihtiyaç,banyoda sabunluk ve havlu askısı,2: sabunluk veya havlu askılığı | 1: banyo düzenleyici veya tuvalet kağıtlığı | 0: banyo paspası
+Y088,zor,ihtiyaç,"uyuyamıyorum, rahatlamak için bir şey","2: uyku destek ürünü (melatonin, uyku şurubu) | 1: oda kokusu veya aromaterapi | 0: bebek uyku tulumu"
+Y089,zor,ihtiyaç,dişlerimin sararmasını önlemek,2: diş beyazlatma ürünü veya şarjlı diş fırçası | 1: diş macunu veya ağız bakımı | 0: saç bakım ürünü
+Y090,zor,ihtiyaç,seyahatte taşıyacağım küçük şişe,2: seyahat boy şişe veya mini bakım ürünü | 1: seyahat çantası | 0: büyük valiz
+Y091,zor,ihtiyaç,evin havasını tazelemek için,2: oda kokusu veya oda spreyi | 1: hava temizleyici veya çamaşır suyu | 0: tuvalet kağıdı
+Y092,zor,ihtiyaç,evde yer kazanmak için katlanır çamaşır sepeti,2: katlanır çamaşır sepeti | 1: çamaşır sepeti veya çamaşırlık | 0: çamaşır makinesi
+Y093,zor,ihtiyaç,ayakkabıları dolapta düzenlemek için,2: ayakkabılık | 1: ayakkabı kutusu veya düzenleyici | 0: ayakkabı
+Y094,zor,ihtiyaç,kedimin mamasını ve suyunu koymak için,2: kedi mama ve su kabı | 1: kedi tuvaleti veya kedi aksesuarı | 0: kedi maması
+Y095,zor,ihtiyaç,kış günü ısınmak için,"2: elektrikli ısıtıcı, soba veya radyatör | 1: ısıtıcı ped | 0: klima"
+Y096,zor,ihtiyaç,masa üstünü toplu tutmak için,2: kalemlik veya masa üstü düzenleyici | 1: çekmece organizeri | 0: masa lambası
+Y097,zor,hediye,babalar günü için kemer veya cüzdan,2: erkek kemeri veya erkek cüzdanı | 1: kravat veya kartlık | 0: kadın çantası
+Y098,zor,hediye,8 yaşındaki çocuğa doğum günü hediyesi,"2: eğitici oyuncak, kutu oyunu veya yapboz | 1: oyun seti veya çocuk kitabı | 0: bebek bakım ürünü"
+Y099,zor,hediye,ev sahibime teşekkür için bir şey,2: kokulu mum veya kandil | 1: çiçek vazosu veya dekoratif obje | 0: temizlik ürünü
+Y100,zor,hediye,kahve seven arkadaşıma hediye,2: çekirdek veya filtre kahve | 1: kahve makinesi veya Türk kahvesi | 0: kahve dışı gıda
+Y101,zor,hediye,anneme doğum günü için bir takı,"2: bijuteri veya gümüş takı (kolye, küpe, bileklik) | 1: aksesuar (saç tokası, anahtarlık) | 0: ev aleti"
+Y102,zor,hediye,fotoğraflarımızı koyacağım bir şey,2: fotoğraf albümü veya çerçeve | 1: duvar dekorasyonu | 0: fotoğraf makinesi
+Y103,zor,hediye,bahçe meraklısı babaya hediye,"2: bahçe aleti, bahçe eldiveni veya saksı | 1: bahçe takımı veya yapay bitki | 0: mutfak aleti"
+Y104,zor,hediye,yeni evlenen çifte hediye,2: çeyiz seti veya ev tekstili takımı | 1: genel ev eşyası | 0: oyuncak
+Y105,zor,hediye,meditasyon yapan yakınıma hediye,2: yoga matı veya meditasyon minderi | 1: pilates ürünü veya spor aksesuarı | 0: spor ayakkabı
+Y106,zor,hediye,mezuniyet için takım elbise,2: erkek takım elbise | 1: gömlek veya kravat | 0: spor ayakkabı
+Y107,zor,hediye,yeni işe başlayan kardeşime,2: kravat veya kravat seti | 1: kol düğmesi veya gömlek | 0: spor ayakkabı
+Y108,zor,hediye,anneler günü için çay seti,2: çaydanlık veya çay seti | 1: çay bardağı veya tabak | 0: kahve makinesi
+Y109,zor,özellik,su geçirmez sırt çantası,2: su geçirmez sırt çantası | 1: su geçirmez omuz çantası | 0: su geçirmez telefon kılıfı
+Y110,zor,özellik,şarjlı el süpürgesi,2: şarjlı el süpürgesi | 1: şarjlı dik süpürge | 0: süpürge torbası
+Y111,zor,özellik,gece görüşlü güvenlik kamerası,2: gece görüşlü güvenlik kamerası | 1: güvenlik kamerası veya kayıt cihazı | 0: web kamerası
+Y112,zor,özellik,dokunmatik ekranlı akıllı çocuk saati,2: akıllı çocuk saati | 1: akıllı saat | 0: çocuk ayakkabısı
+Y113,zor,özellik,5 kişilik yemek takımı,2: 5 kişilik yemek takımı | 1: 6 kişilik yemek takımı veya servis takımı | 0: tek tabak
+Y114,zor,özellik,dikişsiz pamuklu sporcu sütyeni,2: dikişsiz sporcu sütyeni | 1: sporcu sütyeni veya sporcu tayt | 0: kadın külot
+Y115,zor,özellik,uzaktan kumandalı ışık şeridi,2: uzaktan kumandalı led şerit ışık | 1: led ampul veya led ışık | 0: kumandalı oyuncak araba
+Y116,zor,özellik,cam saklama kabı,2: cam saklama kabı | 1: plastik saklama kabı veya kavanoz | 0: cam bardak
+Y117,zor,özellik,tek kullanımlık eldiven,2: tek kullanımlık eldiven | 1: temizlik veya bulaşık eldiveni | 0: kış eldiveni
+Y118,zor,özellik,1.7 litrelik su ısıtıcı,2: 1.7 litre su ısıtıcı (kettle) | 1: çaydanlık veya kahve makinesi | 0: ocak
+Y119,zor,özellik,su geçirmez bluetooth hoparlör,2: su geçirmez bluetooth hoparlör | 1: bluetooth hoparlör | 0: oto hoparlör
+Y120,zor,özellik,gümüş kolye,2: gümüş kolye | 1: çelik veya bijuteri kolye | 0: gümüş küpe veya bileklik

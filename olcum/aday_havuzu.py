@@ -1,9 +1,10 @@
 """Test seti için etiketleme havuzu (pooling): birden çok sistemin ilk sonuçlarının birleşimi.
 
 Kullanım (proje kökünden):
-    python olcum/aday_havuzu.py [--sinir N]
-Çıktılar: olcum/aday_havuzu.csv, olcum/sistem_sonuclari.json
-(--sinir ile çalışınca çıktı adlarına _deneme eklenir.)
+    python olcum/aday_havuzu.py [--sinir N] [--sorgular CSV] [--ek SONEK]
+Çıktılar: olcum/aday_havuzu{ek}.csv, olcum/sistem_sonuclari{ek}.json
+--sorgular: sorgu CSV yolu (varsayılan olcum/test_sorgulari.csv; göreli yol proje köküne göre).
+--ek: çıktı dosya adı soneki (örn. _yeni). --sinir ile çalışınca, --ek verilmediyse _deneme eklenir.
 """
 import argparse
 import copy
@@ -65,14 +66,17 @@ def _bm25_ayari(ayar, kok):
 def main():
     ap = argparse.ArgumentParser(description="Etiketleme havuzunu üretir.")
     ap.add_argument("--sinir", type=int, default=None, help="yalnızca ilk N sorgu (deneme)")
+    ap.add_argument("--sorgular", default="olcum/test_sorgulari.csv",
+                    help="sorgu CSV yolu (göreli yol proje köküne göre)")
+    ap.add_argument("--ek", default=None, help="çıktı dosya adı soneki (örn. _yeni)")
     args = ap.parse_args()
-    ek = "_deneme" if args.sinir else ""
+    ek = args.ek if args.ek is not None else ("_deneme" if args.sinir else "")
 
     sys.stdout.reconfigure(encoding="utf-8")
     ayar = ayar_yukle("tr")
     klasor = yol(ayar, "dizin_klasoru")
     h, ys = ayar["hibrit"], ayar["yeniden_siralama"]
-    sorgular = pd.read_csv(OLCUM / "test_sorgulari.csv", encoding="utf-8-sig", dtype=str).fillna("")
+    sorgular = pd.read_csv(KOK / args.sorgular, encoding="utf-8-sig", dtype=str).fillna("")
     if args.sinir:
         sorgular = sorgular.head(args.sinir)
     urunler = pd.read_parquet(yol(ayar, "urunler")).set_index("urun_id")

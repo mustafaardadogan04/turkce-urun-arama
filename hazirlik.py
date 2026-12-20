@@ -1,4 +1,5 @@
 """Hibrit arama projesi: arama dizinlerini kurup diske yazar."""
+import argparse
 import copy
 import sys
 import time
@@ -10,12 +11,18 @@ from arama.bm25 import BM25Arama
 from arama.yazim import sozluk_kaydet, sozluk_kur
 
 
+HAZIRLAYICI = {"tr": "hazirla_veri.py", "en": "hazirla_wands.py"}
+
+
 def main():
-    ayar = ayar_yukle("tr")
+    ap = argparse.ArgumentParser(description="Yazım sözlüğü ve BM25 dizinlerini kurar.")
+    ap.add_argument("--ayar", default="tr", help="ayarlar/<ad>.yaml (varsayılan tr)")
+    args = ap.parse_args()
+    ayar = ayar_yukle(args.ayar)
     urun_yolu = yol(ayar, "urunler")
     if not urun_yolu.exists():
         print(f"HATA: Ürün dosyası bulunamadı: {urun_yolu}\n"
-              "Önce hazirla_veri.py'yi çalıştırın.")
+              f"Önce {HAZIRLAYICI.get(args.ayar, 'veri hazırlama betiği')} çalıştırın.")
         sys.exit(1)
 
     urunler = pd.read_parquet(urun_yolu)

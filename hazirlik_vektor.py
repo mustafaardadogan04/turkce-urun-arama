@@ -1,8 +1,9 @@
 """Hibrit arama projesi: anlam (embedding) dizinlerini kurup diske yazar.
 
-Kullanım: python hazirlik_vektor.py [e5 trendyol ytu ytu_ft]
-(boşsa e5, ytu, trendyol ve — eğitilmişse — ytu_ft)
+Kullanım: python hazirlik_vektor.py [--ayar tr|en] [e5 trendyol ytu ytu_ft]
+(boşsa ayardaki modeller; tr'de e5, ytu, trendyol ve — eğitilmişse — ytu_ft)
 """
+import argparse
 import sys
 import traceback
 
@@ -18,12 +19,19 @@ def klasor_mb(klasor):
     return sum(f.stat().st_size for f in klasor.rglob("*") if f.is_file()) / 1024 / 1024
 
 
+HAZIRLAYICI = {"tr": "hazirla_veri.py", "en": "hazirla_wands.py"}
+
+
 def main():
-    ayar = ayar_yukle("tr")
+    ap = argparse.ArgumentParser(description="Vektör dizinlerini kurar.")
+    ap.add_argument("--ayar", default="tr", help="ayarlar/<ad>.yaml (varsayılan tr)")
+    ap.add_argument("modeller", nargs="*", help="kurulacak modeller (boşsa ayardaki hepsi)")
+    args = ap.parse_args()
+    ayar = ayar_yukle(args.ayar)
     modeller = ayar["vektor"]["modeller"]
     yerel_eksik = [k for k, m in modeller.items() if yerel_yol_coz(m) is not None and not yerel_yol_coz(m).is_dir()]
-    if sys.argv[1:]:
-        istenen = sys.argv[1:]
+    if args.modeller:
+        istenen = args.modeller
     else:
         # Yerel (ince ayarlı) model henüz eğitilmediyse varsayılan listeden çıkar
         istenen = [k for k in SIRA if k in modeller] + [k for k in modeller if k not in SIRA]
@@ -43,7 +51,7 @@ def main():
     urun_yolu = yol(ayar, "urunler")
     if not urun_yolu.exists():
         print(f"HATA: Ürün dosyası bulunamadı: {urun_yolu}\n"
-              "Önce hazirla_veri.py'yi çalıştırın.")
+              f"Önce {HAZIRLAYICI.get(args.ayar, 'veri hazırlama betiği')} çalıştırın.")
         sys.exit(1)
 
     import torch

@@ -30,4 +30,4 @@ faiss-cpu>=1.8
 
 # İsteğe bağlı
 # jupyter / ipykernel   # deneme_*.ipynb defterleri için
-# lightgbm              # öğrenen sıralama (sonraki iş)
+lightgbm                # yalnızca olcum/ltr_*.py (macOS: libomp için DURUM.md'ye bak); hatta kullanılmıyor

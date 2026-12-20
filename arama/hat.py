@@ -8,9 +8,10 @@ import pandas as pd
 from arama.ayar import ayar_yukle, yol
 from arama.birlestir import puan_ortalamasi, rrf
 from arama.bm25 import BM25Arama
+from arama.ltr import LtrModeli, hat_ozellik_tablosu, ltr_ile_sirala, ltr_profil_dogrula
 from arama.metin import GEREKSIZ_KELIMELER
 from arama.sorgu_anlama import (
-    RENK_KADEMELERI, SorguAnlayici, fiyat_cikar, gruplara_ayir, kademeye_gore_sirala, renk_uyumu,
+    RENK_KADEMELERI, SorguAnlayici, aile_haritasi, fiyat_cikar, gruplara_ayir, kademeye_gore_sirala, renk_uyumu,
 )
 from arama.varyant import varyantlari_grupla
 from arama.vektor import VektorArama, urun_metni
@@ -24,7 +25,9 @@ def _ms(t0):
 
 class AramaHatti:
     def __init__(self, ayar=None, vektor_modeli=None, siralayici_modeli=None, profil=None):
-        """profil: ayardaki `profiller` anahtarı (hafif | tam); verilmezse ayardaki `profil`.
+        """profil: ayardaki `profiller` anahtarı (hafif | orta | orta_ltr | tam); verilmezse ayardaki `profil`.
+
+        orta_ltr: orta profil + öğrenen sıralama (LTR-A); model dosyası yoksa `python olcum/ltr_egit.py` gerekir.
 
         vektor_modeli / siralayici_modeli verilirse profilin ilgili listesini tek modelle değiştirir.
         """
@@ -45,6 +48,13 @@ class AramaHatti:
         if self.siralayici_birlestirme != "ortalama":
             raise ValueError(f"Bilinmeyen siralayici_birlestirme: {self.siralayici_birlestirme!r}")
         self.vektor_modeli = self.vektor_modelleri[0]  # geriye uyumluluk: ilk model
+        self.ltr_adi = p.get("ltr")
+        if self.ltr_adi:
+            ltr_profil_dogrula(self.profil, self.vektor_modelleri, self.siralayici_modelleri, kok)
+            ltr_dosya = yol(ayar, f"{self.ltr_adi}_model")
+            if not ltr_dosya.exists():
+                raise FileNotFoundError(
+                    f"Öğrenen sıralama modeli yok: {ltr_dosya.name}. Önce `python olcum/ltr_egit.py` çalıştırın ya da `AramaHatti(profil=\"orta\")` kullanın.")
 
         bm25_dosya = klasor / f"bm25_{kok}.pkl"
         sozluk_dosya = klasor / "sozluk.json"
@@ -80,6 +90,14 @@ class AramaHatti:
         # Sorgu anlama (fiyat/renk/cinsiyet filtreleri)
         self.sorgu_anlama = ayar.get("sorgu_anlama") or {}
         self.anlayici = SorguAnlayici(self.sorgu_anlama) if self.sorgu_anlama.get("acik") else None
+
+        # Öğrenen sıralama: özellikler ölçümdekiyle aynı kurulur (sorgu_anlama.acik kapalı olsa da kendi anlayıcısı)
+        self.ltr = None
+        if self.ltr_adi:
+            self.ltr = LtrModeli.yukle(ltr_dosya)
+            self.ltr_anlayici = SorguAnlayici(self.sorgu_anlama)
+            self.ltr_aileler = aile_haritasi(self.sorgu_anlama["tur_koruma"]["kategori_aileleri"])
+            self.ltr_urunler = self.urunler[~self.urunler.index.duplicated()]
 
     def isinma(self):
         """Vektör modelini, yeniden sıralayıcıyı ve zeyrek'i yükleyen sahte bir sorgu çalıştırır; sonraki süreler gerçekçi olur."""
@@ -192,8 +210,10 @@ class AramaHatti:
         siralanacak = yeniden_sirala and bool(self.siralayicilar)
         if siralanacak and not rrf_sonuc.empty:
             t0 = time.perf_counter()
-            sonuc = self._yeniden_sirala(model_metni, rrf_sonuc, ys["aday_sayisi"])
-            sureler["yeniden_siralama"] = _ms(t0)
+            sonuc, ltr_ms = self._yeniden_sirala(model_metni, rrf_sonuc, ys["aday_sayisi"], bm25, vektor, arama_sorgusu)
+            sureler["yeniden_siralama"] = round(_ms(t0) - ltr_ms, 1)
+            if self.ltr is not None:
+                sureler["ltr"] = ltr_ms
 
         yakin_sayisi = 0
         kademe_sayilari = None
@@ -212,8 +232,12 @@ class AramaHatti:
                             k=h["rrf_k"]).head(h["sonuc_sayisi"])
                 if siralanacak and not yakin.empty:
                     t0 = time.perf_counter()
-                    yakin = self._yeniden_sirala(model_metni, yakin, ys["aday_sayisi"])
-                    sureler["yeniden_siralama"] = round(sureler.get("yeniden_siralama", 0) + _ms(t0), 1)
+                    yakin, ltr_ms = self._yeniden_sirala(
+                        model_metni, yakin, ys["aday_sayisi"], yakin_listeler[0],
+                        dict(zip(vektor, yakin_listeler[1:])), arama_sorgusu)
+                    sureler["yeniden_siralama"] = round(sureler.get("yeniden_siralama", 0) + _ms(t0) - ltr_ms, 1)
+                    if self.ltr is not None:
+                        sureler["ltr"] = round(sureler.get("ltr", 0) + ltr_ms, 1)
                 yakin = yakin.copy()
                 yakin["filtre_durumu"] = "yakin"
                 if renk_istendi:
@@ -279,15 +303,28 @@ class AramaHatti:
         cikti["sira"] = np.arange(1, len(cikti) + 1)
         return cikti
 
-    def _yeniden_sirala(self, sorgu, rrf_sonuc, aday_sayisi):
-        """RRF listesinin ilk aday_sayisi ürününü yeniden sıralar; kalanlar sırasıyla arkaya eklenir."""
+    def _yeniden_sirala(self, sorgu, rrf_sonuc, aday_sayisi, bm25=None, vektor=None, ltr_sorgusu=None):
+        """RRF listesinin ilk aday_sayisi ürününü yeniden sıralar; kalanlar sırasıyla arkaya eklenir.
+
+        LTR açıksa (bm25, vektor: RRF'e giren listeler; ltr_sorgusu: fiyatı çıkarılmış kullanıcı metni) ilk
+        aday_sayisi ürün YTÜ puanlarıyla özellik tablosuna çevrilip ltr_puani ile yeniden sıralanır.
+        Dönüş: (sonuc, ltr_ms); LTR kapalıysa ltr_ms 0.
+        """
         if len(self.siralayicilar) == 1:
             ust = self.siralayici.sirala(sorgu, rrf_sonuc.head(aday_sayisi), self.urunler)
         else:
             ust = self._coklu_sirala(sorgu, rrf_sonuc.head(aday_sayisi))
+        ltr_ms = 0.0
         kalan = rrf_sonuc.iloc[aday_sayisi:].copy()
         kalan["onceki_sira"] = np.arange(aday_sayisi + 1, aday_sayisi + 1 + len(kalan))
         kalan["rerank_puani"] = np.nan
+        if self.ltr is not None:
+            t0 = time.perf_counter()
+            tablo = hat_ozellik_tablosu(ltr_sorgusu, ust, bm25, vektor, self.ltr_urunler,
+                                        self.ltr_anlayici, self.ltr_aileler)
+            ust = ltr_ile_sirala(ust, self.ltr, tablo)
+            kalan["ltr_puani"] = np.nan
+            ltr_ms = _ms(t0)
         sonuc = pd.concat([ust, kalan], ignore_index=True)
         sonuc["sira"] = np.arange(1, len(sonuc) + 1)
-        return sonuc
+        return sonuc, ltr_ms

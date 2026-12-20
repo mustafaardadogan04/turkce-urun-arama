@@ -1,0 +1,4 @@
+sorgu_id,zorluk,tur,sorgu,beklenen,alan,bolum
+U066,orta,hediye,anneye şal,"2: kadın şalı/eşarbı (anneye uygun, hediye kutulu olabilir); 1: fular, bandana, kadın atkısı; 0: şal olmayan ürün, şal iğnesi tek başına",Kadın,yedek1
+U290,orta,hediye,bebek hediyelik,"2: yeni doğan bebek hediye seti/kutusu, bebek hediyelik eşya; 1: tek parça bebek ürünü (body, battaniye, oyuncak); 0: bebekle ilgisi olmayan ürün",Çocuk-Bebek,yedek2
+U208,orta,hediye,sevgiliye çikolata,"2: hediyelik çikolata kutusu veya sevgiliye özel çikolata; 1: düz paket/tablet çikolata; 0: çikolata olmayan ürün",Süpermarket,yedek3

@@ -1,0 +1,384 @@
+﻿sorgu_id,zorluk,tur,sorgu,beklenen,kaynak,bolum,neden,en_cok_ortak
+K01,kolay,kategori,erkek eşofman altı,2: erkek eşofman altı | 1: unisex eşofman altı veya erkek eşofman takımı,ana,egitim,,
+K02,kolay,kategori,kadın sneaker,2: kadın sneaker | 1: unisex sneaker veya kadın spor ayakkabı,ana,egitim,,
+K03,kolay,kategori,omuz çantası,2: omuz çantası | 1: çapraz çanta veya el çantası,ana,egitim,,
+K04,kolay,marka+kategori,samsung televizyon,2: Samsung televizyon | 1: başka marka televizyon,ana,egitim,,
+K05,kolay,kategori,laptop,2: laptop (dizüstü bilgisayar) | 1: laptop çantası | 0: laptop standı ve diğer aksesuarlar,ana,egitim,,
+K06,kolay,kategori,akıllı saat,2: akıllı saat | 1: akıllı bileklik | 0: saat kordonu ve diğer aksesuarlar,ana,egitim,,
+K07,kolay,kategori,telefon kılıfı,2: telefon kılıfı | 1: tablet kılıfı veya ekran koruyucu,ana,egitim,,
+K08,kolay,kategori,erkek boxer,2: erkek boxer | 1: erkek iç çamaşırı (atlet vb.),ana,egitim,,
+K09,kolay,kategori,avize,2: avize | 1: aplik veya lambader,ana,egitim,,
+K10,kolay,kategori,buzdolabı,2: buzdolabı | 1: buzdolabı yedek parçası veya düzenleyicisi,ana,egitim,,
+K11,kolay,kategori,fritöz,2: fritöz (airfryer dahil) | 1: fritöz aksesuarı veya yağlı fritöz kağıdı,ana,egitim,,
+K12,kolay,kategori,protein tozu,2: protein tozu | 1: mass gainer veya amino asit,ana,egitim,,
+K13,kolay,kategori,kedi maması,2: kedi maması | 1: kedi ödül maması veya kedi vitamini,ana,egitim,,
+K14,kolay,kategori,okul çantası,2: okul çantası | 1: çocuk sırt çantası veya beslenme çantası,ana,egitim,,
+K15,kolay,kategori,tıraş makinesi,2: tıraş makinesi | 1: tıraş makinesi yedek başlığı veya epilatör,ana,egitim,,
+K16,kolay,kategori,saç kurutma makinesi,2: saç kurutma makinesi | 1: saç şekillendirici veya fön fırçası,ana,egitim,,
+K17,kolay,kategori,türk kahve makinesi,2: Türk kahvesi makinesi | 1: başka kahve makinesi veya Türk kahvesi,ana,egitim,,
+K18,kolay,kategori,erkek gömlek,2: erkek gömlek | 1: unisex gömlek veya erkek tişört,ana,egitim,,
+K19,kolay,kategori,kadın tayt,2: kadın tayt | 1: kadın eşofman altı veya hamile taytı,ana,egitim,,
+K20,kolay,kategori,havlu seti,2: havlu seti | 1: tek havlu veya bornoz,ana,egitim,,
+K21,kolay,kategori,dik süpürge,2: dikey süpürge | 1: başka elektrikli süpürge,ana,egitim,,
+K22,kolay,kategori,bulaşık makinesi,2: bulaşık makinesi | 1: bulaşık makinesi deterjanı veya yedek parçası,ana,egitim,,
+K23,kolay,kategori,erkek parfüm,2: erkek parfüm | 1: unisex parfüm veya erkek deodorant,ana,egitim,,
+K24,kolay,kategori,çift kişilik nevresim takımı,2: çift kişilik nevresim takımı | 1: tek kişilik nevresim veya çarşaf takımı,ana,egitim,,
+K25,kolay,kategori,bisiklet,2: bisiklet | 1: bisiklet aksesuarı veya kask,ana,egitim,,
+O01,orta,özellik,siyah deri erkek kemer,2: siyah deri erkek kemer | 1: başka renk deri erkek kemer veya siyah suni deri kemer,ana,egitim,,
+O02,orta,marka+kategori,apple iphone kılıfı,2: iPhone kılıfı | 1: başka telefon kılıfı veya iPhone ekran koruyucu,ana,egitim,,
+O03,orta,marka+ekli,xiaomi akıllı saat kordonu,2: Xiaomi uyumlu saat kordonu | 1: başka saat kordonu veya Xiaomi akıllı saat,ana,egitim,,
+O04,orta,marka+kategori,philips saç düzleştirici,2: Philips saç düzleştirici | 1: başka marka saç düzleştirici veya Philips saç şekillendirici,ana,egitim,,
+O05,orta,marka+kategori,arçelik çamaşır makinesi,2: Arçelik çamaşır makinesi | 1: başka marka çamaşır makinesi veya Arçelik kurutma makinesi,ana,egitim,,
+O07,orta,özellik,bebek hastane çıkışı seti,2: hastane çıkışı seti | 1: yenidoğan bebek takımı,ana,egitim,,
+O08,orta,özellik,pembe kız çocuk babet,2: pembe kız çocuk babeti | 1: başka renk kız çocuk babeti veya pembe çocuk ayakkabısı,ana,egitim,,
+O09,orta,sayı,55 inç 4k televizyon,2: 55 inç 4K televizyon | 1: başka boyutta 4K televizyon veya 55 inç 4K olmayan televizyon,ana,egitim,,
+O11,orta,karışık dil,gaming laptop,2: oyuncu dizüstü bilgisayarı | 1: başka dizüstü bilgisayar veya oyuncu masaüstü bilgisayarı,ana,egitim,,
+O12,orta,türkçe karakter,kulaklik,2: kulaklık | 1: kulaklık kılıfı veya kulaklık aksesuarı,ana,egitim,,
+O13,orta,yazım hatası,ayakabı,2: ayakkabı (her türlü) | 1: ayakkabı aksesuarı (tabanlık bağcık vb.),ana,egitim,,
+O14,orta,eş anlam,erkek tişört,2: erkek tişört (T-shirt) | 1: unisex tişört veya erkek polo yaka,ana,egitim,,
+O15,orta,kategori,dambıl seti,2: dambıl seti | 1: tek dambıl veya ağırlık plakası,ana,egitim,,
+O16,orta,eş anlam,yoga matı,2: yoga veya pilates minderi | 1: egzersiz ekipmanı,ana,egitim,,
+O17,orta,kategori,su matarası,2: su matarası veya sporcu şişesi | 1: termos,ana,egitim,,
+O18,orta,kategori,espresso makinesi,2: espresso makinesi | 1: başka kahve makinesi,ana,egitim,,
+O19,orta,özellik,kadın sırt çantası,2: kadın sırt çantası | 1: unisex sırt çantası veya kadın çantası,ana,egitim,,
+O20,orta,ekli,bebek biberonu,2: biberon | 1: emzik veya biberon aksesuarı,ana,egitim,,
+O21,orta,özellik,lavanta oda kokusu,2: lavanta kokulu oda kokusu | 1: başka kokulu oda kokusu,ana,egitim,,
+O22,orta,özellik,çocuk futbol forması,2: çocuk futbol forması | 1: yetişkin futbol forması veya çocuk spor kıyafeti,ana,egitim,,
+O23,orta,özellik,kadın pijama takımı,2: kadın pijama takımı | 1: gecelik veya kadın ev giyimi,ana,egitim,,
+O24,orta,marka+kategori,lenovo tablet,2: Lenovo tablet | 1: başka marka tablet veya Lenovo tablet kılıfı,ana,egitim,,
+O25,orta,ekli,televizyonlar,2: televizyon | 1: televizyon aksesuarı (askı aparatı uydu alıcısı),ana,egitim,,
+Z01,zor,doğal dil,koşarken giyilecek ayakkabı,2: koşu ayakkabısı | 1: spor ayakkabı veya sneaker,ana,egitim,,
+Z02,zor,doğal dil,yağmurda giyilecek bir şey,2: yağmurluk veya su geçirmez mont/ceket | 1: yağmur botu veya şemsiye,ana,egitim,,
+Z03,zor,doğal dil,kampa götürülecekler,2: kamp ve outdoor ekipmanı (çadır uyku tulumu kamp sandalyesi kamp ocağı fener outdoor sırt çantası termos çakı) | 1: kampta da kullanılabilecek genel ürün (piknik çantası) | 0: pilates/yoga minderi (başlıkta kamp yazsa bile),ana,egitim,,
+Z04,zor,doğal dil,kışın sıcak tutan bir şey,2: kışlık giysi (mont bere atkı termal içlik) veya ısıtıcı | 1: kışlık ayakkabı veya sıcak su torbası,ana,egitim,,
+Z05,zor,doğal dil,müzik dinlemek için,2: kulaklık hoparlör müzik sistemi veya müzik çalar | 1: ses kayıt cihazı veya plak,ana,egitim,,
+Z06,zor,hediye,yeni doğan bebeğe hediye,2: yenidoğan hediye seti veya hastane çıkışı | 1: bebek giyim veya bebek bakım ürünü,ana,egitim,,
+Z07,zor,hediye,sevgiliye hediye,2: hediyelik ürün (kolye bileklik parfüm konsept hediye) | 1: genel hediyelik eşya,ana,egitim,,
+Z08,zor,ihtiyaç,spor salonu için gerekenler,2: spor çantası matara spor eldiveni sporcu giyimi | 1: fitness ekipmanı veya protein tozu,ana,egitim,,
+Z09,zor,ihtiyaç,kas yapmak için takviye,2: protein tozu kreatin mass gainer amino asit | 1: vitamin veya sporcu gıdası,ana,egitim,,
+Z10,zor,ihtiyaç,sabah kahvesi için makine,2: kahve makinesi (filtre espresso Türk kahvesi) | 1: kahve değirmeni veya kahve,ana,egitim,,
+Z11,zor,ihtiyaç,evde spor yapmak için alet,2: dambıl direnç lastiği egzersiz aleti pilates minderi | 1: fitness aksesuarı veya spor giyim,ana,egitim,,
+Z12,zor,doğal dil,saçlarımı düzleştirmek istiyorum,2: saç düzleştirici | 1: düzleştirici fırça veya saç bakım ürünü,ana,egitim,,
+Z13,zor,doğal dil,kedim için sağlıklı mama,2: kedi maması | 1: kedi vitamini veya kedi ödülü,ana,egitim,,
+Z14,zor,ihtiyaç,banyoyu düzenlemek için,2: banyo düzenleyici raf organizer | 1: banyo seti veya banyo paspası,ana,egitim,,
+Z15,zor,ihtiyaç,okula başlayan çocuk için,2: okul çantası beslenme çantası kırtasiye | 1: çocuk giyim veya eğitici oyuncak,ana,egitim,,
+Z16,zor,ihtiyaç,uzun yolda telefonu şarj etmek için,2: powerbank veya araç şarj cihazı | 1: şarj kablosu veya duvar şarj cihazı,ana,egitim,,
+Z17,zor,ihtiyaç,salonu aydınlatmak için,2: avize lambader aplik | 1: led ışık veya abajur,ana,egitim,,
+Z18,zor,doğal dil,hamilelikte rahat giyim,2: hamile giyim (hamile taytı hamile eşofmanı) | 1: rahat kadın giyim,ana,egitim,,
+Z19,zor,ihtiyaç,oyun oynamak için bilgisayar,2: oyuncu masaüstü veya oyuncu dizüstü bilgisayarı | 1: başka bilgisayar veya oyuncu ekipmanı,ana,egitim,,
+Z20,zor,ihtiyaç,çamaşırları kurutmak için,2: kurutma makinesi veya çamaşırlık | 1: çamaşır makinesi veya mandal,ana,egitim,,
+Z21,zor,ihtiyaç,duvarı süslemek için,2: tablo duvar dekorasyonu duvar saati duvar kağıdı | 1: genel ev dekorasyonu,ana,egitim,,
+Z22,zor,ihtiyaç,bilgisayarımı virüslerden korumak,2: antivirüs programı | 1: başka güvenlik yazılımı,ana,egitim,,
+Z23,zor,ihtiyaç,makyaj malzemelerimi düzenlemek için,2: makyaj organizeri | 1: genel saklama kutusu veya kozmetik çantası,ana,egitim,,
+Z24,zor,doğal dil,yürüyüşe çıkarken giyilecek rahat ayakkabı,2: yürüyüş ayakkabısı veya outdoor ayakkabı | 1: sneaker veya spor ayakkabı,ana,egitim,,
+Z25,zor,hediye,fotoğraf çekmeyi seven birine hediye,2: fotoğraf makinesi veya kamera | 1: kamera aksesuarı (tripod lens çantası),ana,egitim,,
+Z26,zor,özellik,kablosuz şarj cihazı,2: kablosuz şarj cihazı | 1: kablolu şarj cihazı veya powerbank,ana,egitim,,
+Y001,kolay,kategori,saç şampuanı,2: saç şampuanı | 1: saç bakım kremi veya saç maskesi | 0: köpek veya oto şampuanı,yeni,egitim,,
+Y002,kolay,kategori,kadın sütyen,2: kadın sütyeni (sporcu sütyeni dahil) | 1: külot veya iç çamaşırı takımı | 0: erkek iç giyim,yeni,egitim,,
+Y003,kolay,kategori,valiz,2: valiz (kabin veya büyük boy) | 1: seyahat çantası veya bavul düzenleyici | 0: laptop çantası,yeni,egitim,,
+Y004,kolay,kategori,güneş gözlüğü,2: güneş gözlüğü | 1: mavi ışık gözlüğü veya gözlük çerçevesi | 0: gözlük kılıfı veya gözlük bakım ürünü,yeni,egitim,,
+Y005,kolay,kategori,erkek cüzdan,2: erkek cüzdanı (deri veya kartlık dahil) | 1: unisex cüzdan veya kartlık | 0: erkek çanta veya kemer,yeni,egitim,,
+Y006,kolay,kategori,kadın bot,2: kadın bot | 1: kadın çizme veya bilek bot | 0: erkek ayakkabı,yeni,egitim,,
+Y007,kolay,kategori,şapka,2: şapka (beyzbol şapkası dahil) | 1: bere veya kep | 0: saç bandı gibi başlık aksesuarı,yeni,egitim,,
+Y008,kolay,kategori,spor çorap,2: spor çorabı (tenis veya koşu çorabı dahil) | 1: genel çorap veya patik | 0: külot veya iç çamaşırı,yeni,egitim,,
+Y009,kolay,kategori,sweatshirt,"2: sweatshirt | 1: kapüşonlu üst, polar veya hırka | 0: tişört veya gömlek",yeni,egitim,,
+Y010,kolay,kategori,kadın sandalet,2: kadın sandalet | 1: terlik veya kadın yaz ayakkabısı | 0: erkek ayakkabı,yeni,egitim,,
+Y011,kolay,kategori,bornoz,2: bornoz | 1: havlu veya havlu seti | 0: pijama takımı,yeni,egitim,,
+Y012,kolay,kategori,ana kucağı,2: ana kucağı (bebek taşıyıcı) | 1: bebek sling veya kanguru taşıyıcı | 0: bebek arabası,yeni,egitim,,
+Y013,kolay,kategori,bebek arabası,2: bebek arabası (puset dahil) | 1: pazar arabası veya seyahat sistemi | 0: oyuncak araba,yeni,egitim,,
+Y014,kolay,kategori,koşu bandı,2: koşu bandı | 1: kondisyon bisikleti veya eliptik | 0: koşu ayakkabısı,yeni,egitim,,
+Y015,kolay,kategori,kondisyon bisikleti,2: kondisyon bisikleti | 1: koşu bandı veya eliptik | 0: çocuk bisikleti veya bisiklet kaskı,yeni,egitim,,
+Y016,kolay,kategori,kreatin,2: kreatin | 1: protein tozu veya amino asit | 0: vitamin veya çay,yeni,egitim,,
+Y017,kolay,kategori,yüz kremi,2: yüz kremi | 1: yüz serumu veya yüz güneş kremi | 0: saç kremi,yeni,egitim,,
+Y018,kolay,kategori,bebek şampuanı,2: bebek şampuanı | 1: bebek vücut yıkama veya bebek losyonu | 0: yetişkin şampuanı,yeni,egitim,,
+Y019,kolay,kategori,kadın parfüm,2: kadın parfümü | 1: unisex parfüm veya parfüm seti | 0: erkek parfümü veya deodorant,yeni,egitim,,
+Y020,kolay,kategori,pişirme kağıdı,2: pişirme kağıdı | 1: fırın kağıdı veya silikon pişirme seti | 0: tuvalet kağıdı,yeni,egitim,,
+Y021,kolay,kategori,çerçeve,2: fotoğraf veya resim çerçevesi | 1: duvar dekorasyon ürünü | 0: çerçeveli güneş gözlüğü,yeni,egitim,,
+Y022,kolay,kategori,kedi tuvaleti,2: kedi tuvaleti | 1: kedi kumu veya tuvalet paspası | 0: kedi maması,yeni,egitim,,
+Y023,kolay,kategori,çöp kovası,2: çöp kovası | 1: temizlik kovası veya çöp poşeti | 0: sepet veya saklama kutusu,yeni,egitim,,
+Y024,kolay,kategori,airpods kılıfı,2: AirPods kılıfı | 1: diğer kulaklık kılıfı | 0: telefon kılıfı,yeni,egitim,,
+Y025,kolay,marka+kategori,samsung cep telefonu,2: Samsung cep telefonu | 1: başka marka cep telefonu veya Samsung tablet | 0: telefon kılıfı veya ekran koruyucu,yeni,egitim,,
+Y026,orta,kategori,mavi ışık gözlüğü,2: mavi ışık korumalı gözlük | 1: bilgisayar gözlüğü veya optik gözlük | 0: gözlük kılıfı,yeni,egitim,,
+Y027,orta,kategori,duvar rafı,2: duvar rafı | 1: raf sistemi veya kitaplık | 0: dolap içi düzenleyici,yeni,egitim,,
+Y028,orta,kategori,tencere seti,2: tencere seti | 1: tek tencere veya düdüklü tencere | 0: tava veya tabak,yeni,egitim,,
+Y029,orta,kategori,oto paspası,2: araç (oto) paspası | 1: bagaj havuzu veya araç içi koruma | 0: ev için banyo paspası,yeni,egitim,,
+Y030,orta,marka+kategori,bosch süpürge,2: Bosch süpürge | 1: başka marka dik veya şarjlı süpürge | 0: çamaşır makinesi,yeni,egitim,,
+Y031,orta,marka+kategori,paşabahçe bardak,2: Paşabahçe bardak veya kase | 1: başka marka cam bardak veya Paşabahçe saklama kabı | 0: plastik tabak,yeni,egitim,,
+Y032,orta,marka+kategori,fujifilm fotoğraf makinesi,2: Fujifilm fotoğraf makinesi (instax dahil) | 1: instax film veya başka marka fotoğraf makinesi | 0: fotoğraf albümü,yeni,egitim,,
+Y033,orta,marka+kategori,huawei akıllı saat,2: Huawei akıllı saat | 1: başka marka akıllı saat | 0: saat kordonu,yeni,egitim,,
+Y034,orta,marka+kategori,philips ütü,2: Philips ütü (buharlı veya buhar kazanlı) | 1: başka marka ütü | 0: Philips saç düzleştirici,yeni,egitim,,
+Y035,orta,eş anlam,peşkir,"2: havlu (banyo, el veya yüz havlusu) | 1: bornoz veya havlu seti | 0: çarşaf takımı",yeni,egitim,,
+Y036,orta,eş anlam,puset,2: bebek arabası (puset) | 1: pazar arabası veya ana kucağı | 0: oyuncak araba,yeni,egitim,,
+Y037,orta,eş anlam,hoodie,2: kapüşonlu sweatshirt (hoodie) | 1: sweatshirt veya polar | 0: tişört,yeni,egitim,,
+Y038,orta,eş anlam,yapboz,2: yapboz (puzzle) | 1: ahşap veya eğitici oyuncak | 0: kutu oyunu,yeni,egitim,,
+Y039,orta,yazım hatası,bornos,2: bornoz | 1: havlu veya pijama takımı | 0: nevresim takımı,yeni,egitim,,
+Y040,orta,yazım hatası,sandalat,2: sandalet | 1: terlik veya babet | 0: spor ayakkabı,yeni,egitim,,
+Y041,orta,yazım hatası,şapak,2: şapka | 1: bere veya kep | 0: saç bandı gibi başlık aksesuarı,yeni,disarida,alakali_yok,
+Y042,orta,yazım hatası,tencre seti,2: tencere seti | 1: tek tencere veya tava | 0: çaydanlık,yeni,egitim,,
+Y043,orta,ekli,yapay çiçekleri,2: yapay çiçek | 1: vazo veya yapay bitki | 0: canlı çiçek tohumu,yeni,egitim,,
+Y044,orta,ekli,saklama kutularını,2: saklama kutusu | 1: saklama kabı veya sepet | 0: çöp kovası,yeni,egitim,,
+Y045,orta,ekli,tıraş bıçaklarını,2: tıraş bıçağı (yedek başlık dahil) | 1: tıraş makinesi | 0: tıraş köpüğü,yeni,egitim,,
+Y046,orta,ekli,kolyeleri,2: kolye | 1: bileklik veya küpe | 0: ev dekorasyonu ürünü,yeni,egitim,,
+Y047,orta,sayı,3'lü spor çorap,2: 3'lü spor çorabı paketi | 1: tekli spor çorap veya 10'lu çorap paketi | 0: çorap dışı ürün,yeni,egitim,,
+Y048,orta,sayı,6'lı bardak takımı,2: 6 parça bardak takımı | 1: 4 veya 12 parça bardak takımı | 0: tek kupa,yeni,egitim,,
+Y049,orta,sayı,12 parça çatal kaşık takımı,2: 12 kişilik çatal kaşık takımı | 1: 6 veya 24 parça çatal kaşık | 0: tek bıçak,yeni,egitim,,
+Y050,orta,sayı,2'li yastık kılıfı,2: yastık kılıfı (2'li paket) | 1: tek yastık kılıfı veya çarşaf takımı | 0: yorgan,yeni,egitim,,
+Y051,orta,türkçe karakter,gunes gozlugu,2: güneş gözlüğü | 1: mavi ışık gözlüğü | 0: gözlük kılıfı,yeni,egitim,,
+Y052,orta,türkçe karakter,tuvalet kagidi,2: tuvalet kağıdı | 1: ıslak mendil veya tuvalet kağıtlığı | 0: kağıt havlu,yeni,egitim,,
+Y053,orta,türkçe karakter,kedi tirmalamasi,2: kedi tırmalama tahtası | 1: kedi oyuncağı veya kedi tüneli | 0: kedi maması,yeni,egitim,,
+Y054,orta,karışık dil,gaming mouse,2: oyuncu (gaming) mouse | 1: mouse pad veya oyuncu klavyesi | 0: bilgisayar çantası,yeni,egitim,,
+Y055,orta,karışık dil,power bank,2: powerbank (taşınabilir batarya) | 1: powerbanklı kulaklık veya araç şarj cihazı | 0: duvar prizi,yeni,egitim,,
+Y056,orta,özellik,dantelli gecelik,2: dantelli gecelik | 1: gecelik takımı veya saten pijama | 0: pijama üstü,yeni,egitim,,
+Y057,orta,özellik,siyah oyuncu koltuğu,2: siyah oyuncu koltuğu | 1: başka renk oyuncu koltuğu veya ofis koltuğu | 0: koltuk örtüsü,yeni,egitim,,
+Y058,orta,özellik,ahşap oyuncak,2: ahşap oyuncak | 1: eğitici veya plastik oyuncak | 0: ahşap mobilya,yeni,egitim,,
+Y059,orta,özellik,yüksek bel kot pantolon,2: yüksek bel kot pantolon (jean) | 1: yüksek bel pantolon veya düz kot | 0: tayt,yeni,egitim,,
+Y060,orta,özellik,pamuklu dikişsiz külot,2: pamuklu dikişsiz külot | 1: pamuklu külot veya string | 0: sütyen,yeni,egitim,,
+Y061,zor,doğal dil,ter kokusunu önleyen bir şey,"2: deodorant, roll-on veya antiperspirant | 1: vücut spreyi veya parfüm | 0: losyon veya krem",yeni,egitim,,
+Y062,zor,doğal dil,arabada telefonumu tutacak bir şey,2: araç içi telefon tutucu | 1: araç şarj cihazı veya araç aksesuarı | 0: telefon kılıfı,yeni,egitim,,
+Y063,zor,doğal dil,kedim koltukları tırmalamasın diye,2: kedi tırmalama tahtası | 1: kedi oyuncağı | 0: koltuk örtüsü,yeni,egitim,,
+Y064,zor,doğal dil,çocuğum yerde oynasın diye yumuşak bir zemin,2: oyun halısı veya oyun minderi | 1: oyun parkı veya yatak | 0: mutfak paspası,yeni,egitim,,
+Y065,zor,doğal dil,akşamları loş ışık için okuma lambası,2: abajur veya okuma lambası | 1: lambader veya masa lambası | 0: avize,yeni,egitim,,
+Y066,zor,doğal dil,kışın ayaklarım üşümesin,"2: kışlık çorap, termal içlik, ev terliği veya ısıtıcı ped | 1: kalın battaniye veya polar pijama | 0: yazlık sandalet",yeni,egitim,,
+Y067,zor,doğal dil,sırt ağrısına iyi gelen bir minder,2: ortopedik bel minderi veya oturma simidi | 1: masaj cihazı veya ortopedik yastık | 0: yoga matı,yeni,egitim,,
+Y068,zor,doğal dil,çiçeklerim için saksı,2: bitki saksısı | 1: bahçe aksesuarı veya çiçek standı | 0: yapay çiçek,yeni,egitim,,
+Y069,zor,doğal dil,mutfakta zeytinyağını koymak için,2: yağdanlık | 1: baharatlık veya saklama kabı | 0: zeytinyağı (gıda),yeni,egitim,,
+Y070,zor,doğal dil,kahvaltıda kullanılacak tabaklar,"2: kahvaltı veya yemek tabağı seti | 1: pasta, servis veya çay tabağı | 0: dolap içi tabak düzenleyici",yeni,egitim,,
+Y071,zor,doğal dil,yanımda küçük bir çanta taşımak,2: bel çantası veya mini çanta | 1: omuz çantası veya postacı çanta | 0: valiz,yeni,egitim,,
+Y072,zor,doğal dil,evde spor yaparken kaymayan bir mat,2: yoga veya pilates matı | 1: egzersiz minderi | 0: banyo paspası,yeni,egitim,,
+Y073,zor,doğal dil,sakal bakımı için bir şey,2: sakal tıraş makinesi veya sakal bakım ürünü | 1: genel tıraş makinesi | 0: saç şekillendirici,yeni,egitim,,
+Y074,zor,doğal dil,gözlerimin altındaki morlukları azaltmak,2: göz altı kremi veya serumu | 1: yüz kremi veya cilt serumu | 0: makyaj paleti,yeni,egitim,,
+Y075,zor,doğal dil,kedim sıkılmasın diye bir şey,2: kedi oyuncağı | 1: kedi tırmalama tahtası veya kedi nanesi | 0: kedi maması,yeni,egitim,,
+Y076,zor,doğal dil,bahçede oturabileceğimiz bir takım,"2: bahçe takımı (masa ve sandalye, koltuk) | 1: bahçe sandalyesi veya şezlong | 0: mutfak masası",yeni,egitim,,
+Y077,zor,doğal dil,evde çay demlemek için,2: çaydanlık takımı | 1: su ısıtıcı veya çay makinesi | 0: termos,yeni,egitim,,
+Y078,zor,doğal dil,kendime spa hissi yaşatacak bir şey,"2: masaj cihazı, masaj yağı veya banyo ürünü | 1: uyku maskesi veya aromaterapi | 0: temizlik ürünü",yeni,egitim,,
+Y079,zor,ihtiyaç,bebek bezi değiştirirken eşyalarımı taşıyacağım çanta,2: anne bebek bakım çantası | 1: bebek sırt çantası veya bebek organizer | 0: okul çantası,yeni,egitim,,
+Y080,zor,ihtiyaç,kiralık dairede duvara zarar vermeden raf,2: yapışkanlı veya vidasız raf veya kanca | 1: duvar rafı | 0: duvar kağıdı,yeni,egitim,,
+Y081,zor,ihtiyaç,dolap içindeki çorapları düzenlemek için,2: dolap içi düzenleyici | 1: çekmece organizeri veya saklama kutusu | 0: duvar rafı,yeni,egitim,,
+Y082,zor,ihtiyaç,kirli çamaşırlarımı koymak için,2: çamaşır sepeti | 1: çamaşırlık veya çamaşır torbası | 0: çamaşır makinesi,yeni,egitim,,
+Y083,zor,ihtiyaç,mutfak tezgahını temiz tutmak için,2: yüzey veya tezgah temizleyici | 1: deterjan veya temizlik bezi | 0: bulaşık makinesi,yeni,egitim,,
+Y084,zor,ihtiyaç,bıçaklarımı düzenli saklamak için,2: bıçak standı veya bıçak seti | 1: mutfak bıçağı veya kesme tahtası | 0: çatal kaşık takımı,yeni,egitim,,
+Y085,zor,ihtiyaç,arabamı evde yıkamak için,2: araç yıkama veya oto şampuanı | 1: oto temizlik ürünü | 0: çamaşır deterjanı,yeni,egitim,,
+Y086,zor,ihtiyaç,bebek odasında gece ışığı,2: gece lambası | 1: led ışık veya projektör | 0: avize,yeni,egitim,,
+Y087,zor,ihtiyaç,banyoda sabunluk ve havlu askısı,2: sabunluk veya havlu askılığı | 1: banyo düzenleyici veya tuvalet kağıtlığı | 0: banyo paspası,yeni,egitim,,
+Y088,zor,ihtiyaç,"uyuyamıyorum, rahatlamak için bir şey","2: uyku destek ürünü (melatonin, uyku şurubu) | 1: oda kokusu veya aromaterapi | 0: bebek uyku tulumu",yeni,egitim,,
+Y089,zor,ihtiyaç,dişlerimin sararmasını önlemek,2: diş beyazlatma ürünü veya şarjlı diş fırçası | 1: diş macunu veya ağız bakımı | 0: saç bakım ürünü,yeni,egitim,,
+Y090,zor,ihtiyaç,seyahatte taşıyacağım küçük şişe,2: seyahat boy şişe veya mini bakım ürünü | 1: seyahat çantası | 0: büyük valiz,yeni,egitim,,
+Y091,zor,ihtiyaç,evin havasını tazelemek için,2: oda kokusu veya oda spreyi | 1: hava temizleyici veya çamaşır suyu | 0: tuvalet kağıdı,yeni,egitim,,
+Y092,zor,ihtiyaç,evde yer kazanmak için katlanır çamaşır sepeti,2: katlanır çamaşır sepeti | 1: çamaşır sepeti veya çamaşırlık | 0: çamaşır makinesi,yeni,egitim,,
+Y093,zor,ihtiyaç,ayakkabıları dolapta düzenlemek için,2: ayakkabılık | 1: ayakkabı kutusu veya düzenleyici | 0: ayakkabı,yeni,egitim,,
+Y094,zor,ihtiyaç,kedimin mamasını ve suyunu koymak için,2: kedi mama ve su kabı | 1: kedi tuvaleti veya kedi aksesuarı | 0: kedi maması,yeni,egitim,,
+Y095,zor,ihtiyaç,kış günü ısınmak için,"2: elektrikli ısıtıcı, soba veya radyatör | 1: ısıtıcı ped | 0: klima",yeni,egitim,,
+Y096,zor,ihtiyaç,masa üstünü toplu tutmak için,2: kalemlik veya masa üstü düzenleyici | 1: çekmece organizeri | 0: masa lambası,yeni,egitim,,
+Y097,zor,hediye,babalar günü için kemer veya cüzdan,2: erkek kemeri veya erkek cüzdanı | 1: kravat veya kartlık | 0: kadın çantası,yeni,egitim,,
+Y098,zor,hediye,8 yaşındaki çocuğa doğum günü hediyesi,"2: eğitici oyuncak, kutu oyunu veya yapboz | 1: oyun seti veya çocuk kitabı | 0: bebek bakım ürünü",yeni,egitim,,
+Y099,zor,hediye,ev sahibime teşekkür için bir şey,2: kokulu mum veya kandil | 1: çiçek vazosu veya dekoratif obje | 0: temizlik ürünü,yeni,egitim,,
+Y100,zor,hediye,kahve seven arkadaşıma hediye,2: çekirdek veya filtre kahve | 1: kahve makinesi veya Türk kahvesi | 0: kahve dışı gıda,yeni,egitim,,
+Y101,zor,hediye,anneme doğum günü için bir takı,"2: bijuteri veya gümüş takı (kolye, küpe, bileklik) | 1: aksesuar (saç tokası, anahtarlık) | 0: ev aleti",yeni,egitim,,
+Y102,zor,hediye,fotoğraflarımızı koyacağım bir şey,2: fotoğraf albümü veya çerçeve | 1: duvar dekorasyonu | 0: fotoğraf makinesi,yeni,egitim,,
+Y103,zor,hediye,bahçe meraklısı babaya hediye,"2: bahçe aleti, bahçe eldiveni veya saksı | 1: bahçe takımı veya yapay bitki | 0: mutfak aleti",yeni,disarida,alakali_yok,
+Y104,zor,hediye,yeni evlenen çifte hediye,2: çeyiz seti veya ev tekstili takımı | 1: genel ev eşyası | 0: oyuncak,yeni,egitim,,
+Y105,zor,hediye,meditasyon yapan yakınıma hediye,2: yoga matı veya meditasyon minderi | 1: pilates ürünü veya spor aksesuarı | 0: spor ayakkabı,yeni,egitim,,
+Y106,zor,hediye,mezuniyet için takım elbise,2: erkek takım elbise | 1: gömlek veya kravat | 0: spor ayakkabı,yeni,egitim,,
+Y107,zor,hediye,yeni işe başlayan kardeşime,2: kravat veya kravat seti | 1: kol düğmesi veya gömlek | 0: spor ayakkabı,yeni,disarida,alakali_yok,
+Y108,zor,hediye,anneler günü için çay seti,2: çaydanlık veya çay seti | 1: çay bardağı veya tabak | 0: kahve makinesi,yeni,egitim,,
+Y109,zor,özellik,su geçirmez sırt çantası,2: su geçirmez sırt çantası | 1: su geçirmez omuz çantası | 0: su geçirmez telefon kılıfı,yeni,egitim,,
+Y110,zor,özellik,şarjlı el süpürgesi,2: şarjlı el süpürgesi | 1: şarjlı dik süpürge | 0: süpürge torbası,yeni,egitim,,
+Y111,zor,özellik,gece görüşlü güvenlik kamerası,2: gece görüşlü güvenlik kamerası | 1: güvenlik kamerası veya kayıt cihazı | 0: web kamerası,yeni,egitim,,
+Y112,zor,özellik,dokunmatik ekranlı akıllı çocuk saati,2: akıllı çocuk saati | 1: akıllı saat | 0: çocuk ayakkabısı,yeni,egitim,,
+Y113,zor,özellik,5 kişilik yemek takımı,2: 5 kişilik yemek takımı | 1: 6 kişilik yemek takımı veya servis takımı | 0: tek tabak,yeni,egitim,,
+Y114,zor,özellik,dikişsiz pamuklu sporcu sütyeni,2: dikişsiz sporcu sütyeni | 1: sporcu sütyeni veya sporcu tayt | 0: kadın külot,yeni,egitim,,
+Y115,zor,özellik,uzaktan kumandalı ışık şeridi,2: uzaktan kumandalı led şerit ışık | 1: led ampul veya led ışık | 0: kumandalı oyuncak araba,yeni,egitim,,
+Y116,zor,özellik,cam saklama kabı,2: cam saklama kabı | 1: plastik saklama kabı veya kavanoz | 0: cam bardak,yeni,egitim,,
+Y117,zor,özellik,tek kullanımlık eldiven,2: tek kullanımlık eldiven | 1: temizlik veya bulaşık eldiveni | 0: kış eldiveni,yeni,egitim,,
+Y118,zor,özellik,1.7 litrelik su ısıtıcı,2: 1.7 litre su ısıtıcı (kettle) | 1: çaydanlık veya kahve makinesi | 0: ocak,yeni,egitim,,
+Y119,zor,özellik,su geçirmez bluetooth hoparlör,2: su geçirmez bluetooth hoparlör | 1: bluetooth hoparlör | 0: oto hoparlör,yeni,egitim,,
+Y120,zor,özellik,gümüş kolye,2: gümüş kolye | 1: çelik veya bijuteri kolye | 0: gümüş küpe veya bileklik,yeni,egitim,,
+V001,kolay,kategori,şort,2: şort (erkek veya kadın) | 1: bermuda veya eşofman şortu | 0: eşofman altı,dog,test,,0.0
+V002,kolay,kategori,defter,2: defter | 1: not defteri veya çizim defteri | 0: kalem,dog,test,,1.0
+V003,kolay,kategori,topuklu ayakkabı,2: topuklu ayakkabı | 1: abiye ayakkabı veya topuklu sandalet | 0: düz babet,dog,test,,0.0
+V004,kolay,kategori,loafer,2: loafer | 1: casual ayakkabı veya mokasen | 0: spor ayakkabı,dog,test,,0.0
+V005,kolay,kategori,diş fırçası,2: diş fırçası (manuel veya bebek) | 1: şarjlı diş fırçası veya diş macunu | 0: diş ipi,dog,disarida,cakisma,10.0
+V006,kolay,kategori,yüzük,2: yüzük (bijuteri veya gümüş) | 1: alyans veya bileklik | 0: küpe veya kolye,dog,test,,1.0
+V007,kolay,kategori,tansiyon aleti,2: tansiyon aleti (dijital veya manuel) | 1: ateş ölçer veya nabız ölçer | 0: akıllı saat,dog,test,,1.0
+V008,kolay,kategori,kahve fincanı,2: kahve fincanı | 1: çay fincanı veya kahve fincanı takımı | 0: kahve makinesi,dog,test,,5.0
+V009,kolay,marka+kategori,molten futbol topu,2: Molten futbol topu | 1: başka marka futbol topu | 0: basketbol topu,dog,test,,0.0
+V010,kolay,marka+kategori,arnell ocak,2: Arnell ocak | 1: başka marka ocak | 0: fırın veya fritöz,dog,test,,0.0
+V011,kolay,marka+kategori,fizello etiket,2: Fizello etiket | 1: başka marka etiket veya çıkartma | 0: kalem,dog,test,,0.0
+V012,kolay,marka+kategori,hasbro kutu oyunu,2: Hasbro kutu oyunu | 1: başka marka kutu oyunu | 0: yapboz,dog,test,,1.0
+V013,orta,kategori,mama sandalyesi,2: mama sandalyesi | 1: beslenme sandalyesi veya bebek oturağı | 0: yetişkin sandalyesi,dog,test,,1.0
+V014,orta,kategori,boy aynası,2: boy aynası | 1: duvar aynası veya makyaj aynası | 0: dekoratif tablo,dog,test,,0.0
+V015,orta,marka+kategori,apple yenilenmiş telefon,2: Apple yenilenmiş telefon | 1: başka marka yenilenmiş telefon | 0: iPhone kılıfı,dog,test,,4.0
+V016,orta,marka+kategori,q-in direnç lastiği,2: Q-İN direnç lastiği | 1: başka marka direnç lastiği | 0: dambıl,dog,test,,0.0
+V017,orta,marka+kategori,fibaks tablet kılıfı,2: Fibaks tablet kılıfı | 1: başka marka tablet kılıfı | 0: laptop çantası,dog,test,,6.0
+V018,orta,özellik,çift kişilik pike,2: çift kişilik pike takımı | 1: tek kişilik pike veya yatak örtüsü | 0: çarşaf takımı,dog,test,,4.0
+V019,orta,özellik,gümüş yüzük,2: gümüş yüzük | 1: bijuteri yüzük | 0: gümüş kolye,dog,test,,1.0
+V020,orta,eş anlam,sofra bezi,2: masa örtüsü | 1: runner veya amerikan servisi | 0: havlu,dog,test,,5.0
+V021,orta,eş anlam,blazer ceket,2: blazer ceket | 1: kısa ceket veya kapüşonlu üst | 0: tişört,dog,test,,1.0
+V022,orta,yazım hatası,pantalon,2: pantolon | 1: kot pantolon veya eşofman altı | 0: etek,dog,test,,4.0
+V023,orta,yazım hatası,topkulu ayakkabı,2: topuklu ayakkabı | 1: abiye ayakkabı veya platform ayakkabı | 0: spor ayakkabı,dog,test,,0.0
+V024,orta,ekli,defterleri,2: defter | 1: not defteri veya spiral defter | 0: kalem,dog,test,,1.0
+V025,orta,ekli,duş başlıklarını,2: duş başlığı | 1: duş seti veya musluk başlığı | 0: banyo paspası,dog,test,,0.0
+V026,orta,sayı,4 kişilik mutfak masası takımı,2: 4 kişilik mutfak masası takımı | 1: 2 veya 6 kişilik masa takımı | 0: bahçe masası,dog,test,,3.0
+V027,orta,sayı,3'lü diş fırçası,2: 3'lü diş fırçası paketi | 1: tekli diş fırçası | 0: diş ipi,dog,test,,7.0
+V028,orta,türkçe karakter,boy aynasi,2: boy aynası | 1: duvar aynası | 0: pencere perdesi,dog,test,,0.0
+V029,orta,karışık dil,mini projector,2: mini projeksiyon cihazı | 1: projeksiyon perdesi veya başka projeksiyon | 0: televizyon,dog,test,,5.0
+V030,orta,kategori,yan sehpa,2: yan sehpa | 1: orta sehpa veya zigon | 0: yemek masası,dog,disarida,cakisma,11.0
+V031,zor,doğal dil,kışın üstümü örtecek kalın bir şey,2: kalın battaniye | 1: yorgan veya pike | 0: nevresim takımı,dog,test,,5.0
+V032,zor,doğal dil,podcast kaydı için bir şey lazım,2: kayıt veya podcast için mikrofon | 1: ses kayıt cihazı veya kulaklık mikrofonu | 0: web kamerası,dog,test,,4.0
+V033,zor,doğal dil,evde kedi tüyleri her yere yapışıyor,2: tüy toplayıcı | 1: lastik süpürge fırçası veya halı temizleyici | 0: kedi maması,dog,test,,3.0
+V034,zor,doğal dil,banyoya kaymayan bir paspas lazım,2: kaymaz tabanlı banyo paspası | 1: banyo paspası veya duş matı | 0: oto paspası,dog,test,,3.0
+V035,zor,doğal dil,her sabah yüzümü temizleyecek bir köpük,2: yüz temizleme köpüğü veya jeli | 1: yüz temizleme cihazı veya yüz maskesi | 0: tıraş köpüğü,dog,test,,1.0
+V036,zor,doğal dil,"evde pilates yapacağım, bir top lazım",2: pilates topu | 1: yoga minderi veya dambıl | 0: basketbol topu,dog,test,,6.0
+V037,zor,doğal dil,gün boyu takabileceğim hafif bir küpe,2: bijuteri veya gümüş küpe | 1: bijuteri kolye veya bileklik | 0: gözlük,dog,test,,1.0
+V038,zor,doğal dil,kitaplarımı koyacak bir yer,2: kitaplık | 1: duvar rafı veya raf sistemi | 0: yatak odası dolabı,dog,test,,3.0
+V039,zor,doğal dil,ofise giyebileceğim şık bir üst,2: bluz | 1: gömlek veya kadın tişört | 0: eşofman takımı,dog,test,,4.0
+V040,zor,doğal dil,yatağımı süsleyecek bir örtü,2: yatak örtüsü | 1: battaniye veya pike | 0: nevresim takımı,dog,test,,2.0
+V041,zor,doğal dil,buzlu çay için büyük bir cam kap,2: cam sürahi veya karafa | 1: cam bardak veya cam kavanoz | 0: termos,dog,test,,5.0
+V042,zor,ihtiyaç,bebeğin yatağı ıslanmasın diye koruyucu,2: alez | 1: bebek yatağı koruyucu veya örtü | 0: bebek arabası,dog,test,,0.0
+V043,zor,ihtiyaç,elektrik kesilirse yanacak bir şey,2: mum veya kandil | 1: LED fener veya el feneri | 0: avize,dog,test,,2.0
+V044,zor,ihtiyaç,suyu içmeden önce temizlemek için cihaz,2: su arıtma cihazı | 1: duş filtresi veya su sebili | 0: su ısıtıcı,dog,test,,2.0
+V045,zor,ihtiyaç,fayansları fırçalamak için bir şey,2: temizlik fırçası | 1: süpürge veya bulaşık fırçası | 0: saç fırçası,dog,test,,5.0
+V046,zor,ihtiyaç,"saçlarım çok kuru, bakım için",2: saç maskesi | 1: saç kremi veya saç bakım yağı | 0: yüz maskesi,dog,test,,1.0
+V047,zor,ihtiyaç,mutfakta dökülen sıvıyı silmek için,2: kağıt havlu | 1: peçete veya ıslak mendil | 0: tuvalet kağıdı,dog,test,,4.0
+V048,zor,ihtiyaç,pencereye sinek girmesin diye,2: pencere sineklik | 1: sinek kovucu | 0: perde,dog,test,,0.0
+V049,zor,ihtiyaç,duvara raf takmak için alet,2: akülü vidalama veya matkap | 1: matkap ucu veya el aleti | 0: mutfak robotu,dog,disarida,cakisma,23.0
+V050,zor,ihtiyaç,yiyecekleri buzluğa koymak için poşet,2: gıda saklama poşeti | 1: çöp torbası veya vakumlu poşet | 0: sofra bezi,dog,test,,1.0
+V051,zor,ihtiyaç,balkonda çamaşır asmak için askı,2: çamaşır askısı veya çamaşırlık | 1: elbise askısı | 0: çanta askısı,dog,test,,7.0
+V052,zor,hediye,birine hediye edebileceğim bir kart,2: ön ödemeli kart (hediye kartı) | 1: alışveriş kartı veya e-hediye | 0: banka kartı kılıfı,dog,test,,6.0
+V053,zor,hediye,yeni eve taşınan arkadaşıma hediye,2: dekoratif obje veya biblo | 1: vazo veya dekoratif tablo | 0: temizlik ürünü,dog,disarida,cakisma,13.0
+V054,zor,hediye,tatlı bir hediye istiyorum,2: çikolata | 1: şekerleme veya lokum | 0: protein tozu,dog,disarida,cakisma,14.0
+V055,zor,hediye,işyerindeki arkadaşıma küçük bir hediye,2: tükenmez kalem | 1: kalem seti veya defter | 0: ofis koltuğu,dog,test,,9.0
+V056,zor,hediye,kız arkadaşıma hediye olsun,2: peluş oyuncak (ayı) | 1: yastık veya battaniye oyuncak | 0: kolye,dog,disarida,cakisma,16.0
+V057,zor,hediye,resim yapmayı seven yeğenime hediye,2: boya kalemi veya resim seti | 1: çizim defteri | 0: kolay boyama kitabı,dog,test,,5.0
+V058,zor,özellik,sessiz çalışan duvar saati,2: sessiz duvar saati | 1: duvar saati veya masa saati | 0: akıllı saat,dog,test,,0.0
+V059,zor,özellik,yıkanabilir banyo paspası,2: yıkanabilir banyo paspası | 1: banyo paspası | 0: oto paspası,dog,test,,4.0
+V060,zor,özellik,3 katlı raf,2: 3 katlı raf veya organizer | 1: 2 katlı raf | 0: yatak odası dolabı,dog,test,,8.0
+E001,orta,özellik,Büyük ekran televizyon,"2: 55 inç ve üzeri televizyon | 1: daha küçük ekranlı televizyon | 0: televizyon aksesuarı (kumanda, askı aparatı)",el,disarida,cakisma,14.0
+E002,kolay,kategori,Kablosuz kulaklık,2: kablosuz (bluetooth) kulaklık | 1: kablolu kulaklık | 0: kulaklık kılıfı veya aksesuarı,el,disarida,cakisma,21.0
+E003,orta,özellik,Hızlı şarj destekli şarj kablosu,"2: hızlı şarj destekli şarj kablosu | 1: hızlı şarj belirtilmeyen şarj kablosu | 0: kablosuz şarj cihazı, powerbank",el,test,,1.0
+E004,orta,sayı,200w şarj adaptörü,"2: 200w şarj adaptörü | 1: başka güçte şarj adaptörü | 0: şarj kablosu, powerbank",el,test,,4.0
+E005,zor,ihtiyaç,Sporcular için akıllı saat,"2: spor özellikli akıllı saat veya bileklik (nabız, gps, adım) | 1: spor özelliği belirtilmeyen akıllı saat | 0: kordon, klasik kol saati",el,disarida,cakisma,11.0
+E006,orta,özellik,Oyuncu dizüstü bilgisayar,2: oyuncu (gaming) dizüstü bilgisayar | 1: oyuncu olmayan dizüstü veya oyuncu masaüstü bilgisayar | 0: bilgisayar aksesuarı,el,test,,8.0
+E007,orta,marka+kategori,Lenovo laptop,"2: Lenovo dizüstü bilgisayar | 1: başka marka dizüstü veya Lenovo tablet | 0: laptop aksesuarı (çanta, şarj aleti)",el,disarida,cakisma,11.0
+E008,orta,özellik,Profesyonel fon makinesi,"2: profesyonel saç kurutma (fön) makinesi | 1: standart saç kurutma makinesi | 0: saç düzleştirici, maşa",el,test,,7.0
+E009,kolay,kategori,Tablet,"2: tablet bilgisayar | 1: grafik tablet, çocuk tableti | 0: tablet kılıfı, bulaşık makinesi tableti",el,test,,0.0
+E010,orta,renk,Siyah renkli telefon kılıfı,"2: siyah telefon kılıfı | 1: başka renk telefon kılıfı | 0: tablet kılıfı, ekran koruyucu",el,disarida,fiyat_renk,
+E011,orta,özellik,Yüksek hızlı mousepad,"2: hız (speed) tipi oyuncu mousepad | 1: diğer mousepad | 0: mouse, klavye",el,test,,5.0
+E012,orta,yazım hatası,Akılı bileklik kordonu,2: akıllı bileklik kordonu | 1: akıllı saat kordonu | 0: akıllı bileklik veya saatin kendisi,el,test,,6.0
+E013,orta,yazım hatası,Bluetooh sound bar,2: bluetooth soundbar | 1: bluetooth hoparlör veya ev sinema sistemi | 0: kulaklık,el,test,,1.0
+E014,kolay,kategori,Gamepad,"2: oyun kolu (gamepad) | 1: direksiyon seti, joystick | 0: oyun kolu aksesuarı (kılıf, şarj standı), oyun",el,test,,2.0
+E015,kolay,kategori,Fax makinesi,"2: faks makinesi veya fakslı çok fonksiyonlu yazıcı | 1: fakssız yazıcı veya tarayıcı | 0: toner, kartuş",el,test,,3.0
+E016,orta,marka+kategori,Dijiturk televısyon kumandası,"2: Digiturk kumandası | 1: başka uydu alıcısı veya televizyon kumandası | 0: televizyon, kumanda kılıfı",el,test,,3.0
+E017,orta,marka+kategori,tefal tost makinesi,"2: Tefal tost makinesi | 1: başka marka tost makinesi, Tefal ekmek kızartma makinesi | 0: diğer Tefal ürünleri (tava, ütü)",el,test,,2.0
+E018,kolay,kategori,Android telefon,"2: Android akıllı telefon (Samsung, Xiaomi vb.) | 1: iPhone veya tuşlu telefon | 0: telefon aksesuarı",el,test,,3.0
+E019,orta,fiyat,500 tl altı kadın kazak,"2: kadın kazak | 1: kadın hırka veya sweatshirt, unisex kazak | 0: erkek veya çocuk kazağı (fiyat etikete dahil değil)",el,disarida,fiyat_renk,
+E020,orta,fiyat,2000tl altı sneaker,"2: sneaker | 1: diğer spor ayakkabı (koşu, basketbol) | 0: bot, sandalet, klasik ayakkabı (fiyat etikete dahil değil)",el,disarida,fiyat_renk,
+E021,orta,marka+kategori,koton kadın hırka,"2: Koton kadın hırka | 1: başka marka kadın hırka, Koton kadın kazak | 0: erkek veya çocuk hırkası",el,test,,2.0
+E022,zor,doğal dil,Çok yüksek olmayan toplulu ayakkabı,"2: alçak veya orta (kısa) topuklu kadın ayakkabı | 1: yüksek topuklu veya topuk boyu belirsiz topuklu ayakkabı | 0: düz babet, sneaker",el,test,,1.0
+E023,orta,özellik,Pırlanta yüzük,"2: pırlanta yüzük | 1: pırlanta olmayan yüzük (zirkon, gümüş, altın) | 0: kolye, küpe",el,test,,3.0
+E024,zor,ihtiyaç,düğünde giymek için abiye,"2: abiye elbise | 1: şık elbise, abiye ayakkabı veya çanta | 0: günlük elbise",el,test,,1.0
+E025,orta,özellik,Rahat pijama takımı,"2: pijama takımı | 1: tek parça pijama altı veya üstü, gecelik, eşofman takımı | 0: sabahlık, terlik",el,disarida,cakisma,18.0
+E026,orta,özellik,Deri kol çantası,"2: deri (suni dahil) kol çantası | 1: deri olmayan kol çantası, deri omuz çantası | 0: sırt çantası, cüzdan",el,test,,1.0
+E027,orta,özellik,Kışlık su geçirmez bot,"2: su geçirmez bot veya kar botu | 1: su geçirmezliği belirtilmeyen kışlık bot | 0: yağmurluk, sneaker",el,disarida,cakisma,14.0
+E028,orta,yazım hatası,Kadın iç çamısırı,"2: kadın iç çamaşırı (külot, sütyen, takım) | 1: kadın atlet, korse, gecelik | 0: erkek iç çamaşırı",el,test,,1.0
+E029,orta,özellik,Kadınlar için altın kolye,"2: altın kolye | 1: altın kaplama veya altın rengi kolye | 0: gümüş kolye, bileklik",el,disarida,cakisma,19.0
+E030,orta,renk,Yeşil yağmurluk,"2: yeşil yağmurluk | 1: başka renk yağmurluk, yeşil rüzgarlık | 0: şemsiye, yağmur çizmesi",el,disarida,cakisma,15.0
+E031,orta,yazım hatası,Espanyol paça kot pantolon,"2: ispanyol paça kot pantolon | 1: başka kesim kot pantolon, ispanyol paça kumaş pantolon | 0: şort, etek",el,test,,5.0
+E032,zor,hediye,Sevgiliye alınacak hediyeli küpe,"2: hediyelik (kutulu, şık) küpe | 1: diğer küpe, hediyelik kolye veya takı seti | 0: takı kutusu",el,test,,6.0
+E033,kolay,kategori,kadın ev terliği,"2: kadın ev terliği veya panduf | 1: kadın sokak terliği, unisex ev terliği | 0: erkek veya çocuk terliği, sandalet",el,disarida,cakisma,17.0
+E034,kolay,kategori,televizyon ünitesi,"2: televizyon ünitesi veya sehpası | 1: konsol, televizyon askı aparatı | 0: televizyon",el,test,,3.0
+E035,orta,özellik,Porselen tabak seti,"2: porselen tabak seti veya yemek takımı | 1: tek porselen tabak, porselen olmayan tabak seti | 0: bardak, çatal kaşık",el,test,,9.0
+E036,orta,özellik,karartma perde,"2: karartma (blackout) perde | 1: karartma belirtilmeyen fon veya stor perde | 0: tül, perde aksesuarı",el,test,,0.0
+E037,zor,ihtiyaç,Salon için kısa avize,"2: salon için plafonyer veya kısa (sarkıtsız) avize | 1: uzun sarkıt avize, başka oda avizesi | 0: abajur, ampul",el,disarida,cakisma,11.0
+E038,orta,özellik,Pilli duvar saati,"2: duvar saati | 1: masa saati, çalar saat | 0: kol saati, pil",el,test,,0.0
+E039,orta,özellik,Renkli Orta sehpası,"2: renkli orta sehpa | 1: sade renkli (ahşap, beyaz, siyah) orta sehpa, renkli yan sehpa | 0: televizyon ünitesi, sehpa örtüsü",el,test,,4.0
+E040,orta,özellik,Desenli iran halısı,"2: iran veya klasik desenli halı | 1: başka desenli halı, kilim | 0: paspas, halı altlığı",el,test,,1.0
+E041,orta,özellik,Profesyonel şef bıçak seti,"2: şef bıçak seti | 1: tek şef bıçağı, standart mutfak bıçak seti | 0: çatal kaşık bıçak takımı, bıçak bileyici",el,disarida,cakisma,14.0
+E042,zor,hediye,anneme mutfak için hediye,"2: hediyelik mutfak ürünü (fincan veya çay seti, sunum takımı, küçük ev aleti) | 1: sıradan mutfak gereci | 0: mutfak dışı ürün",el,disarida,cakisma,10.0
+E043,orta,özellik,Kışlık nevresim,"2: kışlık (pazen, kadife, polar) nevresim takımı | 1: mevsim belirtilmeyen nevresim takımı, yorgan | 0: tek yastık kılıfı, çarşaf",el,disarida,cakisma,10.0
+E044,zor,ihtiyaç,boyun ağrısı için yastık,"2: ortopedik veya boyun destekli yastık | 1: seyahat boyun yastığı, standart yastık | 0: yastık kılıfı, minder",el,disarida,cakisma,10.0
+E045,orta,marka+kategori,karaca çaydanlık,"2: Karaca çaydanlık | 1: başka marka çaydanlık, Karaca çay makinesi | 0: diğer Karaca ürünleri",el,disarida,cakisma,10.0
+E046,orta,özellik,Paslanmaz çelik tava seti,"2: çelik tava seti | 1: tek çelik tava, çelik olmayan tava seti | 0: tencere seti, kapak",el,disarida,cakisma,10.0
+E047,kolay,kategori,Masa lambası,"2: masa lambası | 1: abajur, gece lambası | 0: avize, ampul",el,disarida,cakisma,13.0
+E048,kolay,kategori,köpek tasması,"2: köpek tasması (boyun veya göğüs) | 1: gezdirme kayışı, kedi tasması | 0: köpek maması veya oyuncağı",el,test,,4.0
+E049,orta,özellik,Erkek kepek önleyicili saç şampuanı,"2: erkek için kepek şampuanı | 1: cinsiyet belirtilmeyen kepek şampuanı, kepek karşıtı olmayan erkek şampuanı | 0: saç kremi, duş jeli",el,test,,7.0
+E050,kolay,kategori,Islak mendil,"2: ıslak mendil | 1: yüzey temizlik mendili, makyaj temizleme mendili | 0: kağıt mendil, peçete",el,test,,5.0
+E051,zor,doğal dil,Kedi için koku önleyicili tuvalet kumu,"2: koku önleyici kedi kumu | 1: özelliği belirtilmeyen kedi kumu, kedi tuvaleti koku gidericisi | 0: kedi tuvaleti kabı, mama",el,disarida,cakisma,17.0
+E052,orta,özellik,Yanmaz fırın eldiveni,"2: ısıya dayanıklı fırın eldiveni | 1: tutacak, mangal eldiveni | 0: bulaşık eldiveni, iş eldiveni",el,disarida,cakisma,13.0
+E053,orta,yazım hatası,Elektirikli dış fırcası,"2: elektrikli veya şarjlı diş fırçası | 1: yedek fırça başlığı, manuel diş fırçası | 0: diş macunu",el,test,,5.0
+E054,orta,özellik,Tek kullanımlık tıraş bıçağı,"2: kullan-at tıraş bıçağı | 1: yedek başlıklı tıraş bıçağı veya yedek başlık | 0: tıraş makinesi, tıraş köpüğü",el,disarida,cakisma,26.0
+E055,zor,ihtiyaç,Airfyer için yağlı kağıt,"2: airfryer pişirme kağıdı | 1: genel pişirme kağıdı, airfryer silikon kabı | 0: airfryer cihazı",el,disarida,cakisma,26.0
+E056,kolay,kategori,Çöp poşeti,"2: çöp torbası | 1: buzdolabı poşeti, evcil hayvan dışkı torbası | 0: çöp kovası",el,test,,3.0
+E057,zor,doğal dil,Kedilerin seveceği oyuncaklar,"2: kedi oyuncağı | 1: kedi tırmalama tahtası, kedi tüneli, kedi otu | 0: kedi maması, çocuk oyuncağı",el,disarida,cakisma,13.0
+E058,orta,marka+kategori,Adidas esortman takımı,"2: adidas eşofman takımı | 1: başka marka eşofman takımı, adidas eşofman altı veya üstü | 0: adidas ayakkabı",el,test,,1.0
+E059,orta,fiyat,2500tlye futbol kramponu,"2: krampon | 1: halı saha veya futsal ayakkabısı | 0: futbol topu, tozluk (fiyat etikete dahil değil)",el,disarida,fiyat_renk,
+E060,kolay,kategori,Kumaş pantolon,"2: kumaş pantolon | 1: keten veya chino pantolon | 0: kot pantolon, eşofman altı",el,test,,2.0
+E061,orta,yazım hatası,Kısa kolu gömle,"2: kısa kollu gömlek | 1: uzun kollu gömlek, polo yaka tişört | 0: tişört",el,test,,8.0
+E062,kolay,kategori,Smokin,"2: smokin (takım veya ceket) | 1: takım elbise, papyon, kuşak | 0: gömlek, günlük ceket",el,test,,8.0
+E063,orta,özellik,Suni deri kemer,"2: suni deri kemer | 1: hakiki deri veya malzemesi belirtilmeyen kemer | 0: cüzdan, kemer tokası",el,disarida,cakisma,19.0
+E064,zor,hediye,Erkek arkadaşa alınabilecek hediyelik eşyalar,"2: erkeğe uygun hediyelik (hediye seti, cüzdan-kemer seti, parfüm seti, saat, kişiye özel ürün) | 1: erkeğe yönelik sıradan ürün, cinsiyetsiz hediyelik | 0: kadın veya çocuk ürünü",el,test,,5.0
+E065,orta,özellik,Deri cüzdan,"2: deri cüzdan | 1: deri olmayan cüzdan, deri kartlık | 0: çanta, kemer",el,disarida,cakisma,15.0
+E066,orta,fiyat,1000 tl altı erkek kol saati,"2: erkek kol saati | 1: unisex kol saati, erkek akıllı saat | 0: kadın saati, kordon, duvar saati (fiyat etikete dahil değil)",el,disarida,fiyat_renk,
+E067,kolay,kategori,Bebek bezi,"2: bebek bezi | 1: alıştırma külodu, mayo bez, yıkanabilir bez | 0: ıslak mendil, alt açma örtüsü, bez çantası",el,test,,2.0
+E068,zor,ihtiyaç,ilkokul için beslenme çantası,"2: çocuk beslenme çantası | 1: beslenme kabı, beslenme çantalı okul çantası seti | 0: yetişkin çantası, matara",el,test,,8.0
+E069,orta,sayı,oto koltuğu 9-18 kg,"2: 9-18 kg aralığını kapsayan çocuk oto koltuğu | 1: başka kilo grubunda oto koltuğu, yükseltici | 0: koltuk kılıfı, bebek arabası",el,test,,3.0
+E070,kolay,kategori,Bebek salıncağı,"2: bebek salıncağı | 1: ana kucağı, hamak beşik, bahçe tipi çocuk salıncağı | 0: bebek arabası, oyuncak",el,test,,8.0
+E071,orta,kategori,çocuk yağmur çizmesi,"2: çocuk yağmur çizmesi | 1: çocuk botu, yetişkin yağmur çizmesi | 0: yağmurluk, şemsiye",el,disarida,cakisma,13.0
+E072,orta,sayı,5 yaş erkek çocuk pijama,"2: 5 yaşı kapsayan veya yaşı belirtilmeyen erkek çocuk pijama takımı | 1: başka yaş grubunda erkek çocuk pijaması, kız çocuk pijaması | 0: yetişkin pijaması",el,test,,0.0
+E073,orta,marka+kategori,Nike cocuk ayakkabısı,"2: Nike çocuk ayakkabısı | 1: başka marka çocuk spor ayakkabısı, Nike yetişkin ayakkabısı | 0: Nike giyim",el,test,,1.0
+E074,orta,özellik,Kışlık Çocuk montu,"2: çocuk montu veya kabanı | 1: çocuk yeleği, ince ceket, bebek montu | 0: yetişkin montu",el,test,,4.0
+E075,orta,yazım hatası,Bastekbol topu,"2: basketbol topu | 1: mini basketbol topu, basketbol potası | 0: futbol veya voleybol topu",el,test,,0.0
+E076,kolay,kategori,Dağ bisikleti,"2: dağ bisikleti | 1: şehir veya yol bisikleti, çocuk bisikleti | 0: bisiklet aksesuarı",el,test,,0.0
+E077,kolay,kategori,boks eldiveni,"2: boks eldiveni | 1: kum torbası eldiveni, mma eldiveni, boks bandajı | 0: fitness eldiveni, kum torbası",el,test,,4.0
+E078,kolay,kategori,atlama ipi,"2: atlama ipi | 1: atlama ipi içeren fitness seti | 0: direnç lastiği, halat",el,test,,3.0
+E079,zor,ihtiyaç,kamp için uyku tulumu,"2: uyku tulumu | 1: kamp matı, şişme yatak | 0: çadır, bebek uyku tulumu",el,test,,5.0
+E080,zor,hediye,spor yapan arkadaşa hediye,"2: hediye edilebilir spor ürünü (matara, spor çantası, akıllı bileklik, spor havlusu) | 1: beden gerektiren spor giyim, takviye | 0: sporla ilgisiz ürün",el,test,,3.0
+E081,orta,marka+kategori,speedo yüzücü gözlüğü,"2: Speedo yüzücü gözlüğü | 1: başka marka yüzücü gözlüğü | 0: bone, mayo, güneş gözlüğü",el,test,,2.0
+E082,orta,sayı,50 faktör güneş kremi,"2: SPF 50 güneş koruyucu (krem, losyon, sprey) | 1: başka faktörde güneş koruyucu | 0: güneş sonrası ürün, bronzlaştırıcı, nemlendirici",el,test,,3.0
+E083,orta,kategori,Yüz temizleme toniği,"2: yüz toniği | 1: yüz temizleme jeli veya köpüğü, misel su | 0: yüz kremi, saç toniği",el,test,,1.0
+E084,orta,marka+kategori,maybelline maskara,"2: Maybelline maskara | 1: başka marka maskara, Maybelline diğer göz makyajı | 0: Maybelline ruj veya fondöten",el,test,,3.0
+E085,zor,ihtiyaç,saç dökülmesine karşı serum,"2: dökülme karşıtı saç serumu veya toniği | 1: dökülme karşıtı şampuan, genel saç bakım serumu | 0: saç boyası, cilt serumu",el,test,,5.0
+E086,orta,özellik,Telli defter,"2: spiralli (telli) defter | 1: spiralsiz defter, bloknot, ajanda | 0: kalem, dosya",el,test,,1.0
+E087,kolay,kategori,Satranç seti,"2: satranç takımı | 1: dama, tavla, satranç saati | 0: yapboz, kutu oyunu",el,test,,3.0
+E088,orta,marka+kategori,lego seti,2: LEGO seti | 1: başka marka yapı blokları | 0: diğer oyuncaklar,el,test,,2.0
+E089,zor,hediye,öğretmenler günü hediyesi,"2: öğretmene özel hediyelik (öğretmen temalı kupa, kalem seti, ajanda) | 1: genel hediyelik (kupa, defter, çikolata) | 0: hediyelik olmayan ürün",el,disarida,cakisma,12.0
+E090,kolay,kategori,Oyuncak araba,"2: oyuncak araba (kumandalı dahil) | 1: oyuncak tren veya uçak, akülü araba, otopark seti | 0: bebek arabası, oto aksesuarı",el,test,,2.0
+E091,kolay,kategori,Tükenmez kalem,"2: tükenmez kalem | 1: jel veya roller kalem, kurşun kalem | 0: defter, kalemlik",el,disarida,cakisma,12.0
+E092,orta,marka+kategori,faber castell boya kalemi,"2: Faber-Castell boya kalemi (kuru, pastel, keçeli) | 1: başka marka boya kalemi, Faber-Castell kurşun kalem | 0: boyama kitabı",el,test,,6.0
+E093,orta,kategori,Kitap etiketi,"2: okul etiketi (kitap, defter) | 1: yapışkanlı not kağıdı, kitap ayracı, genel etiket | 0: etiket makinesi, kitap",el,test,,2.0
+E094,zor,hediye,Hediyelik oyuncak,"2: hediye edilebilir oyuncak (peluş, kutulu set) | 1: küçük parti oyuncağı, oyuncak aksesuarı | 0: oyuncak olmayan ürün",el,test,,3.0
+E095,kolay,kategori,Araba kokusu,"2: oto kokusu | 1: oda kokusu | 0: parfüm, oto paspası",el,disarida,cakisma,19.0
+E096,zor,ihtiyaç,Sebze yetiştirmelik saksı,"2: sebze veya fide yetiştirme saksısı, yetiştirme torbası, fide viyolü, büyük balkon saksısı | 1: dekoratif çiçek saksısı | 0: yapay çiçek, tohum",el,disarida,cakisma,19.0
+E097,orta,marka+kategori,bosch şarjlı matkap,"2: Bosch şarjlı matkap veya vidalama | 1: başka marka şarjlı matkap, Bosch kablolu matkap | 0: matkap ucu, diğer Bosch ürünleri",el,disarida,cakisma,12.0
+E098,orta,yazım hatası,Lastık pompası,"2: lastik şişirme pompası veya kompresörü (oto, bisiklet) | 1: genel hava pompası (top, şişme yatak) | 0: lastik, lastik parlatıcı",el,test,,0.0
+E099,orta,kategori,Araba temizlik kiti,"2: oto temizlik veya bakım seti | 1: tek oto temizlik ürünü (şampuan, bez, cila), oto süpürgesi | 0: ev temizlik ürünü",el,disarida,cakisma,17.0
+E100,kolay,kategori,Kürek,"2: kürek (bahçe, kar, inşaat) | 1: çocuk kum küreği, bahçe el aletleri seti, kürek çekme aleti | 0: tırmık, hortum",el,test,,8.0
+U353,orta,ihtiyaç,doğum günü balonu,"2: doğum günü temalı balon veya balon seti; 1: düz/temasız balon; 0: balon olmayan parti ürünü, balon pompası",ek,test,,5.0
+U003,orta,marka,karaca airfryer,"2: Karaca marka airfryer (fritöz); 1: başka marka airfryer; 0: airfryer aksesuarı (kağıt, kalıp), fritöz olmayan ürün",ek,test,,2.0
+U083,kolay,kategori,saç bandı,"2: saç bandı veya taç; 1: toka, saç tokası gibi başka saç aksesuarı; 0: saç aksesuarı olmayan ürün, ter bandı",ek,test,,1.0
+U206,zor,ihtiyaç,anne sütü artırıcı,"2: emziren annenin süt üretimini artırmaya yönelik içecek, çay veya takviye; 1: genel emzirme/anne ürünü; 0: bebek maması, biberon, emzirme dışı ürün",ek,test,,6.0
+U329,orta,yazım,yuz temizleme jeli,"2: yüz temizleme jeli; 1: başka biçimde yüz temizleyici (köpük, tonik, misel su); 0: yüz temizleyici olmayan ürün (vücut jeli, krem)",ek,test,,2.0
+U087,orta,kategori,bileklik,"2: takı bilekliği (bijuteri, gümüş, çelik, deri); 1: akıllı bileklik, bileklik içeren saat seti; 0: saat kordonu, tek başına saat",ek,test,,1.0
+U002,orta,kategori,kamera tripodu,"2: kamera/fotoğraf makinesi tripodu; 1: telefon tripodu, selfie çubuğu; 0: tripod olmayan kamera aksesuarı",ek,test,,2.0
+U389,zor,ihtiyaç,ses yalıtımı,"2: ses yalıtım süngeri, levhası veya keçesi; 1: genel yalıtım malzemesi (ısı/su yalıtımı); 0: yalıtım malzemesi olmayan ürün",ek,test,,2.0
+U145,orta,özellik,battal boy çamaşır filesi,"2: büyük/battal boy çamaşır filesi; 1: boyu belirtilmemiş veya küçük çamaşır filesi; 0: çamaşır filesi olmayan ürün (çamaşır sepeti, yıkama topu)",ek,test,,6.0
+U317,kolay,marka,wilson tenis topu,"2: Wilson marka tenis topu; 1: başka marka tenis topu; 0: tenis raketi, tenis topu olmayan ürün",ek,test,,1.0
+U050,zor,hediye,doğum günü hediye kartı,"2: doğum günü hediye kartı veya doğum günü tebrik kartı; 1: genel hediye kartı/çeki, temasız tebrik kartı; 0: kart olmayan doğum günü ürünü",ek,disarida,cakisma,
+U289,orta,özellik,katlanabilir yatak bariyeri,2: katlanabilir yatak bariyeri/korkuluğu; 1: katlanmayan yatak bariyeri; 0: bariyer olmayan bebek ürünü (yatak kenar koruması tekstili dahil değil ise 0),ek,test,,2.0
+U128,kolay,kategori,kurulama bezi,"2: mutfak kurulama bezi; 1: genel temizlik bezi, mutfak havlusu; 0: bez olmayan ürün",ek,test,,6.0
+U303,orta,özellik,çocuk trambolini,2: çocuk trambolini; 1: yetişkin veya fitness trambolini; 0: trambolin olmayan ürün,ek,test,,3.0
+U371,orta,yazım,celik pipet,"2: çelik (metal) pipet; 1: cam, bambu veya silikon gibi tekrar kullanılabilir pipet; 0: plastik tek kullanımlık pipet dışı alakasız ürün, pipet temizleme fırçası tek başına",ek,test,,2.0
+U263,orta,yazım,bomer ceket,2: bomber ceket; 1: başka tür ceket veya mont; 0: ceket/mont olmayan ürün,ek,test,,1.0
+U361,kolay,kategori,makas,"2: her türlü gerçek makas (kırtasiye, mutfak, saç, tırnak, kaş); 0: makas olmayan ürün, makas kılıfı/aksesuarı",ek,test,,0.0
+U144,orta,özellik,katlanabilir laptop sehpası,2: katlanabilir laptop sehpası; 1: katlanmayan laptop sehpası veya laptop standı; 0: laptop sehpası/standı olmayan ürün,ek,egitim,,
+U352,kolay,kategori,fotoğraf albümü,"2: fotoğraf albümü; 1: fotoğraf çerçevesi, anı defteri; 0: albüm olmayan ürün",ek,egitim,,
+U072,orta,marka,bioxcin şampuan,"2: Bioxcin marka şampuan; 1: başka marka şampuan, Bioxcin marka başka saç ürünü; 0: şampuan ve saç bakımı olmayan ürün",ek,egitim,,
+U398,orta,kategori,cam filmi,"2: oto cam filmi; 1: bina/pencere cam filmi; 0: telefon ekran koruyucu, cam filmi olmayan ürün",ek,egitim,,
+U201,orta,özellik,3'lü mikrofiber temizlik bezi,2: 3'lü mikrofiber temizlik bezi; 1: farklı adetli mikrofiber bez veya mikrofiber olmayan temizlik bezi seti; 0: bez olmayan ürün,ek,egitim,,
+U305,zor,ihtiyaç,sırt masaj rulosu,"2: foam roller / masaj rulosu; 1: masaj topu, masaj aleti; 0: masaj ürünü olmayan ürün",ek,egitim,,
+U196,orta,özellik,şekersiz fıstık ezmesi,2: şekersiz fıstık ezmesi; 1: şekerli veya şeker durumu belirtilmemiş fıstık ezmesi; 0: fıstık ezmesi olmayan ürün,ek,egitim,,
+U348,orta,kategori,versatil kalem,"2: versatil (uçlu) kalem; 1: kalem ucu (min), kurşun kalem; 0: kalem olmayan ürün",ek,egitim,,
+U193,kolay,marka,pedigree köpek ödülü,"2: Pedigree marka köpek ödülü; 1: başka marka köpek ödülü, Pedigree köpek maması; 0: köpek ödülü/maması olmayan ürün",ek,egitim,,
+U066,orta,hediye,anneye şal,"2: kadın şalı/eşarbı (anneye uygun, hediye kutulu olabilir); 1: fular, bandana, kadın atkısı; 0: şal olmayan ürün, şal iğnesi tek başına",ek,test,,3.0
+U290,orta,hediye,bebek hediyelik,"2: yeni doğan bebek hediye seti/kutusu, bebek hediyelik eşya; 1: tek parça bebek ürünü (body, battaniye, oyuncak); 0: bebekle ilgisi olmayan ürün",ek,disarida,yedek_cakisma,
+U208,orta,hediye,sevgiliye çikolata,2: hediyelik çikolata kutusu veya sevgiliye özel çikolata; 1: düz paket/tablet çikolata; 0: çikolata olmayan ürün,ek,disarida,yedek_cakisma,

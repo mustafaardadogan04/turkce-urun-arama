@@ -18,7 +18,10 @@ egitim/veri/
 olcum/etiketler_yedek_oncesi.csv
 olcum/yeni_etiket*.csv
 olcum/sonuc_trendyol.txt
-olcum/aday_havuzu.csv
+olcum/aday_havuzu*.csv
+olcum/ltr_ozellikler_*.parquet
+olcum/tarama_etiketsiz.csv
+olcum/tarama_yeni_etiketler.csv
 
 # Ürün başlığı içeren etiketler ve örnekler (Kaggle lisansı netleşince karar verilecek)
 olcum/etiketler*.csv

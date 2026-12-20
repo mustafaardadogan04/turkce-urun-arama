@@ -1,0 +1,27 @@
+﻿sorgu_id,zorluk,tur,sorgu,beklenen,alan,bolum
+U353,orta,ihtiyaç,doğum günü balonu,"2: doğum günü temalı balon veya balon seti; 1: düz/temasız balon; 0: balon olmayan parti ürünü, balon pompası",Kırtasiye-Hobi-Oyuncak,test
+U003,orta,marka,karaca airfryer,"2: Karaca marka airfryer (fritöz); 1: başka marka airfryer; 0: airfryer aksesuarı (kağıt, kalıp), fritöz olmayan ürün",Elektronik,test
+U083,kolay,kategori,saç bandı,"2: saç bandı veya taç; 1: toka, saç tokası gibi başka saç aksesuarı; 0: saç aksesuarı olmayan ürün, ter bandı",Kadın,test
+U206,zor,ihtiyaç,anne sütü artırıcı,"2: emziren annenin süt üretimini artırmaya yönelik içecek, çay veya takviye; 1: genel emzirme/anne ürünü; 0: bebek maması, biberon, emzirme dışı ürün",Süpermarket,test
+U329,orta,yazım,yuz temizleme jeli,"2: yüz temizleme jeli; 1: başka biçimde yüz temizleyici (köpük, tonik, misel su); 0: yüz temizleyici olmayan ürün (vücut jeli, krem)",Kozmetik,test
+U087,orta,kategori,bileklik,"2: takı bilekliği (bijuteri, gümüş, çelik, deri); 1: akıllı bileklik, bileklik içeren saat seti; 0: saat kordonu, tek başına saat",Kadın,test
+U002,orta,kategori,kamera tripodu,"2: kamera/fotoğraf makinesi tripodu; 1: telefon tripodu, selfie çubuğu; 0: tripod olmayan kamera aksesuarı",Elektronik,test
+U389,zor,ihtiyaç,ses yalıtımı,"2: ses yalıtım süngeri, levhası veya keçesi; 1: genel yalıtım malzemesi (ısı/su yalıtımı); 0: yalıtım malzemesi olmayan ürün",Yapı-Oto,test
+U145,orta,özellik,battal boy çamaşır filesi,"2: büyük/battal boy çamaşır filesi; 1: boyu belirtilmemiş veya küçük çamaşır filesi; 0: çamaşır filesi olmayan ürün (çamaşır sepeti, yıkama topu)",Ev,test
+U317,kolay,marka,wilson tenis topu,"2: Wilson marka tenis topu; 1: başka marka tenis topu; 0: tenis raketi, tenis topu olmayan ürün",Spor,test
+U050,zor,hediye,doğum günü hediye kartı,"2: doğum günü hediye kartı veya doğum günü tebrik kartı; 1: genel hediye kartı/çeki, temasız tebrik kartı; 0: kart olmayan doğum günü ürünü",Elektronik,cakisma
+U289,orta,özellik,katlanabilir yatak bariyeri,2: katlanabilir yatak bariyeri/korkuluğu; 1: katlanmayan yatak bariyeri; 0: bariyer olmayan bebek ürünü (yatak kenar koruması tekstili dahil değil ise 0),Çocuk-Bebek,test
+U128,kolay,kategori,kurulama bezi,"2: mutfak kurulama bezi; 1: genel temizlik bezi, mutfak havlusu; 0: bez olmayan ürün",Ev,test
+U303,orta,özellik,çocuk trambolini,2: çocuk trambolini; 1: yetişkin veya fitness trambolini; 0: trambolin olmayan ürün,Spor,test
+U371,orta,yazım,celik pipet,"2: çelik (metal) pipet; 1: cam, bambu veya silikon gibi tekrar kullanılabilir pipet; 0: plastik tek kullanımlık pipet dışı alakasız ürün, pipet temizleme fırçası tek başına",Kırtasiye-Hobi-Oyuncak,test
+U263,orta,yazım,bomer ceket,2: bomber ceket; 1: başka tür ceket veya mont; 0: ceket/mont olmayan ürün,Erkek,test
+U361,kolay,kategori,makas,"2: her türlü gerçek makas (kırtasiye, mutfak, saç, tırnak, kaş); 0: makas olmayan ürün, makas kılıfı/aksesuarı",Kırtasiye-Hobi-Oyuncak,test
+U144,orta,özellik,katlanabilir laptop sehpası,2: katlanabilir laptop sehpası; 1: katlanmayan laptop sehpası veya laptop standı; 0: laptop sehpası/standı olmayan ürün,Ev,egitim
+U352,kolay,kategori,fotoğraf albümü,"2: fotoğraf albümü; 1: fotoğraf çerçevesi, anı defteri; 0: albüm olmayan ürün",Kırtasiye-Hobi-Oyuncak,egitim
+U072,orta,marka,bioxcin şampuan,"2: Bioxcin marka şampuan; 1: başka marka şampuan, Bioxcin marka başka saç ürünü; 0: şampuan ve saç bakımı olmayan ürün",Kadın,egitim
+U398,orta,kategori,cam filmi,"2: oto cam filmi; 1: bina/pencere cam filmi; 0: telefon ekran koruyucu, cam filmi olmayan ürün",Yapı-Oto,egitim
+U201,orta,özellik,3'lü mikrofiber temizlik bezi,2: 3'lü mikrofiber temizlik bezi; 1: farklı adetli mikrofiber bez veya mikrofiber olmayan temizlik bezi seti; 0: bez olmayan ürün,Süpermarket,egitim
+U305,zor,ihtiyaç,sırt masaj rulosu,"2: foam roller / masaj rulosu; 1: masaj topu, masaj aleti; 0: masaj ürünü olmayan ürün",Spor,egitim
+U196,orta,özellik,şekersiz fıstık ezmesi,2: şekersiz fıstık ezmesi; 1: şekerli veya şeker durumu belirtilmemiş fıstık ezmesi; 0: fıstık ezmesi olmayan ürün,Süpermarket,egitim
+U348,orta,kategori,versatil kalem,"2: versatil (uçlu) kalem; 1: kalem ucu (min), kurşun kalem; 0: kalem olmayan ürün",Kırtasiye-Hobi-Oyuncak,egitim
+U193,kolay,marka,pedigree köpek ödülü,"2: Pedigree marka köpek ödülü; 1: başka marka köpek ödülü, Pedigree köpek maması; 0: köpek ödülü/maması olmayan ürün",Süpermarket,egitim

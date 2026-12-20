@@ -1,0 +1,65 @@
+# WANDS (Wayfair, MIT) İngilizce kıyaslaması; hat profilleri kullanılmaz, olcum/wands_olcum.py okur
+dil: en
+veri:
+  urunler: Veri/Islenmis/wands_urunler.parquet
+  dizin_klasoru: Veri/Dizinler_wands
+  wands_sorgular: Veri/Islenmis/wands_sorgular.csv
+  wands_etiketler: Veri/Islenmis/wands_etiketler.csv
+  wands_ham: Veri/Ham/wands
+metin:
+  dil: en
+  rakam_harf_ayir: true
+  gereksiz_kelimeleri_at: true
+  kok_bulma: snowball_en
+kok_karsilastirma: [yok, snowball_en]   # hazirlik.py her biri için ayrı BM25 dizini kurar
+yazim:
+  acik: false
+  guvenli_siklik: 10
+  oneri_orani: 20
+  en_az_uzunluk: 3
+bm25:
+  k1: 1.5
+  b: 0.75
+  alan_agirliklari:
+    baslik: 2
+    urun_sinifi: 1
+    kategori_yolu: 1
+  aday_sayisi: 50
+vektor:
+  urun_alanlari: [baslik_temiz, urun_sinifi, kategori_yolu]   # " | " ile birleştirilir
+  aday_sayisi: 50
+  toplu_boyut: 32
+  en_uzun: 128
+  yarim_hassasiyet: true
+  modeller:
+    e5:
+      ad: intfloat/multilingual-e5-base
+      surum: d128750597153bb5987e10b1c3493a34e5a4502a
+      sorgu_oneki: "query: "
+      belge_oneki: "passage: "
+    trendyol:
+      ad: Trendyol/TY-ecomm-embed-multilingual-base-v1.2.0
+      surum: 00c030c9a56bff9403f95c1b45f4b82e669e243c
+      uzak_kod: true             # model özel kod gerektirir; yalnızca sabitlenmiş sürüm + özet doğrulanırsa yüklenir
+      uzak_kod_kaynagi: Alibaba-NLP/new-impl
+      uzak_kod_surumu: 40ced75c3017eb27626c9d4ea981bde21a2662f4
+      uzak_kod_ozetleri:         # SHA256
+        configuration.py: 3411088045ffb8a9a0aa9936eae275896b39983a2ee5b08f091b44e6289e4fe4
+        modeling.py: 374670b416fcc82f081c9cd28b5fd61c2bd91bbe18eb4798fcc48a81f9c250a0
+hibrit:
+  rrf_k: 60
+  sonuc_sayisi: 50
+  varyant_gruplama: false
+yeniden_siralama:
+  acik: true
+  model: bge
+  aday_sayisi: 30
+  toplu_boyut: 16
+  en_uzun: 256
+  yarim_hassasiyet: true
+  modeller:
+    bge:
+      ad: BAAI/bge-reranker-v2-m3
+      surum: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+sorgu_anlama:
+  acik: false
