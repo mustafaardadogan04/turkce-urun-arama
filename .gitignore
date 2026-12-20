@@ -30,6 +30,7 @@ olcum/kor_test_ornegi.json
 olcum/filtreli_etiket*.csv
 olcum/filtreli_etiketsiz.csv
 olcum/filtre_sonuclari.csv
+olcum/filtre_sonuclari_*.csv
 olcum/filtre_konsol.txt
 olcum/sonuc_*.txt
 
