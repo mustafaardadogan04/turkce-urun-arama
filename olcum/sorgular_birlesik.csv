@@ -223,7 +223,7 @@ V027,orta,sayı,3'lü diş fırçası,2: 3'lü diş fırçası paketi | 1: tekli
 V028,orta,türkçe karakter,boy aynasi,2: boy aynası | 1: duvar aynası | 0: pencere perdesi,dog,test,,0.0
 V029,orta,karışık dil,mini projector,2: mini projeksiyon cihazı | 1: projeksiyon perdesi veya başka projeksiyon | 0: televizyon,dog,test,,5.0
 V030,orta,kategori,yan sehpa,2: yan sehpa | 1: orta sehpa veya zigon | 0: yemek masası,dog,disarida,cakisma,11.0
-V031,zor,doğal dil,kışın üstümü örtecek kalın bir şey,2: kalın battaniye | 1: yorgan veya pike | 0: nevresim takımı,dog,test,,5.0
+V031,zor,doğal dil,kışın üstümü örtecek kalın bir şey,2: kalın battaniye | 1: yorgan veya pike | 0: nevresim takımı,dog,test,,2.0
 V032,zor,doğal dil,podcast kaydı için bir şey lazım,2: kayıt veya podcast için mikrofon | 1: ses kayıt cihazı veya kulaklık mikrofonu | 0: web kamerası,dog,test,,4.0
 V033,zor,doğal dil,evde kedi tüyleri her yere yapışıyor,2: tüy toplayıcı | 1: lastik süpürge fırçası veya halı temizleyici | 0: kedi maması,dog,test,,3.0
 V034,zor,doğal dil,banyoya kaymayan bir paspas lazım,2: kaymaz tabanlı banyo paspası | 1: banyo paspası veya duş matı | 0: oto paspası,dog,test,,3.0

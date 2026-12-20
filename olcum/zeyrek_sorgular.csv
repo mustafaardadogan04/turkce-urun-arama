@@ -1,0 +1,6 @@
+﻿sorgu_id,zorluk,tur,sorgu,beklenen
+Y100,zor,hediye,kahve seven arkadaşıma hediye,2: çekirdek veya filtre kahve | 1: kahve makinesi veya Türk kahvesi | 0: kahve dışı gıda
+Y116,zor,özellik,cam saklama kabı,2: cam saklama kabı | 1: plastik saklama kabı veya kavanoz | 0: cam bardak
+V031,zor,doğal dil,kışın üstümü örtecek kalın bir şey,2: kalın battaniye | 1: yorgan veya pike | 0: nevresim takımı
+V043,zor,ihtiyaç,elektrik kesilirse yanacak bir şey,2: mum veya kandil | 1: LED fener veya el feneri | 0: avize
+V047,zor,ihtiyaç,mutfakta dökülen sıvıyı silmek için,2: kağıt havlu | 1: peçete veya ıslak mendil | 0: tuvalet kağıdı

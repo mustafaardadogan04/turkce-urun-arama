@@ -2,6 +2,7 @@
 import contextlib
 import io
 import logging
+import os
 import re
 import unicodedata
 import warnings
@@ -94,11 +95,44 @@ _SESLI = set("aeıioöuüâî")
 _YUMUSAMA = {"ğ": "k", "b": "p", "c": "ç", "d": "t"}
 
 
+_zeyrek_yamali = False
+
+
+def _zeyrek_yamala():
+    """Zeyrek'in ortak küme değiştirme hatasını giderir (bir kez uygulanır).
+
+    RuleBasedAnalyzer.advance path.phonetic_attributes kümesini yerinde değiştirir; bu küme sözlük
+    kökü ve önbellekli calculate_phonetic_attributes sonucuyla ortak olduğundan sonraki çözümlemeler bozulur.
+    """
+    global _zeyrek_yamali
+    if _zeyrek_yamali:
+        return
+    from zeyrek import morphotactics, rulebasedanalyzer
+
+    def _oku(self):
+        return set(self._fonetik)  # okuyan kopya alır, ortak küme değişmez
+
+    def _yaz(self, deger):
+        self._fonetik = deger
+
+    morphotactics.SearchPath.phonetic_attributes = property(_oku, _yaz)
+
+    asil = morphotactics.calculate_phonetic_attributes
+
+    def _kopyali(*args, **kwargs):
+        return set(asil(*args, **kwargs))
+
+    morphotactics.calculate_phonetic_attributes = _kopyali
+    rulebasedanalyzer.calculate_phonetic_attributes = _kopyali
+    _zeyrek_yamali = True
+
+
 def _zeyrek_kurulum():
     """Zeyrek'i tembel kurar; 'APPENDING RESULT' günlük satırlarını ve kurulum çıktısını susturur."""
     global _zeyrek
     if _zeyrek is None:
         import zeyrek  # tembel içe aktarma
+        _zeyrek_yamala()
         # Bu satırlar logger.warning ile basılıyor; ilgili logger'ları ERROR'a çek
         for ad in ("zeyrek", "zeyrek.rulebasedanalyzer", "zeyrek.morphology"):
             logging.getLogger(ad).setLevel(logging.ERROR)
@@ -166,8 +200,9 @@ def _zeyrek_kok(kelime):
         return kelime
     if not adaylar:
         return kelime
-    # En uzun gövde; eşitlikte kelimenin öneki olan tercih edilir
-    return max(adaylar, key=lambda g: (len(g), kelime.startswith(g)))
+    # En uzun gövde; eşitlikte kelimenin öneki olan, sonra ortak öneği uzun olan, sonra metin sırası (belirli sonuç)
+    return max(adaylar, key=lambda g: (len(g), kelime.startswith(g),
+                                       len(os.path.commonprefix([g, kelime])), g))
 
 
 @lru_cache(maxsize=None)

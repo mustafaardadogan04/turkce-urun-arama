@@ -1,2 +1,2 @@
-135 sorgu, 104 sn
-nDCG@10 (ham, 135 sorgu): 0.8318
+135 sorgu, 99 sn
+nDCG@10 (ham, 135 sorgu): 0.8288
