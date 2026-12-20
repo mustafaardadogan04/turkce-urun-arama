@@ -30,4 +30,5 @@ faiss-cpu>=1.8
 
 # İsteğe bağlı
 # jupyter / ipykernel   # deneme_*.ipynb defterleri için
-lightgbm                # yalnızca olcum/ltr_*.py (macOS: libomp için DURUM.md'ye bak); hatta kullanılmıyor
+lightgbm                # yalnızca olcum/ltr_*.py (macOS: brew install libomp); hatta kullanılmıyor
+pytest                  # birim testler
